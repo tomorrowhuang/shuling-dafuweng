@@ -1,0 +1,1171 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>屬靈大富翁</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #eef2ec;
+        --bg-soft: #e3eadf;
+        --surface: #ffffff;
+        --surface-2: #f4f7f2;
+        --ink: #22301f;
+        --ink-soft: #5a6a55;
+        --line: #cfdcc9;
+        --primary: #2f5d3a;
+        --primary-ink: #ffffff;
+        --gold: #b8860b;
+        --gold-bg: #fdf3d0;
+        --danger: #b3402e;
+        --shadow: 0 10px 30px rgba(34, 48, 31, .14);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131a13;
+          --bg-soft: #1a241a;
+          --surface: #1f2a1f;
+          --surface-2: #263326;
+          --ink: #e8efe4;
+          --ink-soft: #a9bba2;
+          --line: #3a4c38;
+          --primary: #7fb069;
+          --primary-ink: #12200f;
+          --gold: #e3b93c;
+          --gold-bg: #3a3416;
+          --danger: #e08a76;
+          --shadow: 0 10px 30px rgba(0,0,0,.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+      }
+      h1, h2, h3, .serif { font-family: "Noto Serif TC", "Noto Sans TC", serif; }
+      button {
+        font: inherit; cursor: pointer; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink);
+        border-radius: 10px; padding: .45rem 1rem; font-weight: 700;
+      }
+      button:hover { filter: brightness(1.04); }
+      button:disabled { opacity: .45; cursor: not-allowed; }
+      .btn-primary { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+      .btn-gold { background: var(--gold); color: #fff; border-color: transparent; }
+      @media (prefers-color-scheme: dark) { .btn-gold { color: #231d05; } }
+      input[type="text"] {
+        font: inherit; width: 100%; padding: .45rem .6rem;
+        border: 1px solid var(--line); border-radius: 8px;
+        background: var(--surface); color: var(--ink);
+      }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 14px clamp(10px, 2.5vw, 28px) 40px; }
+      .hidden { display: none !important; }
+
+      /* ---------- Setup ---------- */
+      .setup-head { text-align: center; padding: 26px 10px 8px; }
+      .setup-head h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); margin: 0 0 6px; letter-spacing: .06em; }
+      .setup-head p { margin: 0; color: var(--ink-soft); }
+      .setup-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: clamp(14px, 3vw, 26px); margin-top: 18px;
+      }
+      .setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+      .player-setup { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface-2); }
+      .player-setup .pname-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid rgba(255,255,255,.75); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+      .player-setup label { font-size: .8rem; color: var(--ink-soft); display: block; margin-bottom: 2px; }
+      .mode-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
+      .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .seg button { border: 0; border-radius: 0; background: var(--surface-2); padding: .5rem 1.1rem; }
+      .seg button.active { background: var(--primary); color: var(--primary-ink); }
+      #countSeg { flex-wrap: wrap; }
+      .mode-desc { color: var(--ink-soft); font-size: .9rem; }
+      .setup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .setup-actions .btn-primary { font-size: 1.1rem; padding: .7rem 2rem; }
+
+      /* ---------- Game layout ---------- */
+      .topbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .turn-banner {
+        display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.05rem;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 8px;
+      }
+      .topbar .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+      .game-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+      @media (max-width: 900px) { .game-grid { grid-template-columns: 1fr; } }
+
+      /* ---------- Board ---------- */
+      .board-frame {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: clamp(6px, 1.5vw, 14px);
+      }
+      .board {
+        display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 1fr);
+        gap: 3px; aspect-ratio: 1 / 1; width: 100%;
+      }
+      .cell {
+        border-radius: 7px; padding: 2px; position: relative; overflow: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-size: clamp(.5rem, 1.55vw, .78rem); font-weight: 700; text-align: center; line-height: 1.15;
+        border: 1px solid rgba(0,0,0,.12); min-height: 0;
+      }
+      .cell .cnum { position: absolute; top: 1px; left: 3px; font-size: .55em; opacity: .65; font-weight: 500; }
+      .cell .pawns { display: flex; flex-wrap: wrap; gap: 1px; justify-content: center; margin-top: 1px; min-height: 10px; }
+      .pawn {
+        width: clamp(9px, 2vw, 15px); height: clamp(9px, 2vw, 15px); border-radius: 50%;
+        border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45); flex: none;
+      }
+      .pawn.here { outline: 2px solid var(--ink); outline-offset: 0; }
+      .t-grace  { background: #f6d860; color: #5c4300; }
+      .t-lord   { background: #a63d40; color: #fff; }
+      .t-pray   { background: #4a7fb5; color: #fff; }
+      .t-small  { background: #5d9c6e; color: #fff; }
+      .t-newb   { background: #e08b3a; color: #fff; }
+      .t-basic  { background: #7d5ba6; color: #fff; }
+      .t-blend  { background: #3d9a94; color: #fff; }
+      .t-newy   { background: #c4506e; color: #fff; }
+      .t-coffee { background: #8a6642; color: #fff; }
+      .t-bethel { background: #6d5a1e; color: #fff7d6; border: 2px solid #b8860b; }
+      @media (prefers-color-scheme: dark) { .t-grace { background: #8a6d1c; color: #ffeeb0; } }
+      .board-center {
+        grid-row: 2 / 12; grid-column: 2 / 12;
+        background: var(--surface-2); border: 1px dashed var(--line); border-radius: 12px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: clamp(4px, 1.4vw, 12px); padding: 10px; text-align: center; overflow: auto;
+      }
+      .board-center .bc-title { font-family: "Noto Serif TC", serif; font-weight: 900; font-size: clamp(1rem, 3.4vw, 1.7rem); letter-spacing: .08em; }
+      .board-center .bc-sub { color: var(--ink-soft); font-size: clamp(.72rem, 2vw, .9rem); }
+      .dice {
+        width: clamp(52px, 11vw, 76px); height: clamp(52px, 11vw, 76px);
+        background: var(--surface); border: 2px solid var(--ink); border-radius: 16px;
+        display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+        padding: 10px; box-shadow: var(--shadow);
+      }
+      .dice .pip { width: 72%; height: 72%; border-radius: 50%; background: var(--ink); align-self: center; justify-self: center; visibility: hidden; }
+      .dice .pip.on { visibility: visible; }
+      .dice.rolling { animation: shake .12s infinite; }
+      @keyframes shake { 0% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-4px); } 100% { transform: rotate(-5deg) translateY(1px); } }
+      @media (prefers-reduced-motion: reduce) { .dice.rolling { animation: none; } .pawn, .cell { transition: none !important; } }
+      .roll-btn { font-size: clamp(1rem, 2.6vw, 1.25rem); padding: .65rem 2rem; border-radius: 999px; }
+      .status-line { min-height: 1.5em; font-weight: 700; font-size: clamp(.8rem, 2.2vw, .98rem); }
+      .legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 10px; font-size: .8rem; color: var(--ink-soft); }
+      .legend span { display: inline-flex; align-items: center; gap: 5px; }
+      .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+      /* ---------- Side panels ---------- */
+      .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; margin-bottom: 16px; }
+      .panel h2 { margin: 0 0 10px; font-size: 1.05rem; }
+      .pcard { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface-2); }
+      .pcard.current { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-bg), var(--shadow); background: var(--surface); }
+      .pcard .phead { display: flex; align-items: center; gap: 8px; }
+      .pcard .phead b { font-size: 1rem; }
+      .pcard .motto { color: var(--ink-soft); font-size: .82rem; margin-left: auto; text-align: right; }
+      .pcard .badge-done { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); font-size: .72rem; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+      .prog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 14px; margin-top: 8px; }
+      @media (max-width: 420px) { .prog { grid-template-columns: 1fr; } }
+      .prog-row { font-size: .8rem; display: flex; align-items: center; gap: 6px; }
+      .prog-row .lbl { width: 5.6em; flex: none; color: var(--ink-soft); }
+      .bar { flex: 1; height: 8px; background: var(--bg-soft); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+      .bar i { display: block; height: 100%; background: var(--primary); border-radius: 99px; transition: width .4s; }
+      .prog-row.full .lbl { color: var(--gold); font-weight: 900; }
+      .prog-row .cnt { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .talent-row { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: .82rem; flex-wrap: wrap; }
+      .talent-row .talent-label { color: var(--gold); font-weight: 900; flex: none; }
+      .talent-row .bar i { background: var(--gold); }
+      .talent-row .cnt { flex: none; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .talent-row .talent-next { color: var(--ink-soft); font-size: .75rem; }
+      .reward-big { font-family: "Noto Serif TC", serif; font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 900; color: var(--gold); line-height: 1.15; margin: 8px 0 2px; }
+      .treasures { margin-top: 8px; font-size: .82rem; }
+      .treasures .titem { display: inline-block; background: var(--gold-bg); border: 1px solid var(--gold); color: inherit; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; font-size: .76rem; font-weight: 700; }
+      .treasures .none { color: var(--ink-soft); }
+      .log { max-height: 260px; overflow-y: auto; font-size: .86rem; }
+      .log div { padding: 5px 2px; border-bottom: 1px dashed var(--line); }
+      .log div:last-child { border-bottom: 0; }
+      .log .lt { color: var(--ink-soft); font-size: .75rem; margin-right: 6px; }
+
+      /* ---------- Modals ---------- */
+      .overlay {
+        position: fixed; inset: 0; background: rgba(15, 22, 14, .55);
+        display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+      }
+      .modal {
+        background: var(--surface); color: var(--ink); border-radius: 18px; box-shadow: var(--shadow);
+        width: min(560px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; padding: clamp(16px, 4vw, 28px);
+      }
+      .modal .qtype {
+        display: inline-block; font-size: .78rem; font-weight: 900; letter-spacing: .08em;
+        border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; color: #fff;
+      }
+      .qt-qa { background: #4a7fb5; } .qt-sing { background: #c4506e; } .qt-verse { background: #7d5ba6; } .qt-act { background: #e08b3a; }
+      .modal h3 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.45; }
+      .modal .qbody { font-size: 1.02rem; white-space: pre-wrap; }
+      .modal .answer-box {
+        background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 10px;
+        padding: 10px 14px; margin-top: 12px; white-space: pre-wrap;
+      }
+      .modal .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .modal .btn-row button { flex: 1 1 130px; padding: .65rem 1rem; font-size: 1rem; }
+      .btn-correct { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+      .btn-wrong { background: var(--surface-2); }
+      .timer-display { font-size: 2.2rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0; }
+      .timer-display.low { color: var(--danger); }
+      .treasure-card {
+        text-align: center; padding: 18px 10px; border: 2px solid var(--gold); border-radius: 14px;
+        background: var(--gold-bg); animation: pop .45s ease;
+      }
+      .treasure-card .tname { font-family: "Noto Serif TC", serif; font-size: 1.9rem; font-weight: 900; margin: 6px 0 2px; }
+      @keyframes pop { 0% { transform: scale(.7) rotate(-3deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .treasure-card { animation: none; } }
+      .rules-body h4 { margin: 16px 0 6px; font-family: "Noto Serif TC", serif; }
+      .rules-body ul { margin: 4px 0 10px; padding-left: 1.3em; }
+      .rules-body li { margin-bottom: 4px; }
+      .winner-crown { font-size: 3rem; text-align: center; }
+      .toast {
+        position: fixed; left: 50%; bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%); background: var(--ink); color: var(--bg);
+        padding: 10px 20px; border-radius: 999px; font-weight: 700; z-index: 60; box-shadow: var(--shadow);
+        max-width: calc(100vw - 24px); text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ============ SETUP ============ -->
+      <section id="setupView">
+        <div class="setup-head">
+          <h1>屬靈大富翁</h1>
+          <p>從「伯特利」出發，2 到 8 個小組一起走過聚會與特會，收集印章、抽取寶物，答對問題還能累積「他連得」屬靈財產——先集滿紀錄卡的小組獲勝。</p>
+          <p id="restoreNote" class="hidden" style="margin-top:8px; font-weight:700; color:var(--primary);">偵測到上次未完成的遊戲，正在為你恢復進度…</p>
+        </div>
+        <div class="setup-card">
+          <h2 class="serif" style="margin:0 0 12px;">小組設定</h2>
+          <div class="mode-row" style="margin-top:0; margin-bottom:16px;">
+            <span style="font-weight:700;">遊戲人數</span>
+            <div class="seg" id="countSeg" role="group" aria-label="遊戲人數"></div>
+            <span class="mode-desc">選 2–8 人，下面會出現對應數量的小組卡片。</span>
+          </div>
+          <div class="setup-grid" id="setupGrid"></div>
+          <div class="mode-row">
+            <span style="font-weight:700;">遊戲模式</span>
+            <div class="seg" role="group" aria-label="遊戲模式">
+              <button type="button" id="modeQuick" class="active">快速模式</button>
+              <button type="button" id="modeFull">完整模式</button>
+            </div>
+            <span class="mode-desc" id="modeDesc"></span>
+          </div>
+          <div class="setup-actions">
+            <button type="button" class="btn-primary" id="startBtn">開始遊戲</button>
+            <button type="button" id="rulesBtnSetup">遊戲說明</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="gameView" class="hidden">
+        <div class="topbar">
+          <div class="turn-banner"><span class="dot" id="turnDot"></span><span id="turnText">輪到…</span></div>
+          <div class="tools">
+            <button type="button" id="rulesBtnGame">遊戲說明</button>
+            <button type="button" id="restartBtn">重新開始</button>
+          </div>
+        </div>
+        <div class="game-grid">
+          <div>
+            <div class="board-frame">
+              <div class="board" id="board">
+                <div class="board-center">
+                  <div class="bc-title">屬靈大富翁</div>
+                  <div class="bc-sub" style="font-weight:700;">起點：伯特利</div>
+                  <div class="dice" id="dice" aria-label="骰子"></div>
+                  <button type="button" class="btn-primary roll-btn" id="rollBtn">擲骰子</button>
+                  <div class="status-line" id="statusLine">按下「擲骰子」開始這一回合</div>
+                  <div class="bc-sub">經過或停在「恩典與恩賜」格，就能抽一張寶物牌。</div>
+                </div>
+              </div>
+            </div>
+            <div class="legend" id="legend"></div>
+          </div>
+          <div>
+            <div class="panel">
+              <h2>小組紀錄卡</h2>
+              <div id="playerPanels"></div>
+            </div>
+            <div class="panel">
+              <h2>遊戲紀錄</h2>
+              <div class="log" id="log"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ QUESTION MODAL ============ -->
+    <div class="overlay hidden" id="questionModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+        <span class="qtype" id="qType"></span>
+        <h3 id="qTitle"></h3>
+        <div class="qbody" id="qBody"></div>
+        <div id="timerZone" class="hidden">
+          <div class="timer-display" id="timerDisplay">60</div>
+          <div style="text-align:center;"><button type="button" id="timerBtn">開始計時 60 秒</button></div>
+        </div>
+        <div class="answer-box hidden" id="answerBox"></div>
+        <div class="btn-row">
+          <button type="button" id="showAnswerBtn" class="hidden">顯示答案</button>
+          <button type="button" id="correctBtn" class="btn-correct">答對了 ✓</button>
+          <button type="button" id="wrongBtn" class="btn-wrong">答錯了</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TREASURE MODAL ============ -->
+    <div class="overlay hidden" id="treasureModal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="treasure-card">
+          <div style="font-weight:900; letter-spacing:.15em; color:var(--gold);">✦ 抽到寶物 ✦</div>
+          <div class="tname" id="treasureName"></div>
+          <div id="treasureNote" style="color:var(--ink-soft); font-size:.9rem;"></div>
+        </div>
+        <div class="btn-row" style="display:flex; margin-top:16px;">
+          <button type="button" class="btn-gold" id="treasureOkBtn" style="flex:1; padding:.65rem 1rem; font-size:1rem;">收下寶物</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TALENT REWARD MODAL ============ -->
+    <div class="overlay hidden" id="rewardModal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="treasure-card">
+          <div style="font-weight:900; letter-spacing:.15em; color:var(--gold);">✦ 獎勵時刻 ✦</div>
+          <div class="reward-big" id="rewardBig"></div>
+          <div id="rewardTitle" style="font-family:'Noto Serif TC',serif; font-size:1.3rem; font-weight:900;"></div>
+          <div id="rewardBody" style="color:var(--ink-soft); font-size:.95rem; margin-top:6px;"></div>
+        </div>
+        <div class="btn-row" style="display:flex; margin-top:16px;">
+          <button type="button" class="btn-gold" id="rewardOkBtn" style="flex:1; padding:.65rem 1rem; font-size:1rem;">領受獎勵，繼續遊戲</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ WINNER MODAL ============ -->
+    <div class="overlay hidden" id="winnerModal">
+      <div class="modal" role="dialog" aria-modal="true" style="text-align:center;">
+        <div class="winner-crown">👑</div>
+        <h3 id="winnerTitle" style="font-size:1.5rem;"></h3>
+        <p id="winnerBody"></p>
+        <div class="btn-row" style="display:flex;">
+          <button type="button" class="btn-primary" id="winnerRestartBtn" style="flex:1; padding:.65rem 1rem;">再玩一局</button>
+          <button type="button" id="winnerCloseBtn" style="flex:1; padding:.65rem 1rem;">繼續觀看棋盤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RULES MODAL ============ -->
+    <div class="overlay hidden" id="rulesModal">
+      <div class="modal rules-body" role="dialog" aria-modal="true">
+        <h3 style="margin-top:0;">遊戲說明</h3>
+        <h4>檔案原規則（取自遊戲說明檔）</h4>
+        <ul>
+          <li>棋盤共 44 格，環形排列，從右下角的起點「伯特利」出發，順時針繞圈前進。停在或回到「伯特利」時不用抽問題，直接結束這一回合。</li>
+          <li>遊戲進行中若不小心關閉網頁，只要沒有按「重新開始」，下次在同一台裝置、同一瀏覽器重新打開，就會自動恢復關閉前的進度（棋子位置、印章、寶物、他連得與遊戲紀錄）。按「重新開始」會清除舊紀錄，回到設定畫面重新開局。</li>
+          <li>經過或停在「恩典與恩賜」格就抽一張寶物牌，且在該格不用抽問題。寶物牌共 9 張：兒童詩歌 ×2、大本詩歌 ×2、小本詩歌 ×2、新約聖經 ×1、舊約聖經 ×1、晨興聖言 ×1。</li>
+          <li>停在聚會／特會格要抽問題卡；答對了，就在紀錄卡上得到該聚會 1 個收集印章。</li>
+          <li>每組有自己的紀錄卡：小組名稱、小組宣告、收集進度與屬靈財產（寶物）。集滿紀錄卡上的數目就是獲勝目標——完整模式：一個月的主日聚會 12、禱告聚會 6、小排聚會 6、初信造就特會 1、基礎成全特會 1、竹苗地區相調 1、新春華語特會 1（陳弟兄家喝咖啡與恩典與恩賜不計入收集）。</li>
+        </ul>
+        <h4>補充玩法（讓遊戲在網頁上玩得起來）</h4>
+        <ul>
+          <li>2–8 位玩家（小組）在同一台裝置輪流操作，每回合擲一顆骰子（1–6 點），棋子順時針前進。</li>
+          <li>問題卡有四種：問答題（可按「顯示答案」核對）、唱詩歌、背經節、比手畫腳（限時 60 秒，全組猜中算答對）。答對得印章，答錯不得，由全組一起評斷。</li>
+          <li>每次答對問題，另外獲得 1、2 或 5 個「他連得」，累積在紀錄卡上作為每位玩家的屬靈財產：一般題目隨機獲得 1 或 2 個，只有「背誦經節」題目才有機會獲得 5 個（背經節隨機獲得 1、2 或 5 個）；每累積滿 10 的倍數（10、20、30… 個），就會跳出獎勵畫面慶祝，關閉後繼續遊戲。</li>
+          <li>停在「陳弟兄家喝咖啡」：休息一下，獎勵再擲一次。</li>
+          <li>寶物牌 9 張抽完後，會把棄牌洗回牌堆繼續抽。</li>
+          <li>快速模式（預設）：目標減半——主日聚會 6、禱告聚會 3、小排聚會 3，其餘特會各 1，讓一次聚會就能玩完一局；可在開始畫面切換完整模式。</li>
+          <li>集滿全部 6 種寶物可得「恩賜滿滿」徽章（展示用，不影響勝負）。先集滿全部收集目標的小組獲勝。</li>
+        </ul>
+        <div class="btn-row" style="display:flex;">
+          <button type="button" class="btn-primary" id="rulesCloseBtn" style="flex:1; padding:.65rem 1rem;">關閉</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script>
+    "use strict";
+    /* ================= DATA (from upload.xlsx via research report) ================= */
+    var BOARD = [
+      "伯特利","小排聚會","禱告聚會","小排聚會","恩典與恩賜","初信造就特會","禱告聚會","初信造就特會","初信造就特會","一個月的主日聚會","一個月的主日聚會",
+      "恩典與恩賜","小排聚會","禱告聚會","小排聚會","基礎成全特會","基礎成全特會","禱告聚會","基礎成全特會","一個月的主日聚會","一個月的主日聚會","一個月的主日聚會",
+      "恩典與恩賜","小排聚會","禱告聚會","小排聚會","竹苗地區相調","禱告聚會","竹苗地區相調","陳弟兄家喝咖啡","一個月的主日聚會","一個月的主日聚會","一個月的主日聚會",
+      "恩典與恩賜","小排聚會","禱告聚會","小排聚會","新春華語特會","禱告聚會","新春華語特會","陳弟兄家喝咖啡","恩典與恩賜","一個月的主日聚會","一個月的主日聚會"
+    ];
+    var TYPE_INFO = {
+      "伯特利":       { cls: "t-bethel", short: "伯特利", key: null },
+      "恩典與恩賜":   { cls: "t-grace",  short: "恩典\n與恩賜", key: null },
+      "一個月的主日聚會": { cls: "t-lord", short: "主日聚會", key: "lord" },
+      "禱告聚會":     { cls: "t-pray",   short: "禱告聚會", key: "pray" },
+      "小排聚會":     { cls: "t-small",  short: "小排聚會", key: "small" },
+      "初信造就特會": { cls: "t-newb",   short: "初信造就", key: "newb" },
+      "基礎成全特會": { cls: "t-basic",  short: "基礎成全", key: "basic" },
+      "竹苗地區相調": { cls: "t-blend",  short: "竹苗相調", key: "blend" },
+      "新春華語特會": { cls: "t-newy",   short: "新春特會", key: "newy" },
+      "陳弟兄家喝咖啡": { cls: "t-coffee", short: "喝咖啡", key: null }
+    };
+    var CATS = [
+      { key: "lord",  label: "主日聚會" },
+      { key: "pray",  label: "禱告聚會" },
+      { key: "small", label: "小排聚會" },
+      { key: "newb",  label: "初信造就特會" },
+      { key: "basic", label: "基礎成全特會" },
+      { key: "blend", label: "竹苗地區相調" },
+      { key: "newy",  label: "新春華語特會" }
+    ];
+    var TARGETS = {
+      quick: { lord: 6, pray: 3, small: 3, newb: 1, basic: 1, blend: 1, newy: 1 },
+      full:  { lord: 12, pray: 6, small: 6, newb: 1, basic: 1, blend: 1, newy: 1 }
+    };
+    var TREASURE_DECK = ["兒童詩歌","兒童詩歌","大本詩歌","大本詩歌","小本詩歌","小本詩歌","新約聖經","舊約聖經","晨興聖言"];
+    var TREASURE_KINDS = ["兒童詩歌","大本詩歌","小本詩歌","新約聖經","舊約聖經","晨興聖言"];
+    var PLAYER_COLORS = ["#d94f4f","#3b82c4","#43a05c","#e8a13a","#8b5fc7","#e06ba7","#14a8a0","#7c6a4f"];
+    var DEFAULT_NAMES = ["第一組","第二組","第三組","第四組","第五組","第六組","第七組","第八組"];
+
+    var QA = [
+      ["新約聖經共有幾卷書？","27 卷"],
+      ["舊約聖經共有幾卷書？","39 卷"],
+      ["聖經中，用哪幾種石來表明基督？請說出三種","磐石、房角石（寶貴的石頭）、活石"],
+      ["主耶穌在世盡職多久？","三年半"],
+      ["請說出啟示錄中七個召會中的其中三個","以弗所、士每拿、別迦摩、推雅推喇、撒狄、非拉鐵非、老底嘉（任三個）"],
+      ["約拿在大魚腹中幾天幾夜？","三天三夜"],
+      ["主耶穌把天國的鑰匙交給哪一位門徒？","彼得"],
+      ["馬太福音中說到主耶穌的家譜，請說出其中三人","亞伯拉罕、以撒、雅各（或大衛、所羅門、約瑟，任三人）"],
+      ["「必有童女懷孕生子，人要稱祂的名為以馬內利」——以馬內利是什麼意思？","神與我們同在"],
+      ["馬太福音 17 章，主耶穌在高山上變化形象時，哪兩位舊約人物顯現並與耶穌談話？","摩西和以利亞"],
+      ["主耶穌復活後，第一個向誰顯現？","抹大拉的馬利亞"],
+      ["舊約的律法是在哪一座山上頒布的？","西奈山"],
+      ["主耶穌復活後，總共向門徒顯現多久（幾天）？","四十天"],
+      ["詩篇是被稱為誰的詩？","大衛的詩（詩篇多為大衛所作）"],
+      ["哪一位人物被稱為信心之父？","亞伯拉罕"],
+      ["新約聖經的四福音書是哪四卷書？","馬太福音、馬可福音、路加福音、約翰福音"],
+      ["使徒保羅之前的名字是什麼？","掃羅"],
+      ["哪一位先知被扔在獅子坑中，而平安出來？","但以理"],
+      ["主耶穌立了幾位使徒？","十二位"],
+      ["主耶穌釘死後在第幾天復活？","第三天"],
+      ["主耶穌行神蹟，用幾條魚、幾個餅餵飽五千人？","五個餅、二條魚"],
+      ["靈裡貧窮的人有福了，因為…？","諸天之國是他們的"],
+      ["溫柔的人有福了，因為他們…？","必承受地土"],
+      ["憐憫人的人有福了，因為他們…？","必蒙憐憫"],
+      ["製造和平的人有福了，因為他們…？","必稱為神的兒子"],
+      ["哀慟的人有福了，因為他們…？","必得安慰"],
+      ["飢渴慕義的人有福了，因為他們…？","必得飽足"],
+      ["清心的人有福了，因為他們…？","必看見神"],
+      ["為義受逼迫的人有福了，因為…？","諸天之國是他們的"],
+      ["與神同行 300 年，最後被神接去的是哪一位人物？","以諾"],
+      ["哪一位聖經人物為耶和華神建造聖殿？","所羅門"],
+      ["「無論在什麼地方傳揚這福音，也要述說這女人所行的，作為對她的記念」——這女人所行的是什麼？","她打破玉瓶，用真哪噠香膏膏了主耶穌（馬可福音 14 章）"],
+      ["伯大尼之家住了哪三個人？","馬大、馬利亞、拉撒路"],
+      ["聖經中最常用哪一種動物來代表基督徒，又用哪一種動物代表逼迫基督徒的惡人？","綿羊（基督徒）／狼（惡人）"],
+      ["「我的殿必稱為…」請接下半句","萬國禱告的殿（馬可福音 11:17）"],
+      ["「…，比財主進神的國還容易」——請填空","駱駝穿過鍼的眼"],
+      ["請說出聖經中最大的兩條誡命（馬可福音 12:29-31）","你要全心、全魂、全心思並全力，愛主你的神；要愛鄰舍如同自己"]
+    ];
+
+    var SING = [
+      ["大本詩歌 12 首","當我觀賞，父你廣大的創造…祢何稀奇，祢何偉大"],
+      ["大本詩歌 36 首","我們不會疲倦不唱這首舊詩章…神的兒女有權力…榮耀歸神，阿利路亞"],
+      ["大本詩歌 136 首","愛主的人都來…樂哉，白白恩典"],
+      ["大本詩歌 142 首","涼爽，祢像柔和微風…又像天上膏油"],
+      ["大本詩歌 210 首","主，求你向我吹聖靈…我是呼出我的愁苦…祢所有豐富"],
+      ["大本詩歌 247 首","驚人恩典，何等甘甜…前盲，今不摸索"],
+      ["大本詩歌 269 首","我如困鹿切慕溪水…並祢復甦恩典"],
+      ["大本詩歌 491 首（唱出第二節）","四圍鮮花敗落，主愛不凋殘，地上日光滅沒，天光仍燦爛；主如一袋沒藥，整夜在我懷，直到晨曦破曉，必與我同在。"],
+      ["小本詩歌 828 首","你若渴慕得著主…因這世界非祂居所"],
+      ["小本詩歌 912 首","我們燈裡有油…不斷轉回到靈裡"],
+      ["小本詩歌 323 首","轉轉我轉向你…你是我惟一所需"],
+      ["小本詩歌 311 首","沉醉在祢愛裡，滋潤新鮮…你的愛原與你為一"],
+      ["小本詩歌 201 首","我們的心天天被吸引…祂是天天更寶貝"],
+      ["小本詩歌 328 首","怎能鄉村女子如我…神終得心所愛"],
+      ["小本詩歌 318 首","當頭一次遇見了你…頭一次的愛…耶穌耶穌我的愛"],
+      ["小本詩歌 231 首","每我喊主耶穌…作你生命供你享"],
+      ["小本詩歌 126 首","生命的種子撒我裡…祂長大祂長大"],
+      ["小本詩歌 310 首","何等快樂日…進入祂光明的國度"],
+      ["兒童詩歌（任選一首）","請全組一起唱一首兒童詩歌"]
+    ];
+
+    var VERSES = [
+      ["馬太福音 16:24","耶穌對門徒說，若有人要跟從我，就當否認己，背起他的十字架，並跟從我。"],
+      ["馬太福音 16:25","因為凡要救自己魂生命的，必喪失魂生命；凡為我喪失自己魂生命的，必得著魂生命。"],
+      ["腓立比書 3:10","使我認識基督、並祂復活的大能、以及同祂受苦的交通，模成祂的死。"],
+      ["以弗所書 5:25","你們作丈夫的，要愛你們的妻子，正如基督愛召會，為召會捨了自己。"],
+      ["羅馬書 1:16-17","我不以福音為恥；這福音本是神的大能，要救一切相信的。因為神的義在這福音上，本於信顯示與信，如經上所記：「義人必本於信得生並活著。」"],
+      ["羅馬書 8:2","因為生命之靈的律，在基督耶穌裡已經釋放了我，使我脫離了罪與死的律。"],
+      ["歌羅西書 2:9","因為神格一切的豐滿，都有形有體地居住在基督裡面。"],
+      ["以弗所書 5:18","不要醉酒，醉酒使人放蕩，乃要被聖靈充溢。"],
+      ["羅馬書 8:11","然而那叫耶穌從死人中復活者的靈，若住在你們裡面，那叫基督從死人中復活的，也必藉著住在你們裡面的祂的靈，賜生命給你們必死的身體。"],
+      ["哥林多前書 6:17","但與主聯合的，便是與主成為一靈。"],
+      ["創世記 1:26","神說，我們要照著我們的形像，按著我們的樣式造人，使他們管理海裡的魚、空中的鳥、地上的牲畜、和全地，並地上所爬的一切爬物。"],
+      ["約翰福音 6:63","賜人生命的乃是靈，肉是無益的；我對你們所說的話，就是靈，就是生命。"],
+      ["約翰福音 6:57","活的父怎樣差我來，我又因父活著，照樣，那吃我的人，也要因我活著。"],
+      ["約翰福音 1:18","從來沒有人看見神，只有在父懷裡的獨生子，將祂表明出來。"],
+      ["馬太福音 4:4","人活著不是單靠食物，乃是靠神口裡所出的一切話。"],
+      ["腓立比書 4:13","我靠著那加給我力量的，凡事都能作。"],
+      ["詩篇 90:10","我們一生的年日是七十歲，若是強壯可到八十歲；但其中所矜誇的，不過是勞苦愁煩，轉眼成空，我們便如飛而去。"],
+      ["馬太福音 16:18","我要把我的召會建造在這磐石上，陰間的門不能勝過她。"],
+      ["馬太福音 11:28","凡勞苦擔重擔的，可以到我這裡來，我必使你們得安息。"],
+      ["哥林多後書 5:17","因此，若有人在基督裡，他就是新造；舊事已過，看哪，都變成新的了。"],
+      ["以賽亞書 40:31","但那等候耶和華的必重新得力；他們必如鷹展翅上騰；他們奔跑卻不困倦，行走卻不疲乏。"],
+      ["約翰福音 1:1","太初有話，話與神同在，話就是神。"],
+      ["啟示錄 1:11","你所看見的，當寫在書上，寄給那七個召會：給以弗所、給士每拿、給別迦摩、給推雅推喇、給撒狄、給非拉鐵非、給老底嘉。"],
+      ["哥林多前書 12:13","因為我們不拘是猶太人或希利尼人，是為奴的或自主的，都已經在一位靈裡受浸，成了一個身體，且都得以喝一位靈。"],
+      ["約翰一書 4:15","凡承認耶穌是神的兒子的，神就住在他裡面，他也住在神裡面。"],
+      ["馬太福音 16:19","我要把諸天之國的鑰匙給你，凡你在地上捆綁的，必是在諸天之上已經捆綁的；凡你在地上釋放的，必是在諸天之上已經釋放的。"],
+      ["馬太福音 6:10","願你的國來臨，願你的旨意行在地上，如同行在天上。"],
+      ["約翰福音 15:4","你們要住在我裡面，我也住在你們裡面。枝子若不住在葡萄樹上，自己就不能結果子；你們若不住在我裡面，也是這樣。"],
+      ["加拉太書 2:20","我已經與基督同釘十字架；現在活著的，不再是我，乃是基督在我裡面活著；並且我如今在肉身裡所活的生命，是我在神兒子的信裡，與祂聯結所活的，祂是愛我，為我捨了自己。"],
+      ["約翰福音 15:5","我是葡萄樹，你們是枝子；住在我裡面的，我也住在他裡面，這人就多結果子；因為離了我，你們就不能作什麼。"],
+      ["約翰福音 17:3","認識你獨一的真神，並你所差來的耶穌基督，這就是永遠的生命。"],
+      ["約翰福音 14:6","我就是道路、實際、生命；若不藉著我，沒有人能到父那裡去。"],
+      ["約翰福音 8:12","我是世界的光，跟從我的，就絕不在黑暗裡行，必要得著生命的光。"],
+      ["詩篇 27:4","有一件事，我曾求耶和華，我還要尋求：就是一生一世住在耶和華的殿中，瞻仰祂的榮美，在祂的殿裡求問。"],
+      ["馬太福音 6:34","所以你們不要為明天憂慮，因為明天自有它的憂慮；一天的難處一天當就夠了。"],
+      ["馬太福音 7:7","你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。"],
+      ["馬可福音 11:24","所以我告訴你們，凡你們禱告祈求的，無論是什麼，只要信已經得著了，就必得著。"]
+    ];
+
+    var ACTS = ["挪亞方舟","摩西分紅海","大衛打敗歌利亞","五餅二魚","耶穌行走水面","浪子回頭","好撒瑪利亞人","保羅在大馬色路上遇見主","但以理在獅子坑","耶穌復活","施洗約翰","巴別塔"];
+
+    /* ================= STATE ================= */
+    var mode = "quick";
+    var playerCount = 6;
+    var players = [];
+    var current = 0;
+    var busy = false;
+    var gameOver = false;
+    var questionDeck = [], treasureDeck = [], treasureDiscard = [];
+    var pendingTreasures = [];   /* treasures earned while moving */
+    var pendingLanding = null;   /* cell index to resolve after treasure modals */
+    var currentCard = null;      /* question card being judged */
+    var timerId = null, timerLeft = 0;
+    var turnCount = 0;
+    var gameStarted = false;
+    var isRestoring = false;
+    var lastDice = 6;
+    var SAVE_KEY = "spiritual-monopoly-save-v1";
+
+    function $(id) { return document.getElementById(id); }
+    function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    /* ================= PERSISTENCE (same device / same browser) ================= */
+    function saveGame() {
+      if (!gameStarted || isRestoring || !players.length) return;
+      try {
+        var data = {
+          version: 1,
+          savedAt: Date.now(),
+          mode: mode,
+          playerCount: playerCount,
+          players: players,
+          current: current,
+          gameOver: gameOver,
+          turnCount: turnCount,
+          questionDeck: questionDeck,
+          treasureDeck: treasureDeck,
+          treasureDiscard: treasureDiscard,
+          pendingTreasures: pendingTreasures,
+          pendingLanding: pendingLanding,
+          currentCard: currentCard,
+          lastDice: lastDice,
+          logHTML: $("log") ? $("log").innerHTML : "",
+          statusText: $("statusLine") ? $("statusLine").textContent : ""
+        };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+      } catch (e) { /* storage unavailable (private mode etc.) - game still works in-session */ }
+    }
+    function loadSavedGame() {
+      try {
+        var raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return null;
+        var data = JSON.parse(raw);
+        if (!data || !data.players || !data.players.length) return null;
+        return data;
+      } catch (e) { return null; }
+    }
+    function clearSave() {
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    }
+    function restoreGame(data) {
+      isRestoring = true;
+      mode = data.mode === "full" ? "full" : "quick";
+      playerCount = data.playerCount || data.players.length;
+      players = data.players;
+      current = typeof data.current === "number" ? data.current : 0;
+      gameOver = !!data.gameOver;
+      turnCount = data.turnCount || 0;
+      questionDeck = data.questionDeck || [];
+      treasureDeck = data.treasureDeck || [];
+      treasureDiscard = data.treasureDiscard || [];
+      pendingTreasures = [];
+      pendingLanding = null;
+      currentCard = data.currentCard || null;
+      lastDice = data.lastDice || 6;
+      busy = false;
+      gameStarted = true;
+      buildCountSeg();
+      buildSetup();
+      /* Keep the setup inputs in sync so 「再玩一局」 reuses the same group names */
+      players.forEach(function (p, idx) {
+        var nEl = $("pname" + idx), mEl = $("pmotto" + idx);
+        if (nEl) nEl.value = p.name || DEFAULT_NAMES[idx];
+        if (mEl) mEl.value = p.motto || "";
+      });
+      updateModeDesc();
+      $("setupView").classList.add("hidden");
+      $("gameView").classList.remove("hidden");
+      drawDice(lastDice);
+      buildBoard();
+      if (data.logHTML) $("log").innerHTML = data.logHTML;
+      renderPawns();
+      renderPanels();
+      updateTurnUI();
+      isRestoring = false;
+      if (gameOver) {
+        setStatus("上一局已經結束，按「重新開始」可以再玩一局");
+      } else if (currentCard) {
+        setStatus("已恢復上次進度：請繼續回答這一題");
+        /* Re-open the interrupted question so no progress is lost */
+        var savedCard = currentCard;
+        currentCard = null;
+        /* Put the card back and show it again */
+        currentCard = savedCard;
+        setTimeout(function () { showQuestionRestored(savedCard); }, 350);
+      } else {
+        setStatus("已恢復上次的遊戲進度，輪到 " + players[current].name + "，請擲骰子");
+      }
+      toast("已恢復上次的遊戲進度");
+      window.scrollTo({ top: 0 });
+    }
+    function showQuestionRestored(card) {
+      /* Show a previously saved question card without drawing a new one */
+      var label = QTYPE_LABEL[card.type];
+      var qt = $("qType");
+      qt.textContent = label[0];
+      qt.className = "qtype " + label[1];
+      $("qTitle").textContent = card.type === "act" ? "請比出這個題目，讓全組猜：" : card.title;
+      var body = "";
+      if (card.type === "sing") body = "提示歌詞：" + card.body + "\n全組一起唱，唱得出來就算答對！";
+      else if (card.type === "act") body = "限時 60 秒，只能比手畫腳、不能出聲；全組猜中算答對。";
+      else if (card.type === "verse") body = "請背出這節經文，由大家評斷是否正確。";
+      else body = "請全組一起回答，由大家評斷。";
+      $("qBody").textContent = body;
+      $("answerBox").classList.add("hidden");
+      $("answerBox").textContent = "";
+      $("showAnswerBtn").classList.toggle("hidden", !(card.answer));
+      $("timerZone").classList.toggle("hidden", card.type !== "act");
+      stopTimer();
+      $("timerDisplay").textContent = "60";
+      $("timerDisplay").classList.remove("low");
+      $("timerBtn").textContent = "開始計時 60 秒";
+      $("timerBtn").disabled = false;
+      busy = true;
+      $("questionModal").classList.remove("hidden");
+    }
+
+    /* ================= SETUP ================= */
+    function buildCountSeg() {
+      var seg = $("countSeg"), html = "";
+      for (var n = 2; n <= 8; n++) {
+        html += '<button type="button" data-count="' + n + '"' + (n === playerCount ? ' class="active"' : '') + '>' + n + ' 人</button>';
+      }
+      seg.innerHTML = html;
+      var btns = seg.querySelectorAll("button");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].addEventListener("click", function () {
+          var n = parseInt(this.getAttribute("data-count"), 10);
+          if (n === playerCount) return;
+          playerCount = n;
+          buildCountSeg();
+          buildSetup();
+        });
+      }
+    }
+    function buildSetup() {
+      var saved = [];
+      for (var k = 0; k < 8; k++) {
+        var nEl = $("pname" + k), mEl = $("pmotto" + k);
+        if (nEl) saved.push({ name: nEl.value, motto: mEl ? mEl.value : "" });
+      }
+      var grid = $("setupGrid"), html = "";
+      for (var i = 0; i < playerCount; i++) {
+        var nm = saved[i] ? saved[i].name : DEFAULT_NAMES[i];
+        var mt = saved[i] ? saved[i].motto : "";
+        html += '<div class="player-setup">'
+          + '<div class="pname-row"><span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span><b>第 ' + (i + 1) + ' 位玩家</b></div>'
+          + '<label for="pname' + i + '">小組名稱</label><input type="text" id="pname' + i + '" value="' + esc(nm) + '" maxlength="12" />'
+          + '<label for="pmotto' + i + '" style="margin-top:8px;">小組宣告（選填）</label><input type="text" id="pmotto' + i + '" value="' + esc(mt) + '" placeholder="例如：為著召會生活！" maxlength="24" />'
+          + '</div>';
+      }
+      grid.innerHTML = html;
+      updateModeDesc();
+    }
+    function updateModeDesc() {
+      $("modeDesc").textContent = mode === "quick"
+        ? "目標：主日 6、禱告 3、小排 3、特會各 1，一次聚會玩得完。"
+        : "目標：主日 12、禱告 6、小排 6、特會各 1（檔案原紀錄卡數目）。";
+      $("modeQuick").classList.toggle("active", mode === "quick");
+      $("modeFull").classList.toggle("active", mode === "full");
+    }
+    $("modeQuick").addEventListener("click", function () { mode = "quick"; updateModeDesc(); });
+    $("modeFull").addEventListener("click", function () { mode = "full"; updateModeDesc(); });
+
+    /* ================= BOARD ================= */
+    function cellPos(i) {
+      if (i <= 11) return { row: 12, col: 12 - i };
+      if (i <= 22) return { row: 12 - (i - 11), col: 1 };
+      if (i <= 33) return { row: 1, col: 1 + (i - 22) };
+      return { row: 1 + (i - 33), col: 12 };
+    }
+    function buildBoard() {
+      var board = $("board");
+      var centers = board.querySelector(".board-center");
+      board.innerHTML = "";
+      board.appendChild(centers);
+      for (var i = 0; i < 44; i++) {
+        var pos = cellPos(i), info = TYPE_INFO[BOARD[i]];
+        var d = document.createElement("div");
+        d.className = "cell " + info.cls;
+        d.id = "cell" + i;
+        d.style.gridRow = pos.row;
+        d.style.gridColumn = pos.col;
+        d.title = BOARD[i];
+        d.innerHTML = '<span class="cnum">' + i + '</span><span>' + esc(info.short).replace(/\n/g, "<br>") + '</span><span class="pawns"></span>';
+        board.appendChild(d);
+      }
+      var legend = $("legend"), seen = {}, lh = "";
+      Object.keys(TYPE_INFO).forEach(function (name) {
+        if (seen[name]) return; seen[name] = 1;
+        lh += '<span><i class="' + TYPE_INFO[name].cls + '" style="border:1px solid rgba(0,0,0,.15);"></i>' + esc(name) + '</span>';
+      });
+      legend.innerHTML = lh;
+    }
+    function renderPawns() {
+      for (var i = 0; i < 44; i++) {
+        var holder = $("cell" + i).querySelector(".pawns");
+        holder.innerHTML = "";
+      }
+      players.forEach(function (p, idx) {
+        var holder = $("cell" + p.pos).querySelector(".pawns");
+        var s = document.createElement("span");
+        s.className = "pawn" + (idx === current && !gameOver ? " here" : "");
+        s.style.background = PLAYER_COLORS[idx];
+        s.title = p.name;
+        holder.appendChild(s);
+      });
+    }
+
+    /* ================= DICE ================= */
+    var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    function drawDice(n) {
+      var dice = $("dice"), html = "";
+      for (var i = 0; i < 9; i++) html += '<span class="pip' + (PIPS[n].indexOf(i) >= 0 ? " on" : "") + '"></span>';
+      dice.innerHTML = html;
+    }
+
+    /* ================= PANELS & LOG ================= */
+    function renderPanels() {
+      var targets = TARGETS[mode], html = "";
+      players.forEach(function (p, idx) {
+        var kinds = {};
+        p.treasures.forEach(function (t) { kinds[t] = 1; });
+        var allKinds = TREASURE_KINDS.every(function (k) { return kinds[k]; });
+        html += '<div class="pcard' + (idx === current && !gameOver ? " current" : "") + '">'
+          + '<div class="phead"><span class="dot" style="background:' + PLAYER_COLORS[idx] + '"></span><b>' + esc(p.name) + '</b>'
+          + (allKinds ? '<span class="badge-done">恩賜滿滿</span>' : '')
+          + (p.motto ? '<span class="motto">「' + esc(p.motto) + '」</span>' : '')
+          + '</div><div class="prog">';
+        CATS.forEach(function (c) {
+          var have = Math.min(p.stamps[c.key], targets[c.key]), pct = Math.round(have / targets[c.key] * 100);
+          html += '<div class="prog-row' + (p.stamps[c.key] >= targets[c.key] ? " full" : "") + '"><span class="lbl">' + c.label.replace("特會", "").replace("竹苗地區", "竹苗").replace("新春華語", "新春") + '</span>'
+            + '<span class="bar"><i style="width:' + pct + '%"></i></span><span class="cnt">' + p.stamps[c.key] + '/' + targets[c.key] + '</span></div>';
+        });
+        var tmod = p.talents % 10;
+        var tFill = p.talents === 0 ? 0 : (tmod === 0 ? 10 : tmod);
+        var tNext = 10 - tmod;
+        html += '</div>'
+          + '<div class="talent-row"><span class="talent-label">他連得（屬靈財產）</span>'
+          + '<span class="bar"><i style="width:' + (tFill * 10) + '%"></i></span>'
+          + '<span class="cnt">' + p.talents + ' 個</span>'
+          + '<span class="talent-next">再 ' + tNext + ' 個就有獎勵</span></div>'
+          + '<div class="treasures">寶物：'
+          + (p.treasures.length ? p.treasures.map(function (t) { return '<span class="titem">' + esc(t) + '</span>'; }).join("") : '<span class="none">尚無寶物</span>')
+          + '</div></div>';
+      });
+      $("playerPanels").innerHTML = html;
+    }
+    function log(msg) {
+      turnCount++;
+      var el = $("log");
+      var d = document.createElement("div");
+      d.innerHTML = '<span class="lt">#' + turnCount + '</span>' + msg;
+      el.insertBefore(d, el.firstChild);
+      saveGame();
+    }
+    var toastTimer = null;
+    function toast(msg) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 2600);
+    }
+
+    /* ================= DECKS ================= */
+    function buildQuestionDeck() {
+      var deck = [];
+      QA.forEach(function (q) { deck.push({ type: "qa", title: q[0], answer: q[1] }); });
+      SING.forEach(function (s) { deck.push({ type: "sing", title: "請唱：" + s[0], body: s[1] }); });
+      VERSES.forEach(function (v) { deck.push({ type: "verse", title: "請背誦：" + v[0], answer: v[1] }); });
+      ACTS.forEach(function (a) { deck.push({ type: "act", title: a }); });
+      return shuffle(deck);
+    }
+    function drawQuestion() {
+      if (!questionDeck.length) questionDeck = buildQuestionDeck();
+      return questionDeck.pop();
+    }
+    function drawTreasure() {
+      if (!treasureDeck.length) { treasureDeck = shuffle(treasureDiscard.slice()); treasureDiscard = []; }
+      return treasureDeck.pop();
+    }
+
+    /* ================= GAME FLOW ================= */
+    function startGame() {
+      clearSave();
+      players = [];
+      for (var i = 0; i < playerCount; i++) {
+        var nameEl = $("pname" + i);
+        var mottoEl = $("pmotto" + i);
+        var name = nameEl ? nameEl.value.trim() : DEFAULT_NAMES[i];
+        var motto = mottoEl ? mottoEl.value.trim() : "";
+        if (!name) name = DEFAULT_NAMES[i];
+        var stamps = {}; CATS.forEach(function (c) { stamps[c.key] = 0; });
+        players.push({ name: name, motto: motto, pos: 0, stamps: stamps, treasures: [], talents: 0 });
+      }
+      current = 0; busy = false; gameOver = false; turnCount = 0; lastDice = 6; currentCard = null;
+      gameStarted = true;
+      questionDeck = buildQuestionDeck();
+      treasureDeck = shuffle(TREASURE_DECK.slice());
+      treasureDiscard = [];
+      pendingTreasures = []; pendingLanding = null;
+      $("log").innerHTML = "";
+      $("setupView").classList.add("hidden");
+      $("gameView").classList.remove("hidden");
+      drawDice(6);
+      buildBoard();
+      renderPawns();
+      renderPanels();
+      updateTurnUI();
+      setStatus("按下「擲骰子」，由 " + players[0].name + " 先開始");
+      log("遊戲開始（" + (mode === "quick" ? "快速模式" : "完整模式") + "），從伯特利出發，祝大家滿得恩典與恩賜！");
+      saveGame();
+      window.scrollTo({ top: 0 });
+    }
+    function updateTurnUI() {
+      if (!players.length) return;
+      var p = players[current];
+      $("turnDot").style.background = PLAYER_COLORS[current];
+      $("turnText").textContent = gameOver ? "遊戲結束" : "輪到：" + p.name;
+      $("rollBtn").disabled = busy || gameOver;
+      renderPawns();
+      renderPanels();
+      saveGame();
+    }
+    function setStatus(msg) { $("statusLine").textContent = msg; }
+
+    function rollDice() {
+      if (busy || gameOver) return;
+      busy = true;
+      updateTurnUI();
+      var dice = $("dice");
+      dice.classList.add("rolling");
+      setStatus(players[current].name + " 擲骰子中…");
+      var ticks = 0;
+      var iv = setInterval(function () {
+        drawDice(1 + Math.floor(Math.random() * 6));
+        if (++ticks >= 7) {
+          clearInterval(iv);
+          dice.classList.remove("rolling");
+          var n = 1 + Math.floor(Math.random() * 6);
+          lastDice = n;
+          drawDice(n);
+          log(esc(players[current].name) + " 擲出 <b>" + n + "</b> 點");
+          setStatus(players[current].name + " 擲出 " + n + " 點，前進中…");
+          moveSteps(n);
+        }
+      }, 80);
+    }
+    function moveSteps(n) {
+      var p = players[current];
+      var step = 0;
+      var iv = setInterval(function () {
+        p.pos = (p.pos + 1) % 44;
+        step++;
+        if (BOARD[p.pos] === "恩典與恩賜") pendingTreasures.push(p.pos);
+        renderPawns();
+        if (step >= n) {
+          clearInterval(iv);
+          pendingLanding = p.pos;
+          saveGame();
+          setTimeout(resolveNext, 320);
+        }
+      }, 300);
+    }
+    function resolveNext() {
+      if (pendingTreasures.length) {
+        pendingTreasures.shift();
+        showTreasure();
+        return;
+      }
+      var idx = pendingLanding;
+      pendingLanding = null;
+      resolveLanding(idx);
+    }
+    function showTreasure() {
+      var p = players[current];
+      var t = drawTreasure();
+      p.treasures.push(t);
+      treasureDiscard.push(t);
+      var kinds = {};
+      p.treasures.forEach(function (x) { kinds[x] = 1; });
+      var allKinds = TREASURE_KINDS.every(function (k) { return kinds[k]; });
+      $("treasureName").textContent = t;
+      $("treasureNote").textContent = p.name + " 得到寶物「" + t + "」" + (allKinds ? "，並集滿 6 種寶物，獲得「恩賜滿滿」徽章！" : "（已收集 " + Object.keys(kinds).length + " / 6 種）");
+      log(esc(p.name) + " 經過恩典與恩賜，抽到寶物「" + t + "」");
+      renderPanels();
+      saveGame();
+      $("treasureModal").classList.remove("hidden");
+    }
+    $("treasureOkBtn").addEventListener("click", function () {
+      $("treasureModal").classList.add("hidden");
+      setTimeout(resolveNext, 150);
+    });
+
+    function resolveLanding(idx) {
+      var p = players[current];
+      var name = BOARD[idx];
+      if (name === "伯特利") {
+        setStatus(p.name + " 回到起點「伯特利」，休息一下");
+        log(esc(p.name) + " 回到起點「伯特利」");
+        saveGame();
+        endTurn(false);
+      } else if (name === "恩典與恩賜") {
+        setStatus(p.name + " 停在恩典與恩賜，寶物已經抽好了");
+        log(esc(p.name) + " 停在「恩典與恩賜」");
+        endTurn(false);
+      } else if (name === "陳弟兄家喝咖啡") {
+        setStatus(p.name + " 到陳弟兄家喝咖啡，休息一下，再擲一次！");
+        log(esc(p.name) + " 停在「陳弟兄家喝咖啡」，再擲一次");
+        toast("☕ " + p.name + "：喝杯咖啡，再擲一次！");
+        busy = false;
+        saveGame();
+        updateTurnUI();
+      } else {
+        setStatus(p.name + " 停在「" + name + "」，抽一張問題卡");
+        log(esc(p.name) + " 停在「" + esc(name) + "」，抽問題卡");
+        setTimeout(showQuestion, 350);
+      }
+    }
+
+    /* ================= QUESTIONS ================= */
+    var QTYPE_LABEL = { qa: ["問答題", "qt-qa"], sing: ["唱詩歌", "qt-sing"], verse: ["背經節", "qt-verse"], act: ["比手畫腳", "qt-act"] };
+    function showQuestion() {
+      currentCard = drawQuestion();
+      var card = currentCard;
+      var label = QTYPE_LABEL[card.type];
+      var qt = $("qType");
+      qt.textContent = label[0];
+      qt.className = "qtype " + label[1];
+      $("qTitle").textContent = card.type === "act" ? "請比出這個題目，讓全組猜：" : card.title;
+      var body = "";
+      if (card.type === "sing") body = "提示歌詞：" + card.body + "\n全組一起唱，唱得出來就算答對！";
+      else if (card.type === "act") body = "限時 60 秒，只能比手畫腳、不能出聲；全組猜中算答對。";
+      else if (card.type === "verse") body = "請背出這節經文，由大家評斷是否正確。";
+      else body = "請全組一起回答，由大家評斷。";
+      $("qBody").textContent = body;
+      $("answerBox").classList.add("hidden");
+      $("answerBox").textContent = "";
+      $("showAnswerBtn").classList.toggle("hidden", !(card.answer));
+      $("timerZone").classList.toggle("hidden", card.type !== "act");
+      stopTimer();
+      $("timerDisplay").textContent = "60";
+      $("timerDisplay").classList.remove("low");
+      $("timerBtn").textContent = "開始計時 60 秒";
+      $("timerBtn").disabled = false;
+      $("questionModal").classList.remove("hidden");
+      saveGame();
+    }
+    $("showAnswerBtn").addEventListener("click", function () {
+      if (!currentCard) return;
+      var box = $("answerBox");
+      box.textContent = "答案：" + currentCard.answer;
+      box.classList.remove("hidden");
+      $("showAnswerBtn").classList.add("hidden");
+    });
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+    $("timerBtn").addEventListener("click", function () {
+      stopTimer();
+      timerLeft = 60;
+      $("timerBtn").disabled = true;
+      $("timerBtn").textContent = "計時中…";
+      timerId = setInterval(function () {
+        timerLeft--;
+        var d = $("timerDisplay");
+        d.textContent = timerLeft;
+        d.classList.toggle("low", timerLeft <= 10);
+        if (timerLeft <= 0) {
+          stopTimer();
+          $("timerBtn").textContent = "時間到！";
+          toast("⏰ 時間到！請評斷是否猜中");
+        }
+      }, 1000);
+      $("timerDisplay").textContent = "60";
+    });
+    var pendingRewardCb = null;
+    function showReward(p, gain, milestone) {
+      $("rewardBig").textContent = milestone + " 個他連得";
+      $("rewardTitle").textContent = "🎉 " + p.name + " 累積滿 " + milestone + " 個他連得！";
+      $("rewardBody").textContent = "這次答對獲得 " + gain + " 個他連得，屬靈財產越來越豐富了——目前共累積 " + p.talents + " 個他連得。作忠信良善的僕人，繼續為主得人、得地！";
+      log("🎉 " + esc(p.name) + " 累積滿 " + milestone + " 個他連得，跳出獎勵畫面！");
+      $("rewardModal").classList.remove("hidden");
+    }
+    $("rewardOkBtn").addEventListener("click", function () {
+      $("rewardModal").classList.add("hidden");
+      var cb = pendingRewardCb;
+      pendingRewardCb = null;
+      if (cb) setTimeout(cb, 150);
+    });
+    function judge(correct) {
+      stopTimer();
+      $("questionModal").classList.add("hidden");
+      var p = players[current];
+      var cellName = BOARD[p.pos];
+      var key = TYPE_INFO[cellName].key;
+      var milestone = 0, gain = 0;
+      if (correct && key) {
+        p.stamps[key]++;
+        var isVerse = currentCard && currentCard.type === "verse";
+        if (isVerse) {
+          var verseOptions = [1, 2, 5];
+          gain = verseOptions[Math.floor(Math.random() * verseOptions.length)];
+        } else {
+          gain = 1 + Math.floor(Math.random() * 2);
+        }
+        var before = p.talents;
+        p.talents += gain;
+        if (Math.floor(p.talents / 10) > Math.floor(before / 10)) milestone = Math.floor(p.talents / 10) * 10;
+        log(esc(p.name) + " 答對了！「" + cellName + "」+1（" + p.stamps[key] + "/" + TARGETS[mode][key] + "），獲得 " + gain + " 個他連得（共 " + p.talents + " 個）");
+        setStatus(p.name + " 答對了，「" + cellName + "」收集 +1，並獲得 " + gain + " 個他連得");
+        toast("✓ " + p.name + " 答對了！+" + gain + " 個他連得");
+      } else {
+        log(esc(p.name) + " 答錯了，這次沒有得到印章");
+        setStatus(p.name + " 答錯了，沒關係，繼續加油");
+        toast(p.name + " 答錯了，下次再接再厲");
+      }
+      currentCard = null;
+      renderPanels();
+      saveGame();
+      if (milestone) {
+        pendingRewardCb = function () { finishJudge(p, correct); };
+        setTimeout(function () { showReward(p, gain, milestone); }, 250);
+        return;
+      }
+      finishJudge(p, correct);
+    }
+    function finishJudge(p, correct) {
+      if (correct && checkWin(p)) { showWinner(p); return; }
+      endTurn(false);
+    }
+    $("correctBtn").addEventListener("click", function () { judge(true); });
+    $("wrongBtn").addEventListener("click", function () { judge(false); });
+    function checkWin(p) {
+      var t = TARGETS[mode];
+      return CATS.every(function (c) { return p.stamps[c.key] >= t[c.key]; });
+    }
+    function showWinner(p) {
+      gameOver = true;
+      busy = false;
+      $("winnerTitle").textContent = p.name + " 獲勝！";
+      $("winnerBody").textContent = (p.motto ? "「" + p.motto + "」—— " : "") + p.name + " 集滿了紀錄卡上的全部目標：主日聚會、禱告聚會、小排聚會與各項特會都完成了，還收集了 " + p.treasures.length + " 件寶物，並累積了 " + p.talents + " 個他連得作為屬靈財產。感謝主，滿得恩典與恩賜！";
+      log("🏆 " + esc(p.name) + " 集滿全部目標，贏得這局遊戲！");
+      updateTurnUI();
+      $("winnerModal").classList.remove("hidden");
+    }
+    function endTurn() {
+      current = (current + 1) % players.length;
+      busy = false;
+      updateTurnUI();
+      setStatus("輪到 " + players[current].name + "，請擲骰子");
+      saveGame();
+    }
+
+    /* ================= WIRING ================= */
+    $("rollBtn").addEventListener("click", rollDice);
+    $("startBtn").addEventListener("click", startGame);
+    $("restartBtn").addEventListener("click", function () {
+      stopTimer();
+      ["questionModal", "treasureModal", "winnerModal", "rewardModal"].forEach(function (id) { $(id).classList.add("hidden"); });
+      pendingRewardCb = null;
+      clearSave();
+      gameStarted = false;
+      players = [];
+      currentCard = null;
+      pendingTreasures = []; pendingLanding = null;
+      $("gameView").classList.add("hidden");
+      $("setupView").classList.remove("hidden");
+      buildSetup();
+      toast("已重新開始，舊的遊戲紀錄已清除");
+      window.scrollTo({ top: 0 });
+    });
+    $("winnerRestartBtn").addEventListener("click", function () {
+      $("winnerModal").classList.add("hidden");
+      startGame();
+    });
+    $("winnerCloseBtn").addEventListener("click", function () { $("winnerModal").classList.add("hidden"); });
+    function openRules() { $("rulesModal").classList.remove("hidden"); }
+    function closeRules() { $("rulesModal").classList.add("hidden"); }
+    $("rulesBtnSetup").addEventListener("click", openRules);
+    $("rulesBtnGame").addEventListener("click", openRules);
+    $("rulesCloseBtn").addEventListener("click", closeRules);
+    $("rulesModal").addEventListener("click", function (e) { if (e.target === this) closeRules(); });
+
+    buildCountSeg();
+    buildSetup();
+    drawDice(6);
+    /* Auto-restore: if a game was in progress and the page was closed
+       without pressing 「重新開始」, reopening restores the exact progress. */
+    (function () {
+      var saved = loadSavedGame();
+      if (saved) {
+        var note = $("restoreNote");
+        if (note) note.classList.remove("hidden");
+        setTimeout(function () { restoreGame(saved); }, 60);
+      }
+    })();
+    /* Also save right before the page is hidden/closed as a safety net */
+    window.addEventListener("pagehide", saveGame);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") saveGame(); });
+    </script>
+  </body>
+</html>
