@@ -344,6 +344,10 @@
       }
       .net-bar .net-actions { display: flex; flex-wrap: wrap; gap: 8px; }
       .net-bar button { min-height: 40px; padding: .35rem .8rem; font-size: .9rem; }
+      .team-edit { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 14px; }
+      .team-edit label { flex: 1 1 200px; font-size: .85rem; color: var(--ink-soft); display: grid; gap: 2px; }
+      .team-edit label .lbl-row { display: flex; justify-content: space-between; }
+      .team-edit button { min-height: 44px; }
       .wait-hint {
         background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 10px;
         padding: 8px 12px; font-weight: 700; margin-bottom: 12px; text-align: center;
@@ -377,10 +381,16 @@
           </div>
           <div id="joinZone" class="hidden">
             <h2 class="serif" style="margin:0 0 8px;">加入多人房間</h2>
-            <p style="margin:0 0 14px; color:var(--ink-soft);">輸入主持人給的 6 位數字房間代碼，選擇你是哪一組。每組由一台裝置操作，其他人可以觀戰；主持人開始後會自動進入遊戲。</p>
+            <p style="margin:0 0 14px; color:var(--ink-soft);">輸入主持人給的 6 位數字房間代碼，填好你們隊伍的名稱，再選擇加入哪一組。每組由一台裝置操作，其他人可以觀戰；主持人開始後會自動進入遊戲。</p>
             <div class="join-code-row">
               <input type="text" id="joinCodeInput" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000" aria-label="房間代碼" />
               <button type="button" class="btn-primary" id="joinLookupBtn">查詢房間</button>
+            </div>
+            <div class="team-edit">
+              <label for="joinTeamName"><span class="lbl-row"><span>你們的隊伍名稱</span><span class="char-hint" id="joinTeamNameHint"></span></span>
+                <input type="text" id="joinTeamName" maxlength="12" placeholder="例如：得勝隊（留空用預設組名）" /></label>
+              <label for="joinTeamMotto"><span class="lbl-row"><span>小組宣告（選填）</span><span class="char-hint" id="joinTeamMottoHint"></span></span>
+                <input type="text" id="joinTeamMotto" maxlength="24" placeholder="例如：為著召會生活！" /></label>
             </div>
             <p id="joinStatus" role="status" style="font-weight:700; margin:12px 0 0;"></p>
             <div id="joinGroups"></div>
@@ -390,7 +400,7 @@
           <div class="mode-row" style="margin-top:0; margin-bottom:16px;">
             <span class="mode-label">小組數</span>
             <div class="seg" id="countSeg" role="group" aria-label="小組數"></div>
-            <span class="mode-desc">選 2–8 組，下面會出現對應數量的小組卡片。改小組數不會清掉已輸入的名稱。</span>
+            <span class="mode-desc" id="countDesc">選 2–8 組，下面會出現對應數量的小組卡片。改小組數不會清掉已輸入的名稱。</span>
           </div>
           <div class="setup-grid" id="setupGrid"></div>
           <div class="mode-row">
@@ -431,7 +441,15 @@
           <div class="lobby-qr" id="lobbyQr" aria-label="加入房間 QR Code"></div>
           <p id="lobbySetupSummary" style="text-align:center; color:var(--ink-soft); margin:14px 0 0;"></p>
           <h2 class="serif" style="margin:18px 0 4px;">小組加入狀況</h2>
-          <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">每組由一台裝置操作（擲骰、答題判定）；同一組的其他人可以選「觀戰」看即時進度。還沒人加入的組別，開始後由主持人裝置代為操作。</p>
+          <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">每組由一台裝置操作，答題由其他組判定；同一組的其他人可以選「觀戰」看即時進度。還沒人加入的組別，開始後由主持人裝置代為操作。加入時填的隊伍名稱會同步給所有裝置，開始前也可以在這裡修改。</p>
+          <div class="team-edit">
+            <label for="lobbyTeamName"><span class="lbl-row"><span>你們的隊伍名稱</span><span class="char-hint" id="lobbyTeamNameHint"></span></span>
+              <input type="text" id="lobbyTeamName" maxlength="12" placeholder="例如：得勝隊（留空用預設組名）" /></label>
+            <label for="lobbyTeamMotto"><span class="lbl-row"><span>小組宣告（選填）</span><span class="char-hint" id="lobbyTeamMottoHint"></span></span>
+              <input type="text" id="lobbyTeamMotto" maxlength="24" placeholder="例如：為著召會生活！" /></label>
+            <button type="button" id="lobbyRenameBtn">儲存隊名</button>
+          </div>
+          <p id="lobbyTeamHint" style="margin:8px 0 0; color:var(--ink-soft); font-size:.9rem;"></p>
           <div class="claim-list" id="lobbyGroups"></div>
           <p id="lobbyStatus" role="status" style="font-weight:700; margin:16px 0 0;"></p>
           <div class="setup-actions">
@@ -448,10 +466,21 @@
         <div class="net-bar hidden" id="netBar">
           <span id="netInfo"></span>
           <span class="net-actions">
+            <button type="button" id="renameBtn" class="hidden">改隊名</button>
             <button type="button" id="skipBtn" class="hidden">跳過這一回合（主持人）</button>
             <button type="button" id="releaseBtn" class="hidden">釋放目前組別裝置（主持人）</button>
             <button type="button" id="leaveRoomBtn">離開房間</button>
           </span>
+        </div>
+        <div class="net-bar hidden" id="renameBar">
+          <div class="team-edit" style="margin-top:0; flex:1 1 100%;">
+            <label for="gameTeamName"><span class="lbl-row"><span>你們的隊伍名稱</span><span class="char-hint" id="gameTeamNameHint"></span></span>
+              <input type="text" id="gameTeamName" maxlength="12" placeholder="例如：得勝隊" /></label>
+            <label for="gameTeamMotto"><span class="lbl-row"><span>小組宣告（選填）</span><span class="char-hint" id="gameTeamMottoHint"></span></span>
+              <input type="text" id="gameTeamMotto" maxlength="24" placeholder="例如：為著召會生活！" /></label>
+            <button type="button" id="gameRenameBtn" class="btn-primary">儲存隊名</button>
+            <button type="button" id="gameRenameCancelBtn">取消</button>
+          </div>
         </div>
         <div class="topbar">
           <div class="turn-banner"><span class="dot" id="turnDot"></span><span id="turnText" aria-live="polite">輪到…</span></div>
@@ -614,14 +643,14 @@
           <ul>
             <li>開始時隨機抽籤決定先後，之後依序輪流。輪到的小組按「擲骰子」，棋子沿格子上的箭頭方向前進 1–6 格。棋盤共 44 格，起點是右下角的「伯特利」。</li>
             <li>經過或停在「恩典與恩賜」格，抽一張寶物牌。停在該格不用答題，抽完寶物就結束回合。</li>
-            <li>停在聚會／特會格，抽一張問題卡，全組一起作答、一起評斷。答對得到該類別 1 個印章；若該類別已經集滿，這枚重複印章可以換成一個尚未集滿類別的印章，或換成額外 3 個他連得。</li>
+            <li>停在聚會／特會格，抽一張問題卡，全組一起作答，由其他組判定是否答對（答題組不能判定自己的答案）。答對得到該類別 1 個印章；若該類別已經集滿，這枚重複印章可以換成一個尚未集滿類別的印章，或換成額外 3 個他連得。</li>
             <li>停在「伯特利」休息一回合；停在「陳弟兄家喝咖啡」可以再擲一次。</li>
-            <li>每回合可以「換一題」一次。判定答對／答錯後，短時間內可以按「復原上一步」改判。</li>
+            <li>每回合可以「換一題」一次。判定答對／答錯後，短時間內判定組（或主持人）可以按「復原上一步」改判。</li>
           </ul>
           <h4>問題卡與他連得</h4>
           <ul>
-            <li>問題卡有四種：問答題、唱詩歌、背經節、比手畫腳。問答與背經可以按「顯示答案」核對（要按兩次，避免誤觸）。</li>
-            <li>比手畫腳：表演者按住「按住看題目」才看得到要比的詞，放開就隱藏，請其他人先閉眼。看好後按「開始計時 60 秒」才能判定；時間到可以重新計時。只能比手畫腳、不能出聲，全組猜中算答對。</li>
+            <li>問題卡有四種：問答題、唱詩歌、背經節、比手畫腳。判定組可以按「顯示答案」核對（要按兩次，避免誤觸）；答題組裝置不顯示答案，避免偷看。單機模式請把裝置交給其他組判定。</li>
+            <li>比手畫腳：表演者按住「按住看題目」才看得到要比的詞，放開就隱藏，請其他人先閉眼。看好後按「開始計時 60 秒」，其他組才能判定；時間到可以重新計時。只能比手畫腳、不能出聲，全組猜中由其他組判定答對。</li>
             <li>每次答對另外獲得他連得，累積為屬靈財產：一般題目隨機獲得 1 或 2 個，只有「背誦經節」隨機獲得 1、2 或 5 個。累積跨過 10 的倍數（10、20、30…）時會跳出獎勵畫面慶祝。</li>
           </ul>
           <h4>棋盤與寶物</h4>
@@ -632,9 +661,9 @@
           </ul>
           <h4>多人連線模式</h4>
           <ul>
-            <li>主持人選「建立多人房間」，設定小組後會得到 6 位數字房間代碼與加入連結（可做 QR Code）。各小組用自己的裝置打開遊戲，選「加入房間」輸入代碼，選擇自己是哪一組；每組由一台裝置操作，其他人可以觀戰。</li>
-            <li>所有裝置即時同步棋盤、印章、他連得、寶物與紀錄。只有輪到的那一組的裝置能擲骰、答題判定、換一題、抽寶物確認、換印章與領獎勵；其他裝置會顯示「等待 ○○ 組操作」。比手畫腳的題目只有輪到組的裝置按住才看得到。</li>
-            <li>主持人裝置可以開始遊戲、重新開始（回到等待畫面）、立即結算，以及在某組裝置卡住時跳過該回合或釋放該組的裝置綁定。還沒人加入的組別由主持人裝置代為操作。</li>
+            <li>主持人選「建立多人房間」，填自己隊伍的名稱並選小組數，會得到 6 位數字房間代碼與加入連結（可做 QR Code），並自動加入第一組。各小組用自己的裝置打開遊戲，選「加入房間」輸入代碼，填自己的隊伍名稱（最多 12 字，可加小組宣告）再選組別；隊名不能與其他隊伍重複。等待室與遊戲中都可以修改自己隊名，會即時同步到所有裝置的等待室、棋盤、紀錄卡、回合提示與遊戲紀錄。</li>
+            <li>所有裝置即時同步棋盤、印章、他連得、寶物與紀錄。只有輪到的那一組的裝置能擲骰、換一題、抽寶物確認、換印章與領獎勵；答對／答錯由其他已加入組別的裝置判定（任一組，先按先算），答題組不能自判，觀戰裝置不能判定。比手畫腳的題目只有輪到組的裝置按住才看得到，判定裝置只看到判定介面與計時狀態。</li>
+            <li>主持人裝置可以開始遊戲、重新開始（回到等待畫面）、立即結算，以及在某組裝置卡住時跳過該回合或釋放該組的裝置綁定。還沒人加入的組別由主持人裝置代為操作（顯示預設組名）；若其他組都未加入或離線，主持人裝置可代為判定，避免遊戲卡住，畫面會註明「主持人代判定」。</li>
             <li>裝置重新整理或斷線後，重新打開遊戲會自動回到同一間房間、同一個組別；主持人裝置斷線不影響其他人繼續遊戲。多人模式需要網路，現場網路不穩時建議改用單機模式。</li>
           </ul>
           <h4>保存進度</h4>
@@ -847,11 +876,12 @@
        多人時 S 仍是唯一遊戲狀態，存於 rooms/{代碼}/game，所有裝置訂閱同一份。 */
     var NET = {
       mode: "local", code: null, isHost: false, myGroup: null,
-      deviceId: null, db: null, roomRef: null, room: null,
+      deviceId: null, db: null, roomRef: null, connectedRef: null, room: null,
       fbReady: false, fbFailed: false, fbLoading: false,
       writeSeq: 0, undoData: null, winnerShownKey: null,
       lastCardKey: null, lastChoiceKey: null, lastTreasureKey: null, lastRewardKey: null,
-      joinCache: null, applyingRemote: false, writeErrorAt: 0
+      joinCache: null, applyingRemote: false, writeErrorAt: 0, lobbyTeamKey: null,
+      invalidSince: 0, invalidTimer: null, invalidToasted: false
     };
     var entryMode = "local"; /* local / host / join（設定畫面入口） */
 
@@ -943,11 +973,24 @@
       if (!isNum(d.pendingTreasureCount) || d.pendingTreasureCount < 0) d.pendingTreasureCount = 0;
       if (!(d.pendingLanding === null || (isNum(d.pendingLanding) && d.pendingLanding >= 0 && d.pendingLanding <= 43))) d.pendingLanding = null;
       if (!(d.stepsLeft === null || (isNum(d.stepsLeft) && d.stepsLeft >= 0 && d.stepsLeft <= 6))) d.stepsLeft = null;
-      if (d.phase === "question" && !d.currentCard) return null;
-      if (d.phase === "treasure" && !d.currentTreasure) return null;
-      if (d.phase === "stampChoice" && !d.pendingChoice) return null;
-      if (d.phase === "reward" && !d.pendingReward) return null;
-      if (d.phase === "gameOver" && !d.winner) return null;
+      /* 階段與其專屬資料必須成對出現且形狀正確；缺一即視為尚未同步完整或資料損壞 */
+      if (d.phase === "question" &&
+          (!d.currentCard || !QTYPE_LABEL[d.currentCard.type] ||
+           typeof d.currentCard.title !== "string" || !d.currentCard.title)) return null;
+      if (d.phase === "treasure" &&
+          (!d.currentTreasure || typeof d.currentTreasure.name !== "string" || !d.currentTreasure.name ||
+           !isNum(d.currentTreasure.playerIdx) || d.currentTreasure.playerIdx < 0 ||
+           d.currentTreasure.playerIdx >= d.players.length)) return null;
+      if (d.phase === "stampChoice" &&
+          (!d.pendingChoice || !CAT_LABEL[d.pendingChoice.cellKey] ||
+           !isNum(d.pendingChoice.gain) || d.pendingChoice.gain < 1)) return null;
+      if (d.phase === "reward" &&
+          (!d.pendingReward || !isNum(d.pendingReward.gain) || !isNum(d.pendingReward.milestone) ||
+           !isNum(d.pendingReward.playerIdx) || d.pendingReward.playerIdx < 0 ||
+           d.pendingReward.playerIdx >= d.players.length)) return null;
+      if (d.phase === "gameOver" &&
+          (!d.winner || !isNum(d.winner.idx) || d.winner.idx < 0 ||
+           d.winner.idx >= d.players.length || typeof d.winner.reason !== "string")) return null;
       d.playerCount = d.players.length;
       d.mode = d.mode === "full" ? "full" : "quick";
       if (!isNum(d.timeLimitMin)) d.timeLimitMin = 0;
@@ -980,7 +1023,8 @@
         stepsLeft: phase === "moving" ? 0 : null,
         currentCard: d.currentCard || null,
         landingIdx: d.players[d.current || 0] ? d.players[d.current || 0].pos : 0,
-        swapUsed: false, currentTreasure: null, pendingChoice: null, pendingReward: null,
+        swapUsed: false, actStarted: false, actStartedAt: null,
+        currentTreasure: null, pendingChoice: null, pendingReward: null,
         lastDice: d.lastDice || 6, statusText: "", winner: null, winnerSeen: true
       };
       if (phase === "gameOver") {
@@ -1106,17 +1150,22 @@
     }
     function buildSetup() {
       var grid = $("setupGrid"), html = "";
-      for (var i = 0; i < setupCount; i++) {
+      /* 主持人只填自己隊伍的名稱（第一組）；其他組由加入者自己填 */
+      var cards = entryMode === "host" ? 1 : setupCount;
+      for (var i = 0; i < cards; i++) {
         html += '<div class="player-setup">'
-          + '<div class="pname-row"><span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span><b>第 ' + (i + 1) + ' 組</b></div>'
-          + '<label for="pname' + i + '"><span>小組名稱</span><span class="char-hint" id="pnameHint' + i + '"></span></label>'
-          + '<input type="text" id="pname' + i + '" value="' + esc(setupCache[i].name) + '" maxlength="12" />'
+          + '<div class="pname-row"><span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span><b>'
+          + (entryMode === "host" ? "主持人隊伍" : "第 " + (i + 1) + " 組") + '</b></div>'
+          + '<label for="pname' + i + '"><span>' + (entryMode === "host" ? "你們的隊伍名稱" : "小組名稱")
+          + '</span><span class="char-hint" id="pnameHint' + i + '"></span></label>'
+          + '<input type="text" id="pname' + i + '" value="' + esc(setupCache[i].name) + '" maxlength="12"'
+          + (entryMode === "host" ? ' placeholder="例如：得勝隊"' : "") + ' />'
           + '<label for="pmotto' + i + '" style="margin-top:8px;"><span>小組宣告（選填）</span><span class="char-hint" id="pmottoHint' + i + '"></span></label>'
           + '<input type="text" id="pmotto' + i + '" value="' + esc(setupCache[i].motto) + '" placeholder="例如：為著召會生活！" maxlength="24" />'
           + '</div>';
       }
       grid.innerHTML = html;
-      for (var k = 0; k < setupCount; k++) {
+      for (var k = 0; k < cards; k++) {
         (function (idx) {
           var nEl = $("pname" + idx), mEl = $("pmotto" + idx);
           function hint() {
@@ -1131,6 +1180,9 @@
       updateSetupDesc();
     }
     function updateSetupDesc() {
+      $("countDesc").textContent = entryMode === "host"
+        ? "選 2–8 組。你只需要填自己隊伍的名稱，其他組加入時會自己填隊名；未加入的組別開始後由你代為操作。"
+        : "選 2–8 組，下面會出現對應數量的小組卡片。改小組數不會清掉已輸入的名稱。";
       $("modeDesc").textContent = setupMode === "quick"
         ? setupCount + " 組快速模式目標：" + targetSummaryText("quick", setupCount) + "。小組越多目標越低，一次聚會玩得完。"
         : "完整模式目標：" + targetSummaryText("full", setupCount) + "，適合慢慢玩一整場。";
@@ -1351,6 +1403,7 @@
         treasureDeck: shuffle(TREASURE_DECK.slice()), treasureDiscard: [],
         pendingTreasureCount: 0, pendingLanding: null, stepsLeft: null,
         currentCard: null, landingIdx: 0, swapUsed: false,
+        actStarted: false, actStartedAt: null,
         currentTreasure: null, pendingChoice: null, pendingReward: null,
         lastDice: 6, statusText: "", winner: null, winnerSeen: false, actionId: null
       };
@@ -1359,6 +1412,11 @@
       syncSetupCacheFromInputs();
       var groups = [];
       for (var i = 0; i < setupCount; i++) {
+        if (entryMode === "host" && i > 0) {
+          /* 其他組名稱留空，等加入者自己填；未加入時開始遊戲才用預設組名 */
+          groups.push({ name: "", motto: "" });
+          continue;
+        }
         var name = (setupCache[i].name || "").trim().slice(0, 12) || DEFAULT_NAMES[i];
         var motto = (setupCache[i].motto || "").trim().slice(0, 24);
         setupCache[i] = { name: name, motto: motto };
@@ -1592,7 +1650,8 @@
       if (!S || S.phase !== "treasure" || !canOperate()) return;
       closeModal("treasureModal");
       S.currentTreasure = null;
-      saveGame();
+      /* 不在此存檔：phase 仍是 treasure 卻已無寶物資料，同步出去會被其他裝置判為異常。
+         resolveNext 進入下一步（抽寶物／答題／換人）時會把完整狀態一次存好。 */
       resolveNext();
     });
     function resolveLanding(idx) {
@@ -1614,6 +1673,8 @@
         S.landingIdx = idx;
         S.currentCard = drawQuestion();
         S.swapUsed = false;
+        S.actStarted = false;
+        S.actStartedAt = null;
         S.phase = "question";
         log(p.name + " 停在「" + name + "」，抽問題卡");
         setStatus(p.name + " 停在「" + name + "」，請回答問題卡");
@@ -1648,12 +1709,26 @@
         reward = "答對獎勵：" + talentRangeText(card) + "。";
       }
       $("qRewardLine").textContent = reward;
-      var mine = canOperate();
+      var mine = canOperate(); /* 答題方操作：看題目、換一題、比手畫腳計時 */
+      var judge = canJudge();  /* 判定方：其他組（或主持人代判定）；答題組不能自判 */
+      var fallback = isHostFallbackJudge();
       var waitHint = $("qWaitHint");
-      waitHint.classList.toggle("hidden", !(isNet() && !mine));
-      if (isNet() && !mine) {
-        waitHint.textContent = "等待 " + p.name + " 操作——大家可以一起討論" +
-          (card.type === "act" ? "，比手畫腳的題目只有 " + p.name + " 的裝置看得到。" : "，由 " + p.name + " 的裝置判定。");
+      waitHint.classList.remove("hidden");
+      if (!isNet()) {
+        waitHint.textContent = "請其他組判定：答題組回答後，由其他組按「答對了／答錯了」，不要自己判定自己的答案。";
+      } else if (fallback) {
+        waitHint.textContent = "主持人代判定：其他組未加入或離線，由主持人裝置判定 " + p.name +
+          " 的答案，避免遊戲卡住。";
+      } else if (mine) {
+        waitHint.textContent = "等待其他組判定——答題組不能判定自己的答案。大家可以一起討論" +
+          (card.type === "act" ? "，比手畫腳的題目只有你的裝置看得到。" : "，判定交給其他組的裝置。");
+      } else if (judge) {
+        waitHint.textContent = "輪到你判定：聽完 " + p.name + " 的答案後按「答對了／答錯了」" +
+          "（任一其他組判定，先按先算）" +
+          (card.type === "act" ? "；比手畫腳的題目只有 " + p.name + " 的裝置看得到，請看表演猜題。" :
+            card.answer ? "；可以按「顯示答案」核對。" : "。");
+      } else {
+        waitHint.textContent = "觀戰中：等待其他組判定 " + p.name + " 的答案，觀戰裝置不能判定。";
       }
 
       var qt = $("qType");
@@ -1661,36 +1736,46 @@
       qt.className = "qtype " + label[1];
       $("qTitle").textContent = card.type === "act" ? "請比出這個題目，讓全組猜：" : card.title;
       var body = "";
-      if (card.type === "sing") body = "提示歌詞：" + card.body + "\n全組一起唱，唱得出來就算答對！";
-      else if (card.type === "act") body = "限時 60 秒，只能比手畫腳、不能出聲；全組猜中算答對。";
-      else if (card.type === "verse") body = "請背出這節經文，由大家評斷是否正確。";
-      else body = "請全組一起回答，由大家評斷。";
+      if (card.type === "sing") body = "提示歌詞：" + card.body + "\n全組一起唱，唱得出來由其他組判定答對！";
+      else if (card.type === "act") body = "限時 60 秒，只能比手畫腳、不能出聲；全組猜中由其他組判定答對。";
+      else if (card.type === "verse") body = "請背出這節經文，由其他組評斷是否正確。";
+      else body = "請全組一起回答，由其他組判定是否正確。";
       $("qBody").textContent = body;
 
-      /* 比手畫腳：題目預設隱藏，計時狀態重置 */
+      /* 比手畫腳：題目只在答題組裝置可見；計時狀態同步給判定裝置 */
       stopActTimer();
-      actStarted = false;
-      actTimerLeft = 60;
+      actStarted = !!S.actStarted;
+      actTimerLeft = actStarted && S.actStartedAt
+        ? Math.max(0, 60 - Math.floor((Date.now() - S.actStartedAt) / 1000))
+        : 60;
       $("actZone").classList.toggle("hidden", card.type !== "act");
       $("secretWord").textContent = "？？？";
-      $("secretHint").textContent = mine
-        ? "題目已隱藏。表演者按住下方按鈕才看得到，放開就藏起來——其他人請先閉眼或轉頭。"
-        : "題目只有 " + p.name + " 的裝置看得到，請看表演者比手畫腳一起猜。";
-      $("holdBtn").disabled = !mine;
-      $("holdBtn").textContent = mine ? "按住看題目（表演者專用）" : "題目只顯示在 " + p.name + " 的裝置";
-      $("timerDisplay").textContent = "60";
-      $("timerDisplay").classList.remove("low");
-      $("timerBtn").disabled = !mine;
-      $("timerBtn").textContent = mine ? "開始計時 60 秒" : "等待 " + p.name + " 開始計時";
+      $("secretHint").textContent = actStarted
+        ? "計時中，題目已隱藏——表演者加油，全組一起猜！"
+        : mine
+          ? "題目已隱藏。表演者按住下方按鈕才看得到，放開就藏起來——其他人請先閉眼或轉頭。"
+          : "題目只有 " + p.name + " 的裝置看得到，請看表演者比手畫腳一起猜。";
+      $("holdBtn").disabled = !mine || actStarted;
+      $("holdBtn").textContent = actStarted ? "計時中，題目已隱藏"
+        : mine ? "按住看題目（表演者專用）" : "題目只顯示在 " + p.name + " 的裝置";
+      $("timerDisplay").textContent = actTimerLeft;
+      $("timerDisplay").classList.toggle("low", actStarted && actTimerLeft <= 10);
+      $("timerBtn").disabled = !mine || (actStarted && actTimerLeft > 0);
+      $("timerBtn").textContent = !mine
+        ? (actStarted ? "計時中…" : "等待 " + p.name + " 開始計時")
+        : actStarted
+          ? (actTimerLeft > 0 ? "計時中…" : "重新計時 60 秒")
+          : "開始計時 60 秒";
+      if (card.type === "act" && actStarted && actTimerLeft > 0) startActCountdown();
 
-      /* 答案與換題重置 */
+      /* 答案只有判定方能看（答題組裝置不顯示，避免偷看）；換一題是答題方操作 */
       answerArmed = false;
       if (answerArmTimer) { clearTimerById(answerArmTimer); answerArmTimer = null; }
       $("answerBox").classList.add("hidden");
       $("answerBox").textContent = "";
       var showBtn = $("showAnswerBtn");
-      showBtn.classList.toggle("hidden", !card.answer || !mine);
-      showBtn.disabled = !mine;
+      showBtn.classList.toggle("hidden", !card.answer || !judge);
+      showBtn.disabled = !judge;
       showBtn.textContent = "顯示答案";
       var swapBtn = $("swapBtn");
       swapBtn.disabled = !!S.swapUsed || !mine;
@@ -1700,10 +1785,23 @@
     }
     function updateJudgeButtons() {
       var card = S && S.currentCard;
-      var blocked = judging || !card || !canOperate() || (card.type === "act" && !actStarted);
+      var blocked = judging || !card || !canJudge() || (card.type === "act" && !actStarted);
       $("correctBtn").disabled = blocked;
       $("wrongBtn").disabled = blocked;
-      $("judgeHint").classList.toggle("hidden", !(card && card.type === "act" && !actStarted && canOperate()));
+      var hint = $("judgeHint");
+      if (card && card.type === "act" && !actStarted && canJudge()) {
+        hint.textContent = isNet()
+          ? "比手畫腳要等答題組按「開始計時」後，才能判定答對或答錯。"
+          : "比手畫腳要先按「開始計時」，才能判定答對或答錯。";
+        hint.classList.remove("hidden");
+      } else if (isNet() && card && !canJudge()) {
+        hint.textContent = canOperate()
+          ? "答題組不能判定自己的答案，等待其他組判定。"
+          : "觀戰裝置不能判定，等待其他組判定。";
+        hint.classList.remove("hidden");
+      } else {
+        hint.classList.add("hidden");
+      }
     }
 
     /* 按住才顯示題目（滑鼠、觸控、鍵盤皆可），放開即隱藏 */
@@ -1737,11 +1835,34 @@
     function stopActTimer() {
       if (actTimerId) { clearTimerById(actTimerId); actTimerId = null; }
     }
+    /* 計時顯示：答題裝置與判定裝置都依 S.actStartedAt 同步倒數 */
+    function startActCountdown() {
+      stopActTimer();
+      if (!actStarted || actTimerLeft <= 0) return;
+      actTimerId = every(function () {
+        actTimerLeft--;
+        var d = $("timerDisplay");
+        d.textContent = Math.max(0, actTimerLeft);
+        d.classList.toggle("low", actTimerLeft <= 10);
+        if (actTimerLeft <= 0) {
+          stopActTimer();
+          if (canOperate()) {
+            $("timerBtn").disabled = false;
+            $("timerBtn").textContent = "重新計時 60 秒";
+            toast("⏰ 時間到！可以重新計時，或請其他組判定是否猜中");
+          } else {
+            $("timerBtn").textContent = "時間到，請判定是否猜中";
+          }
+        }
+      }, 1000);
+    }
     $("timerBtn").addEventListener("click", function () {
       if (!S || !S.currentCard || S.currentCard.type !== "act" || judging || !canOperate()) return;
       stopActTimer();
       actStarted = true;
       actTimerLeft = 60;
+      S.actStarted = true;
+      S.actStartedAt = Date.now();
       $("secretWord").textContent = "？？？";
       $("secretHint").textContent = "計時開始，題目不再顯示——表演者加油，全組一起猜！";
       $("holdBtn").disabled = true;
@@ -1751,23 +1872,13 @@
       $("timerDisplay").textContent = "60";
       $("timerDisplay").classList.remove("low");
       updateJudgeButtons();
-      actTimerId = every(function () {
-        actTimerLeft--;
-        var d = $("timerDisplay");
-        d.textContent = Math.max(0, actTimerLeft);
-        d.classList.toggle("low", actTimerLeft <= 10);
-        if (actTimerLeft <= 0) {
-          stopActTimer();
-          $("timerBtn").disabled = false;
-          $("timerBtn").textContent = "重新計時 60 秒";
-          toast("⏰ 時間到！可以重新計時，或直接判定是否猜中");
-        }
-      }, 1000);
+      saveGame(); /* 同步計時狀態，判定裝置才知道可以判定了 */
+      startActCountdown();
     });
 
     /* 顯示答案：按兩次確認，避免誤觸 */
     $("showAnswerBtn").addEventListener("click", function () {
-      if (!S || !S.currentCard || !S.currentCard.answer || judging || !canOperate()) return;
+      if (!S || !S.currentCard || !S.currentCard.answer || judging || !canJudge()) return;
       var btn = $("showAnswerBtn");
       if (!answerArmed) {
         answerArmed = true;
@@ -1793,6 +1904,8 @@
       S.questionDeck.unshift(S.currentCard);
       S.currentCard = drawQuestion();
       S.swapUsed = true;
+      S.actStarted = false;
+      S.actStartedAt = null;
       log(cur().name + " 使用了「換一題」");
       saveGame();
       renderQuestion();
@@ -1809,8 +1922,8 @@
       return 0;
     }
     function judge(correct) {
-      if (!S || S.phase !== "question" || !S.currentCard || judging || !canOperate()) return;
-      if (S.currentCard.type === "act" && !actStarted) return;
+      if (!S || S.phase !== "question" || !S.currentCard || judging || !canJudge()) return;
+      if (S.currentCard.type === "act" && !actStarted && !S.actStarted) return;
       judging = true;
       updateJudgeButtons();
       $("swapBtn").disabled = true;
@@ -1819,7 +1932,9 @@
       undoSnapshot = clone(S); /* 判定前快照，供「復原上一步」 */
       if (isNet()) {
         NET.undoData = {
-          snapshot: clone(S), playerName: cur().name, byGroup: S.current,
+          snapshot: clone(S), playerName: cur().name,
+          judgedGroup: S.current, /* 答題組 */
+          byGroup: NET.myGroup,   /* 判定組（主持人觀戰代判定時為 null） */
           ready: false, expiresAt: Date.now() + 20000
         };
       }
@@ -1835,7 +1950,7 @@
         setStatus(p.name + " 答錯了，沒關係，繼續加油");
         toast(p.name + " 答錯了，下次再接再厲");
         renderPanels();
-        saveGame();
+        /* 不在此存檔：phase 仍是 question 卻已無問題卡；finishAfterJudge 換人時一次存完整狀態 */
         finishAfterJudge();
         return;
       }
@@ -1862,7 +1977,8 @@
       setStatus(p.name + " 答對了" + (key ? "，「" + cellName + "」收集 +1" : "") + "，並獲得 " + gain + " 個他連得");
       toast("✓ " + p.name + " 答對了！+" + gain + " 個他連得");
       renderPanels();
-      saveGame();
+      /* 不在此存檔：phase 仍是 question 卻已無問題卡；
+         afterJudgeRewards 進入獎勵或換人時會把完整狀態一次存好 */
       afterJudgeRewards(gain, milestone);
     }
     $("correctBtn").addEventListener("click", function () { judge(true); });
@@ -1918,7 +2034,8 @@
       setStatus(p.name + " " + choiceText + "，並獲得 " + totalGain + " 個他連得");
       toast("✓ " + p.name + "：" + choiceText);
       renderPanels();
-      saveGame();
+      /* 不在此存檔：phase 仍是 stampChoice 卻已無待選資料；
+         afterJudgeRewards 進入獎勵或換人時會把完整狀態一次存好 */
       afterJudgeRewards(totalGain, milestone);
     }
 
@@ -1949,7 +2066,7 @@
       if (!S || S.phase !== "reward" || !canOperate()) return;
       closeModal("rewardModal");
       S.pendingReward = null;
-      saveGame();
+      /* 不在此存檔：phase 仍是 reward 卻已無獎勵資料；finishAfterJudge 結算／換人時一次存完整狀態 */
       finishAfterJudge();
     });
 
@@ -1969,14 +2086,26 @@
       showUndo(name);
     }
 
-    /* ================= UNDO ================= */
+    /* ================= UNDO =================
+       多人時由判定組或主持人復原；答題組不能自己改判。 */
+    function canUndoNet() {
+      var u = NET.undoData;
+      return !!(u && (NET.isHost ||
+        (u.byGroup !== null && u.byGroup !== undefined && u.byGroup === NET.myGroup)));
+    }
     function showUndo(playerName) {
-      if (!undoSnapshot) return;
-      if (isNet() && NET.undoData && !NET.undoData.ready) {
-        NET.undoData.ready = true;
-        NET.undoData.expiresAt = Date.now() + 20000;
-        saveGame(); /* 把可復原狀態同步給其他裝置 */
-      }
+      if (isNet()) {
+        if (!NET.undoData) return;
+        if (!NET.undoData.ready) {
+          /* 判定與結算可能在不同裝置完成（判定組判、答題組換印章／領獎勵），
+             結算完成的裝置負責把可復原狀態同步出去 */
+          NET.undoData.ready = true;
+          NET.undoData.expiresAt = Date.now() + 20000;
+          saveGame();
+        }
+        if (!canUndoNet()) return; /* 復原列只出現在判定組／主持人裝置 */
+        if (NET.undoData.snapshot) undoSnapshot = clone(NET.undoData.snapshot);
+      } else if (!undoSnapshot) return;
       $("undoText").textContent = "剛才判定了 " + playerName + " 的答案，按錯了可以復原（20 秒內）。";
       $("undoBar").classList.remove("hidden");
       if (undoTimer) clearTimerById(undoTimer);
@@ -1995,8 +2124,7 @@
     $("undoCloseBtn").addEventListener("click", clearUndo);
     $("undoBtn").addEventListener("click", function () {
       if (!undoSnapshot) return;
-      if (isNet() && !(NET.isHost || (NET.undoData && NET.undoData.byGroup === NET.myGroup) ||
-          (NET.undoData && NET.isHost && !groupClaimed(NET.undoData.byGroup)))) return;
+      if (isNet() && !canUndoNet()) return;
       S = normalizeState(clone(undoSnapshot)) || clone(undoSnapshot);
       var wasNet = isNet();
       undoSnapshot = null;
@@ -2217,30 +2345,84 @@
       if (NET.isHost && !groupClaimed(S.current)) return true; /* 無人加入的組別由主持人代操作 */
       return false;
     }
+    /* 判定權限：答題組不能判定自己的答案，由其他已加入的組判定（任一組，先按先算）；
+       觀戰裝置不能判定。其他組都未加入或離線時，主持人裝置代為判定，避免遊戲卡住。 */
+    function groupOnline(idx) {
+      var claims = NET.room && NET.room.claims;
+      if (!claims || !claims[idx]) return false;
+      var presence = NET.room.presence;
+      return !!(presence && presence[claims[idx]]);
+    }
+    function hasOtherJudge() {
+      if (!S) return false;
+      for (var i = 0; i < S.players.length; i++) {
+        if (i !== S.current && groupOnline(i)) return true;
+      }
+      return false;
+    }
+    function canJudge() {
+      if (!isNet()) return true; /* 單機：同一台裝置傳遞，由其他人按判定 */
+      if (!S) return false;
+      if (NET.myGroup !== null && NET.myGroup !== S.current) return true; /* 其他已加入組別 */
+      if (NET.isHost && !hasOtherJudge()) return true; /* 主持人代判定（無其他在線判定組） */
+      return false;
+    }
+    function isHostFallbackJudge() {
+      return isNet() && NET.isHost && canJudge() &&
+        !(NET.myGroup !== null && S && NET.myGroup !== S.current);
+    }
     function canSettleOnTime() { return !isNet() || NET.isHost || canOperate(); }
     function winnerKey() {
       return S && S.winner ? (S.turnCount + "-" + S.winner.idx + "-" + S.winner.reason) : "";
     }
-    /* Firebase 會移除 null 與空陣列，套用遠端狀態前先補齊預設值再驗證 */
+    /* Firebase 會移除 null、空陣列與空物件，套用遠端狀態前先補齊預設值再驗證。
+       只補「可推導或本來就是空值」的欄位；核心資料（組別、位置、他連得、目前組別、
+       階段專屬卡片）缺失時不硬湊，交給 applyRemoteGame 判斷是短暫中間狀態還是真損壞。 */
     function normalizeState(d) {
       if (!d || typeof d !== "object") return null;
       d.players = toArray(d.players);
       d.players.forEach(function (pl) {
-        if (!pl) return;
+        if (!pl || typeof pl !== "object") return;
         pl.treasures = toArray(pl.treasures);
         if (typeof pl.motto !== "string") pl.motto = "";
+        if (!pl.stamps || typeof pl.stamps !== "object") pl.stamps = {};
+        CATS.forEach(function (c) {
+          if (!isNum(pl.stamps[c.key]) || pl.stamps[c.key] < 0) pl.stamps[c.key] = 0;
+        });
+      });
+      if (!d.targets || typeof d.targets !== "object") d.targets = {};
+      var derivedTargets = computeTargets(d.mode === "full" ? "full" : "quick",
+        d.players.length >= 2 && d.players.length <= 8 ? d.players.length : 6);
+      CATS.forEach(function (c) {
+        if (!isNum(d.targets[c.key]) || d.targets[c.key] < 1) d.targets[c.key] = derivedTargets[c.key];
       });
       d.logEntries = toArray(d.logEntries);
       d.questionDeck = toArray(d.questionDeck);
       d.treasureDeck = toArray(d.treasureDeck);
       d.treasureDiscard = toArray(d.treasureDiscard);
       ["pendingLanding", "stepsLeft", "currentCard", "currentTreasure",
-       "pendingChoice", "pendingReward", "winner", "endsAt", "actionId"].forEach(function (k) {
+       "pendingChoice", "pendingReward", "winner", "endsAt", "actionId", "actStartedAt"].forEach(function (k) {
         if (d[k] === undefined) d[k] = null;
       });
-      if (d.winner && d.winner.ranking) d.winner.ranking = toArray(d.winner.ranking);
+      if (d.currentCard && typeof d.currentCard === "object") {
+        if (typeof d.currentCard.answer !== "string") delete d.currentCard.answer;
+        if (typeof d.currentCard.body !== "string") delete d.currentCard.body;
+      }
+      if (d.currentTreasure && typeof d.currentTreasure === "object") {
+        if (!isNum(d.currentTreasure.kindsCount)) d.currentTreasure.kindsCount = 0;
+        if (typeof d.currentTreasure.allKinds !== "boolean") d.currentTreasure.allKinds = !!d.currentTreasure.allKinds;
+      }
+      if (d.pendingChoice && typeof d.pendingChoice === "object" &&
+          typeof d.pendingChoice.cellName !== "string") {
+        d.pendingChoice.cellName = CAT_LABEL[d.pendingChoice.cellKey] || "";
+      }
+      if (d.winner && typeof d.winner === "object") {
+        d.winner.ranking = d.winner.ranking ? toArray(d.winner.ranking) : null;
+      }
       if (typeof d.statusText !== "string") d.statusText = "";
       if (typeof d.swapUsed !== "boolean") d.swapUsed = !!d.swapUsed;
+      if (typeof d.actStarted !== "boolean") d.actStarted = !!d.actStarted;
+      if (!(d.actStartedAt === null || isNum(d.actStartedAt))) d.actStartedAt = null;
       if (typeof d.winnerSeen !== "boolean") d.winnerSeen = !!d.winnerSeen;
       if (!isNum(d.landingIdx)) d.landingIdx = d.players[d.current] ? d.players[d.current].pos : 0;
       return validateState(d);
@@ -2315,7 +2497,9 @@
     function joinLink(code) {
       return window.location.origin + window.location.pathname + "?room=" + code;
     }
-    /* 把目前 S 推到房間（只有參賽組別或主持人裝置會寫入，觀戰裝置不寫） */
+    /* 把目前 S 推到房間（只有參賽組別或主持人裝置會寫入，觀戰裝置不寫）。
+       整個 game 物件在單次 update 內一次寫入，不分段更新欄位，
+       其他裝置只會收到完整狀態，不會收到 phase 已切換、卡片還沒寫入的中間狀態。 */
     function pushRoomGame() {
       if (!NET.roomRef || !S) return;
       if (NET.myGroup === null && !NET.isHost) return;
@@ -2348,9 +2532,18 @@
         toast(friendlyFbError(err));
       });
       updatePresence();
+      /* 斷線重連後 presence 會被 onDisconnect 清除，重新連上時補回，
+         其他裝置判斷「判定組是否在線」才準確 */
+      try {
+        NET.connectedRef = NET.db.ref(".info/connected");
+        NET.connectedRef.on("value", function (snap) {
+          if (snap && snap.val && snap.val() === true) updatePresence();
+        });
+      } catch (e) { NET.connectedRef = null; }
     }
     function detachRoomListener() {
       if (NET.roomRef) { try { NET.roomRef.off(); } catch (e) {} NET.roomRef = null; }
+      if (NET.connectedRef) { try { NET.connectedRef.off(); } catch (e) {} NET.connectedRef = null; }
     }
     function onRoomValue(snap) {
       var room = snap && snap.val ? snap.val() : null;
@@ -2382,15 +2575,44 @@
       NET.undoData = room.undo || null;
       var isEcho = typeof room.seq === "string" && room.seq.indexOf(NET.deviceId + ":") === 0;
       if (isEcho && S && !$("gameView").classList.contains("hidden")) {
+        syncPlayerNames(room);
         refreshUndoBar();
         updateTurnUI();
+        syncModalsFromPhase(); /* claims／presence 變化可能改變判定權限（如判定組離線→主持人代判定） */
         return;
       }
       applyRemoteGame(room.game);
     }
+    /* 遠端狀態暫時解析不了時先靜默保留目前畫面、等下一次同步：
+       操作者連續操作或舊版裝置可能送出短暫的中間狀態，幾百毫秒後完整狀態就會到。
+       只有持續數秒仍無法解析（資料真的損壞）才提示，且同一段異常只提示一次。 */
+    var INVALID_REMOTE_TOAST_DELAY = 4000;
+    function clearInvalidRemoteGame() {
+      NET.invalidSince = 0;
+      NET.invalidToasted = false;
+      if (NET.invalidTimer) { clearTimerById(NET.invalidTimer); NET.invalidTimer = null; }
+    }
+    function noteInvalidRemoteGame() {
+      if (NET.invalidSince) return; /* 已在計時／已提示過，等有效狀態進來才重置 */
+      NET.invalidSince = Date.now();
+      (function armInvalidTimer() {
+        var remaining = INVALID_REMOTE_TOAST_DELAY - (Date.now() - NET.invalidSince);
+        NET.invalidTimer = later(function () {
+          NET.invalidTimer = null;
+          if (!isNet() || !NET.invalidSince || NET.invalidToasted) return;
+          if (Date.now() - NET.invalidSince < INVALID_REMOTE_TOAST_DELAY) {
+            armInvalidTimer(); /* 計時提早觸發（時鐘偏移等）就等滿剩餘時間再判斷 */
+            return;
+          }
+          NET.invalidToasted = true;
+          toast("房間資料異常，請主持人重新開始");
+        }, Math.max(0, remaining));
+      })();
+    }
     function applyRemoteGame(gameData) {
       var state = normalizeState(clone(gameData));
-      if (!state) { toast("房間資料異常，請主持人重新開始"); return; }
+      if (!state) { noteInvalidRemoteGame(); return; }
+      clearInvalidRemoteGame();
       var wasHidden = $("gameView").classList.contains("hidden");
       S = state;
       judging = false;
@@ -2416,7 +2638,8 @@
       if (phase !== "gameOver") closeModal("winnerModal");
       if (phase === "question" && S.currentCard) {
         var key = S.current + "|" + S.landingIdx + "|" + S.currentCard.type + "|" +
-          S.currentCard.title + "|" + S.swapUsed + "|" + canOperate();
+          S.currentCard.title + "|" + S.swapUsed + "|" + canOperate() + "|" +
+          canJudge() + "|" + isHostFallbackJudge() + "|" + (S.actStartedAt || "");
         if (key !== NET.lastCardKey) { NET.lastCardKey = key; renderQuestion(); }
         openModal("questionModal");
       } else if (phase === "stampChoice" && S.pendingChoice) {
@@ -2441,8 +2664,7 @@
     }
     function refreshUndoBar() {
       var undo = NET.undoData;
-      var canUndo = undo && undo.ready && Date.now() < undo.expiresAt &&
-        (NET.isHost || undo.byGroup === NET.myGroup);
+      var canUndo = undo && undo.ready && Date.now() < undo.expiresAt && canUndoNet();
       if (canUndo) {
         undoSnapshot = clone(undo.snapshot);
         $("undoText").textContent = "剛才判定了 " + undo.playerName + " 的答案，按錯了可以復原（20 秒內，會同步給所有人）。";
@@ -2461,6 +2683,8 @@
       var who = NET.myGroup === null ? "觀戰中"
         : "你操作「" + (S.players[NET.myGroup] ? S.players[NET.myGroup].name : "") + "」";
       $("netInfo").textContent = "多人房間 " + NET.code + "・" + who + (NET.isHost ? "・主持人" : "");
+      $("renameBtn").classList.toggle("hidden", NET.myGroup === null);
+      if (NET.myGroup === null) $("renameBar").classList.add("hidden");
       var hostTools = NET.isHost && S.phase !== "gameOver";
       $("skipBtn").classList.toggle("hidden", !hostTools);
       $("releaseBtn").classList.toggle("hidden", !hostTools);
@@ -2468,6 +2692,7 @@
         (NET.room && NET.room.claims && NET.room.claims[S.current] === NET.deviceId);
     }
     function showLobby() {
+      clearInvalidRemoteGame();
       var wasInGame = !$("gameView").classList.contains("hidden");
       if (wasInGame) {
         clearAllTimers();
@@ -2513,13 +2738,14 @@
         var claimer = claims[i];
         var isMine = claimer === NET.deviceId;
         if (claimer) joined++;
-        var status = !claimer ? "尚未加入"
+        var status = !claimer ? "等待加入"
           : isMine ? "你操作這組"
           : "已加入" + (presence[claimer] ? "（在線）" : "（離線）");
         html += '<div class="claim-row' + (isMine ? " mine" : "") + '">'
           + '<span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span>'
-          + '<span class="cname">' + (i + 1) + ". " + esc(g.name || DEFAULT_NAMES[i]) + "</span>"
-          + (g.motto ? '<span class="cmotto">「' + esc(g.motto) + '」</span>' : "")
+          + '<span class="cname">' + (i + 1) + ". "
+          + esc(claimer ? (g.name || DEFAULT_NAMES[i]) : "尚未加入") + "</span>"
+          + (claimer && g.motto ? '<span class="cmotto">「' + esc(g.motto) + '」</span>' : "")
           + '<span class="cstatus">' + status + "</span>"
           + (!claimer ? '<button type="button" data-claim="' + i + '">加入這組</button>' : "")
           + (isMine ? '<button type="button" data-release-mine="1">離開這組</button>' : "")
@@ -2540,6 +2766,20 @@
       });
       var mineBtn = $("lobbyGroups").querySelector("[data-release-mine]");
       if (mineBtn) mineBtn.addEventListener("click", releaseMyGroup);
+      /* 隊名輸入：只在我的組別／隊名改變時預填，不覆寫輸入到一半的文字 */
+      var myGroupData = NET.myGroup !== null ? (setup.groups[NET.myGroup] || {}) : {};
+      var teamKey = NET.code + "|" + NET.myGroup + "|" + (myGroupData.name || "") + "|" + (myGroupData.motto || "");
+      if (teamKey !== NET.lobbyTeamKey) {
+        NET.lobbyTeamKey = teamKey;
+        $("lobbyTeamName").value = NET.myGroup !== null ? (myGroupData.name || "") : $("lobbyTeamName").value;
+        $("lobbyTeamMotto").value = NET.myGroup !== null ? (myGroupData.motto || "") : $("lobbyTeamMotto").value;
+        updateTeamHints("lobbyTeamName", "lobbyTeamMotto");
+      }
+      $("lobbyRenameBtn").disabled = NET.myGroup === null;
+      $("lobbyTeamHint").textContent = NET.myGroup === null
+        ? "先填你們的隊伍名稱，再按某一組的「加入這組」；留空會用預設組名，加入後還可以改。"
+        : "你操作「" + (myGroupData.name || DEFAULT_NAMES[NET.myGroup]) +
+          "」。修改隊名後按「儲存隊名」，會即時同步給所有裝置。";
       $("lobbyStartBtn").classList.toggle("hidden", !NET.isHost);
       $("lobbySpectateBtn").disabled = NET.myGroup === null;
       $("lobbyStatus").textContent = NET.isHost
@@ -2563,8 +2803,104 @@
         if (!err) draw();
       });
     }
+    /* ================= TEAM NAMES =================
+       隊名存在 setup/groups/{組別}；遊戲開始後同時寫入 game/players/{組別}，
+       用葉節點 update 只改名稱欄位，不覆寫整局遊戲狀態。顯示時一律 esc() 跳脫。 */
+    function cleanTeamName(raw, idx) {
+      var n = (raw || "").trim().slice(0, 12);
+      return n || DEFAULT_NAMES[idx];
+    }
+    function cleanMotto(raw) { return (raw || "").trim().slice(0, 24); }
+    function updateTeamHints(nameId, mottoId) {
+      $(nameId + "Hint").textContent = $(nameId).value.length + " / 12 字";
+      $(mottoId + "Hint").textContent = $(mottoId).value.length + " / 24 字";
+    }
+    function wireTeamHints(nameId, mottoId) {
+      [nameId, mottoId].forEach(function (id) {
+        $(id).addEventListener("input", function () { updateTeamHints(nameId, mottoId); });
+      });
+      updateTeamHints(nameId, mottoId);
+    }
+    function teamNameTaken(room, name, exceptIdx) {
+      if (!room) return false;
+      var claims = room.claims || {};
+      var groups = toArray(room.setup && room.setup.groups);
+      var players = room.game ? toArray(room.game.players) : [];
+      for (var i = 0; i < Math.max(groups.length, players.length); i++) {
+        if (i === exceptIdx || claims[i] === NET.deviceId) continue;
+        if (!claims[i]) {
+          /* 未加入組別開局會顯示預設組名，也不能撞名 */
+          if (!players.length && name === DEFAULT_NAMES[i]) return true;
+          if (!players[i]) continue;
+        }
+        var gName = claims[i] && groups[i] && groups[i].name ? String(groups[i].name).trim() : "";
+        var pName = players[i] && players[i].name ? String(players[i].name).trim() : "";
+        if (name === gName || name === pName) return true;
+      }
+      return false;
+    }
+    function writeTeamName(code, idx, name, motto, room, cb) {
+      var updates = { updatedAt: Date.now() };
+      updates["setup/groups/" + idx + "/name"] = name;
+      updates["setup/groups/" + idx + "/motto"] = motto || null;
+      if (room && room.game && room.status !== "lobby") {
+        updates["game/players/" + idx + "/name"] = name;
+        updates["game/players/" + idx + "/motto"] = motto || null;
+      }
+      NET.db.ref("rooms/" + code).update(updates)
+        .then(function () { if (cb) cb(null); })
+        .catch(function (err) { if (cb) cb(err); });
+    }
+    function applyTeamNameLocal(idx, name, motto) {
+      if (S && S.players[idx]) { S.players[idx].name = name; S.players[idx].motto = motto; }
+      if (NET.room && NET.room.setup) {
+        var groups = toArray(NET.room.setup.groups);
+        while (groups.length <= idx) groups.push({ name: "", motto: "" });
+        groups[idx] = { name: name, motto: motto };
+        NET.room.setup.groups = groups;
+      }
+    }
+    /* echo 快照（自己最後寫入）不重套整局狀態，但隊名可能被其他裝置改過，要同步進來，
+       之後自己操作推送整局狀態時才不會把新隊名蓋回舊的 */
+    function syncPlayerNames(room) {
+      if (!S || !room || !room.game) return;
+      toArray(room.game.players).forEach(function (p, i) {
+        if (S.players[i] && p && typeof p.name === "string" && p.name) {
+          S.players[i].name = p.name;
+          S.players[i].motto = typeof p.motto === "string" ? p.motto : "";
+        }
+      });
+    }
+    function renameMyTeam(nameRaw, mottoRaw) {
+      if (!NET.db || !NET.code || NET.myGroup === null) {
+        toast("先加入一組，才能設定隊名");
+        return false;
+      }
+      var idx = NET.myGroup;
+      var name = cleanTeamName(nameRaw, idx);
+      var motto = cleanMotto(mottoRaw);
+      if (teamNameTaken(NET.room, name, idx)) {
+        toast("隊名「" + name + "」已經有人用了，請換一個隊名");
+        return false;
+      }
+      applyTeamNameLocal(idx, name, motto);
+      writeTeamName(NET.code, idx, name, motto, NET.room, function (err) {
+        toast(err ? friendlyFbError(err)
+          : "隊名已更新為「" + name + "」，已同步給所有裝置");
+      });
+      if (S) { renderAll(); }
+      if (NET.room && !$("lobbyView").classList.contains("hidden")) renderLobby();
+      return true;
+    }
     function claimGroup(idx) {
       if (!NET.db || !NET.code) return;
+      var name = cleanTeamName($("lobbyTeamName").value, idx);
+      var motto = cleanMotto($("lobbyTeamMotto").value);
+      if (teamNameTaken(NET.room, name, idx)) {
+        toast("隊名「" + name + "」已經有人用了，請換一個隊名再加入");
+        $("lobbyTeamName").focus();
+        return;
+      }
       var prev = NET.myGroup;
       NET.db.ref("rooms/" + NET.code + "/claims/" + idx).transaction(function (cur) {
         if (cur === null || cur === NET.deviceId) return NET.deviceId;
@@ -2576,9 +2912,13 @@
           NET.db.ref("rooms/" + NET.code + "/claims/" + prev).set(null).catch(function () {});
         }
         NET.myGroup = idx;
+        applyTeamNameLocal(idx, name, motto);
+        writeTeamName(NET.code, idx, name, motto, NET.room, function (err2) {
+          if (err2) toast(friendlyFbError(err2));
+        });
         updatePresence();
         saveNetSession();
-        toast("你操作第 " + (idx + 1) + " 組");
+        toast("你操作「" + name + "」");
       });
     }
     function releaseMyGroup() {
@@ -2596,12 +2936,14 @@
         .catch(function (err) { toast(friendlyFbError(err)); });
     }
     function enterRoom(code, group, isHostGuess) {
+      clearInvalidRemoteGame();
       NET.mode = isHostGuess ? "host" : "guest";
       NET.isHost = !!isHostGuess;
       NET.myGroup = group;
       NET.room = null;
       NET.winnerShownKey = null;
       NET.qrRenderedFor = null;
+      NET.lobbyTeamKey = null;
       attachRoom(code);
       saveNetSession();
       $("setupView").classList.add("hidden");
@@ -2631,7 +2973,8 @@
       var code = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
       var roomObj = {
         meta: { createdAt: Date.now(), hostId: NET.deviceId, version: 2 },
-        setup: cfg, status: "lobby", seq: "", updatedAt: Date.now()
+        setup: cfg, status: "lobby", seq: "", updatedAt: Date.now(),
+        claims: { 0: NET.deviceId } /* 主持人自動加入第一組，隊名已填在 setup.groups[0] */
       };
       NET.db.ref("rooms/" + code).transaction(function (cur) {
         if (cur === null) return roomObj;
@@ -2645,8 +2988,8 @@
           toast("房間代碼一直衝突，請再按一次建立房間");
           return;
         }
-        enterRoom(code, null, true);
-        toast("房間已建立，代碼 " + code + "，請各組加入後再開始");
+        enterRoom(code, 0, true);
+        toast("房間已建立，代碼 " + code + "，你操作「" + cfg.groups[0].name + "」，請各組加入後再開始");
       });
     }
     function joinLookup() {
@@ -2691,7 +3034,16 @@
       $("joinStatus").textContent = "房間 " + cache.code + "：" + setup.count + " 組・" +
         (setup.mode === "quick" ? "快速模式" : "完整模式") +
         (room.status === "lobby" ? "・等待主持人開始" : "・遊戲進行中") +
-        "。請選擇你是哪一組：";
+        "。填好隊伍名稱後，選擇加入哪一組：";
+      /* 回到自己之前加入的組別時，預填原隊名，避免被預設名蓋掉 */
+      for (var m = 0; m < setup.count; m++) {
+        if (claims[m] === NET.deviceId && !$("joinTeamName").value) {
+          var mg = setup.groups[m] || {};
+          $("joinTeamName").value = mg.name || "";
+          $("joinTeamMotto").value = mg.motto || "";
+          updateTeamHints("joinTeamName", "joinTeamMotto");
+        }
+      }
       var html = '<div class="claim-list">';
       for (var i = 0; i < setup.count; i++) {
         var g = setup.groups[i] || {};
@@ -2699,9 +3051,10 @@
         var isMine = claimer === NET.deviceId;
         html += '<div class="claim-row' + (isMine ? " mine" : "") + '">'
           + '<span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span>'
-          + '<span class="cname">' + (i + 1) + ". " + esc(g.name || DEFAULT_NAMES[i]) + "</span>"
-          + (g.motto ? '<span class="cmotto">「' + esc(g.motto) + '」</span>' : "")
-          + '<span class="cstatus">' + (!claimer ? "尚未加入" : isMine ? "你之前操作這組" : "已被選走") + "</span>"
+          + '<span class="cname">' + (i + 1) + ". "
+          + esc(claimer ? (g.name || DEFAULT_NAMES[i]) : "尚未加入") + "</span>"
+          + (claimer && g.motto ? '<span class="cmotto">「' + esc(g.motto) + '」</span>' : "")
+          + '<span class="cstatus">' + (!claimer ? "等待加入" : isMine ? "你之前操作這組" : "已被選走") + "</span>"
           + '<button type="button" data-join-group="' + i + '"' + (claimer && !isMine ? " disabled" : "") + ">"
           + (isMine ? "回到這組" : "我是這組") + "</button></div>";
       }
@@ -2718,22 +3071,50 @@
       });
     }
     function claimAndEnter(code, idx) {
-      NET.db.ref("rooms/" + code + "/claims/" + idx).transaction(function (cur) {
-        if (cur === null || cur === NET.deviceId) return NET.deviceId;
-        return undefined;
-      }, function (err, committed) {
-        if (err) { toast(friendlyFbError(err)); return; }
-        if (!committed) {
-          toast("這組剛被其他裝置選走了，請選其他組或觀戰");
-          joinLookup();
+      var nameRaw = $("joinTeamName").value;
+      var mottoRaw = $("joinTeamMotto").value;
+      /* 先讀最新房間資料檢查重複隊名，避免用到查詢時的舊快照 */
+      NET.db.ref("rooms/" + code).once("value").then(function (snap) {
+        var room = snap.val();
+        if (!room || !room.setup) { toast("連不上房間，請檢查代碼或網路後再試"); return; }
+        var claims = room.claims || {};
+        var existing = toArray(room.setup.groups)[idx] || {};
+        var isMine = claims[idx] === NET.deviceId;
+        var name = (!nameRaw.trim() && isMine && existing.name)
+          ? existing.name : cleanTeamName(nameRaw, idx);
+        var motto = (!nameRaw.trim() && isMine)
+          ? cleanMotto(existing.motto) : cleanMotto(mottoRaw);
+        if (teamNameTaken(room, name, idx)) {
+          $("joinStatus").textContent = "隊名「" + name + "」已經有人用了，請換一個隊名再加入。";
+          $("joinTeamName").focus();
           return;
         }
-        enterRoom(code, idx, false);
-      });
+        NET.db.ref("rooms/" + code + "/claims/" + idx).transaction(function (cur) {
+          if (cur === null || cur === NET.deviceId) return NET.deviceId;
+          return undefined;
+        }, function (err, committed) {
+          if (err) { toast(friendlyFbError(err)); return; }
+          if (!committed) {
+            toast("這組剛被其他裝置選走了，請選其他組或觀戰");
+            joinLookup();
+            return;
+          }
+          writeTeamName(code, idx, name, motto, room, function (err2) {
+            if (err2) toast(friendlyFbError(err2));
+          });
+          enterRoom(code, idx, false);
+          toast("你操作「" + name + "」");
+        });
+      }).catch(function (err) { toast(friendlyFbError(err)); });
     }
     function hostStartNetGame() {
       if (!NET.isHost || !NET.room) return;
       var cfg = roomSetup();
+      /* 未加入的組別用預設組名（主持人代操作），不用之前離開者的舊隊名 */
+      cfg.groups = cfg.groups.map(function (g, i) {
+        return groupClaimed(i) ? g : { name: "", motto: "" };
+      });
+      while (cfg.groups.length < cfg.count) cfg.groups.push({ name: "", motto: "" });
       clearAllTimers();
       closeAllModals();
       judging = false; rolling = false; timeUpToasted = false;
@@ -2776,6 +3157,7 @@
     }
     function doLeaveRoom(releaseClaim) {
       var code = NET.code, group = NET.myGroup;
+      clearInvalidRemoteGame();
       detachRoomListener();
       if (releaseClaim && NET.db && code) {
         NET.db.ref("rooms/" + code + "/presence/" + NET.deviceId).remove().catch(function () {});
@@ -2789,9 +3171,10 @@
       judging = false; rolling = false;
       NET.mode = "local"; NET.code = null; NET.room = null;
       NET.myGroup = null; NET.isHost = false; NET.undoData = null;
-      NET.winnerShownKey = null; NET.qrRenderedFor = null;
+      NET.winnerShownKey = null; NET.qrRenderedFor = null; NET.lobbyTeamKey = null;
       undoSnapshot = null;
       $("undoBar").classList.add("hidden");
+      $("renameBar").classList.add("hidden");
       $("countdown").classList.add("hidden");
       $("gameView").classList.add("hidden");
       $("lobbyView").classList.add("hidden");
@@ -2820,17 +3203,18 @@
       } else if (entryMode === "host") {
         desc.textContent = NET.fbFailed
           ? "多人連線載入失敗（可能離線），單機模式仍可玩；按「建立多人房間」會再試一次。"
-          : "你是主持人：設定小組後建立房間，把 6 位代碼給各小組加入。";
+          : "你是主持人：填好你們隊伍的名稱、選小組數後建立房間，把 6 位代碼給各小組加入。";
         desc.classList.toggle("net-warn", NET.fbFailed);
-        note.textContent = "建立房間後會產生 6 位數字代碼與加入連結（可做 QR Code）。各組用自己的裝置加入並選組，你在等待畫面按「開始遊戲」。還沒人加入的組別會由你的裝置代為操作。";
+        note.textContent = "建立房間後會產生 6 位數字代碼與加入連結（可做 QR Code），你會自動加入第一組。各組用自己的裝置加入、填自己的隊伍名稱並選組，你在等待畫面按「開始遊戲」。還沒人加入的組別會由你的裝置代為操作。";
       } else {
         desc.textContent = NET.fbFailed
           ? "多人連線載入失敗（可能離線），單機模式仍可玩；查詢房間時會再試一次。"
-          : "輸入主持人給的房間代碼，選擇你是哪一組。";
+          : "輸入主持人給的房間代碼，填你們隊伍的名稱，選擇加入哪一組。";
         desc.classList.toggle("net-warn", NET.fbFailed);
       }
     }
     function setEntryMode(mode) {
+      syncSetupCacheFromInputs();
       entryMode = mode;
       [["entryLocal", "local"], ["entryHost", "host"], ["entryJoin", "join"]].forEach(function (pair) {
         var btn = $(pair[0]);
@@ -2840,6 +3224,7 @@
       $("joinZone").classList.toggle("hidden", mode !== "join");
       $("configZone").classList.toggle("hidden", mode === "join");
       $("startBtn").textContent = mode === "host" ? "建立多人房間" : "開始遊戲";
+      if (mode !== "join") buildSetup(); /* 主持人只顯示自己隊伍的卡片，單機顯示全部小組 */
       updateEntryDesc();
       if (mode !== "local" && !NET.fbReady) loadFirebase(function () {});
     }
@@ -2867,13 +3252,35 @@
       for (var i = 0; i < setup.count; i++) if (!groupClaimed(i)) unclaimed++;
       if (unclaimed > 0) {
         askConfirm("還有 " + unclaimed + " 組沒人加入",
-          "現在開始的話，沒人加入的組別會由你的裝置代為操作（擲骰、答題判定都在這台裝置）。之後他們仍可用代碼加入並選組接手。要現在開始嗎？",
+          "現在開始的話，沒人加入的組別會由你的裝置代為操作（擲骰、答題在這台裝置，判定由其他組進行；沒有其他組在線時由你代判定）。之後他們仍可用代碼加入、填隊名並選組接手。要現在開始嗎？",
           "開始遊戲", hostStartNetGame);
       } else hostStartNetGame();
     });
     $("lobbySpectateBtn").addEventListener("click", releaseMyGroup);
     $("lobbyLeaveBtn").addEventListener("click", askLeaveRoom);
     $("leaveRoomBtn").addEventListener("click", askLeaveRoom);
+    wireTeamHints("joinTeamName", "joinTeamMotto");
+    wireTeamHints("lobbyTeamName", "lobbyTeamMotto");
+    wireTeamHints("gameTeamName", "gameTeamMotto");
+    $("lobbyRenameBtn").addEventListener("click", function () {
+      renameMyTeam($("lobbyTeamName").value, $("lobbyTeamMotto").value);
+    });
+    $("renameBtn").addEventListener("click", function () {
+      if (NET.myGroup === null || !S || !S.players[NET.myGroup]) return;
+      $("gameTeamName").value = S.players[NET.myGroup].name || "";
+      $("gameTeamMotto").value = S.players[NET.myGroup].motto || "";
+      updateTeamHints("gameTeamName", "gameTeamMotto");
+      $("renameBar").classList.remove("hidden");
+      $("gameTeamName").focus();
+    });
+    $("gameRenameCancelBtn").addEventListener("click", function () {
+      $("renameBar").classList.add("hidden");
+    });
+    $("gameRenameBtn").addEventListener("click", function () {
+      if (renameMyTeam($("gameTeamName").value, $("gameTeamMotto").value)) {
+        $("renameBar").classList.add("hidden");
+      }
+    });
     $("skipBtn").addEventListener("click", function () {
       if (!NET.isHost || !S || S.phase === "gameOver") return;
       var name = cur().name;
@@ -2888,6 +3295,7 @@
           S.currentCard = null; S.pendingChoice = null;
           S.pendingReward = null; S.currentTreasure = null;
           S.pendingTreasureCount = 0; S.pendingLanding = null; S.stepsLeft = null;
+          S.actStarted = false; S.actStartedAt = null; actStarted = false;
           log("主持人跳過了 " + name + " 的回合");
           advanceTurn("主持人跳過了 " + name + " 的回合");
           toast("已跳過 " + name + " 的回合");
