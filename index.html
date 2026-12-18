@@ -10,74 +10,58 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
     <style>
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
-      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-
       :root {
-        --bg: #eef2ec;
-        --bg-soft: #e3eadf;
-        --surface: #ffffff;
-        --surface-2: #f4f7f2;
-        --ink: #22301f;
-        --ink-soft: #5a6a55;
-        --line: #cfdcc9;
-        --primary: #2f5d3a;
-        --primary-ink: #ffffff;
-        --gold: #b8860b;
-        --gold-bg: #fdf3d0;
-        --danger: #b3402e;
-        --shadow: 0 10px 30px rgba(34, 48, 31, .14);
-        --radius: 14px;
+        --bg: #eef2ec; --bg-soft: #e3eadf; --surface: #ffffff; --surface-2: #f4f7f2;
+        --ink: #22301f; --ink-soft: #4f5f4a; --line: #c3d2bc;
+        --primary: #2a5233; --primary-ink: #ffffff;
+        --gold: #8a6408; --gold-bg: #fdf3d0; --danger: #a8321f;
+        --shadow: 0 10px 30px rgba(34, 48, 31, .14); --radius: 14px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #131a13;
-          --bg-soft: #1a241a;
-          --surface: #1f2a1f;
-          --surface-2: #263326;
-          --ink: #e8efe4;
-          --ink-soft: #a9bba2;
-          --line: #3a4c38;
-          --primary: #7fb069;
-          --primary-ink: #12200f;
-          --gold: #e3b93c;
-          --gold-bg: #3a3416;
-          --danger: #e08a76;
+          --bg: #131a13; --bg-soft: #1a241a; --surface: #1f2a1f; --surface-2: #263326;
+          --ink: #e8efe4; --ink-soft: #b3c4ab; --line: #3a4c38;
+          --primary: #8fc47e; --primary-ink: #12200f;
+          --gold: #e3b93c; --gold-bg: #3a3416; --danger: #f0a08c;
           --shadow: 0 10px 30px rgba(0,0,0,.45);
         }
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
-        margin: 0;
-        font-family: "Noto Sans TC", system-ui, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        line-height: 1.55;
+        margin: 0; font-family: "Noto Sans TC", system-ui, sans-serif;
+        background: var(--bg); color: var(--ink); line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       h1, h2, h3, .serif { font-family: "Noto Serif TC", "Noto Sans TC", serif; }
       button {
         font: inherit; cursor: pointer; border: 1px solid var(--line);
         background: var(--surface); color: var(--ink);
-        border-radius: 10px; padding: .45rem 1rem; font-weight: 700;
+        border-radius: 10px; padding: .55rem 1rem; font-weight: 700;
+        min-height: 44px; touch-action: manipulation;
       }
-      button:hover { filter: brightness(1.04); }
+      button:hover { filter: brightness(1.05); }
       button:disabled { opacity: .45; cursor: not-allowed; }
+      button:focus-visible, input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .btn-primary { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
-      .btn-gold { background: var(--gold); color: #fff; border-color: transparent; }
-      @media (prefers-color-scheme: dark) { .btn-gold { color: #231d05; } }
+      .btn-gold { background: #a57608; color: #fff; border-color: transparent; }
+      @media (prefers-color-scheme: dark) { .btn-gold { background: var(--gold); color: #231d05; } }
+      .btn-danger { background: var(--danger); color: #fff; border-color: transparent; }
+      @media (prefers-color-scheme: dark) { .btn-danger { color: #2b0f08; } }
       input[type="text"] {
-        font: inherit; width: 100%; padding: .45rem .6rem;
+        font: inherit; width: 100%; min-height: 44px; padding: .5rem .6rem;
         border: 1px solid var(--line); border-radius: 8px;
         background: var(--surface); color: var(--ink);
       }
-      .wrap { max-width: 1240px; margin: 0 auto; padding: 14px clamp(10px, 2.5vw, 28px) 40px; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 14px clamp(8px, 2.5vw, 28px) 40px; }
       .hidden { display: none !important; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
       /* ---------- Setup ---------- */
       .setup-head { text-align: center; padding: 26px 10px 8px; }
       .setup-head h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); margin: 0 0 6px; letter-spacing: .06em; }
-      .setup-head p { margin: 0; color: var(--ink-soft); }
+      .setup-head p { margin: 0 auto; color: var(--ink-soft); max-width: 44em; }
+      #restoreNote { margin-top: 8px; font-weight: 700; color: var(--primary); }
       .setup-card {
         background: var(--surface); border: 1px solid var(--line);
         border-radius: var(--radius); box-shadow: var(--shadow);
@@ -87,59 +71,90 @@
       .player-setup { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface-2); }
       .player-setup .pname-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
       .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px solid rgba(255,255,255,.75); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
-      .player-setup label { font-size: .8rem; color: var(--ink-soft); display: block; margin-bottom: 2px; }
+      .player-setup label { font-size: .85rem; color: var(--ink-soft); display: flex; justify-content: space-between; margin-bottom: 2px; }
+      .char-hint { font-size: .75rem; font-variant-numeric: tabular-nums; }
       .mode-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 18px; }
-      .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-      .seg button { border: 0; border-radius: 0; background: var(--surface-2); padding: .5rem 1.1rem; }
+      .mode-row .mode-label { font-weight: 900; flex: none; }
+      .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .seg button { border: 0; border-radius: 0; background: var(--surface-2); padding: .55rem 1rem; min-width: 52px; }
       .seg button.active { background: var(--primary); color: var(--primary-ink); }
-      #countSeg { flex-wrap: wrap; }
-      .mode-desc { color: var(--ink-soft); font-size: .9rem; }
+      .mode-desc { color: var(--ink-soft); font-size: .9rem; flex: 1 1 220px; }
       .setup-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
       .setup-actions .btn-primary { font-size: 1.1rem; padding: .7rem 2rem; }
+      .setup-note { color: var(--ink-soft); font-size: .88rem; margin-top: 14px; }
 
       /* ---------- Game layout ---------- */
-      .topbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .topbar {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+        margin-bottom: 12px; position: sticky; top: 0; z-index: 40;
+        background: var(--bg); padding: 8px 0;
+      }
       .turn-banner {
         display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.05rem;
         background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 8px;
+        min-height: 44px;
       }
+      .countdown {
+        font-weight: 900; font-variant-numeric: tabular-nums; background: var(--surface);
+        border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; min-height: 44px;
+        display: inline-flex; align-items: center;
+      }
+      .countdown.low { color: var(--danger); border-color: var(--danger); }
       .topbar .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+      .undo-bar {
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+        background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 12px;
+        padding: 8px 12px; margin-bottom: 12px; font-weight: 700;
+      }
       .game-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
       @media (max-width: 900px) { .game-grid { grid-template-columns: 1fr; } }
 
       /* ---------- Board ---------- */
       .board-frame {
         background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-        box-shadow: var(--shadow); padding: clamp(6px, 1.5vw, 14px);
+        box-shadow: var(--shadow); padding: clamp(5px, 1.2vw, 14px);
       }
       .board {
         display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 1fr);
-        gap: 3px; aspect-ratio: 1 / 1; width: 100%;
+        gap: 2px; aspect-ratio: 1 / 1; width: 100%;
       }
       .cell {
-        border-radius: 7px; padding: 2px; position: relative; overflow: hidden;
+        border-radius: 6px; padding: 1px; position: relative; overflow: hidden;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
-        font-size: clamp(.5rem, 1.55vw, .78rem); font-weight: 700; text-align: center; line-height: 1.15;
-        border: 1px solid rgba(0,0,0,.12); min-height: 0;
+        font-size: clamp(8.5px, 2.35vw, 12.5px); font-weight: 700; text-align: center; line-height: 1.12;
+        border: 1px solid rgba(0,0,0,.18); min-height: 0; letter-spacing: 0;
       }
-      .cell .cnum { position: absolute; top: 1px; left: 3px; font-size: .55em; opacity: .65; font-weight: 500; }
-      .cell .pawns { display: flex; flex-wrap: wrap; gap: 1px; justify-content: center; margin-top: 1px; min-height: 10px; }
+      .cell .clabel { display: block; max-width: 100%; overflow-wrap: anywhere; }
+      .cell:has(.pawn) .clabel { font-size: .86em; line-height: 1.05; }
+      .cell.small-label { font-size: clamp(7.5px, 2.05vw, 11.5px); }
+      .cell .arrow {
+        position: absolute; top: 0; right: 1px; font-size: .62em; line-height: 1.2;
+        opacity: .6; font-weight: 900; pointer-events: none;
+      }
+      .cell .pawns {
+        display: flex; flex-wrap: wrap; gap: 0; justify-content: center; align-content: center;
+        margin-top: 1px; max-width: 100%;
+      }
       .pawn {
-        width: clamp(9px, 2vw, 15px); height: clamp(9px, 2vw, 15px); border-radius: 50%;
-        border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.45); flex: none;
+        width: clamp(11px, 3.4vw, 19px); height: clamp(11px, 3.4vw, 19px); border-radius: 50%;
+        border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.5); flex: none;
+        color: #fff; font-size: clamp(7px, 1.9vw, 10px); font-weight: 900; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+        margin: -1px; position: relative;
       }
-      .pawn.here { outline: 2px solid var(--ink); outline-offset: 0; }
-      .t-grace  { background: #f6d860; color: #5c4300; }
-      .t-lord   { background: #a63d40; color: #fff; }
-      .t-pray   { background: #4a7fb5; color: #fff; }
-      .t-small  { background: #5d9c6e; color: #fff; }
-      .t-newb   { background: #e08b3a; color: #fff; }
-      .t-basic  { background: #7d5ba6; color: #fff; }
-      .t-blend  { background: #3d9a94; color: #fff; }
-      .t-newy   { background: #c4506e; color: #fff; }
-      .t-coffee { background: #8a6642; color: #fff; }
-      .t-bethel { background: #6d5a1e; color: #fff7d6; border: 2px solid #b8860b; }
-      @media (prefers-color-scheme: dark) { .t-grace { background: #8a6d1c; color: #ffeeb0; } }
+      .pawn.here { outline: 2px solid var(--ink); outline-offset: 0; z-index: 2; }
+      .pawns.many .pawn { width: clamp(10px, 2.9vw, 16px); height: clamp(10px, 2.9vw, 16px); }
+      .t-grace  { background: #f2cf4a; color: #4a3600; }
+      .t-lord   { background: #8e2f32; color: #fff; }
+      .t-pray   { background: #2c5f8f; color: #fff; }
+      .t-small  { background: #35704a; color: #fff; }
+      .t-newb   { background: #9a4d0d; color: #fff; }
+      .t-basic  { background: #5f4390; color: #fff; }
+      .t-blend  { background: #1f6b64; color: #fff; }
+      .t-newy   { background: #9c3350; color: #fff; }
+      .t-coffee { background: #66482a; color: #fff; }
+      .t-bethel { background: #4f4212; color: #fff3c4; border: 2px solid #a57608; }
+      @media (prefers-color-scheme: dark) { .t-grace { background: #c9a227; color: #2e2300; } }
       .board-center {
         grid-row: 2 / 12; grid-column: 2 / 12;
         background: var(--surface-2); border: 1px dashed var(--line); border-radius: 12px;
@@ -157,23 +172,33 @@
       .dice .pip { width: 72%; height: 72%; border-radius: 50%; background: var(--ink); align-self: center; justify-self: center; visibility: hidden; }
       .dice .pip.on { visibility: visible; }
       .dice.rolling { animation: shake .12s infinite; }
-      @keyframes shake { 0% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-4px); } 100% { transform: rotate(-5deg) translateY(1px); } }
-      @media (prefers-reduced-motion: reduce) { .dice.rolling { animation: none; } .pawn, .cell { transition: none !important; } }
-      .roll-btn { font-size: clamp(1rem, 2.6vw, 1.25rem); padding: .65rem 2rem; border-radius: 999px; }
+      @keyframes shake { 0% { transform: rotate(-7deg); } 50% { transform: rotate(6deg) translateY(-4px); } 100% { transform: rotate(-5deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .dice.rolling, .treasure-card { animation: none !important; }
+        .bar i { transition: none !important; }
+      }
+      .roll-btn { font-size: clamp(1rem, 2.6vw, 1.25rem); padding: .65rem 2rem; border-radius: 999px; min-height: 52px; }
       .status-line { min-height: 1.5em; font-weight: 700; font-size: clamp(.8rem, 2.2vw, .98rem); }
       .legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 10px; font-size: .8rem; color: var(--ink-soft); }
       .legend span { display: inline-flex; align-items: center; gap: 5px; }
-      .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+      .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+      .summary { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .summary .chip {
+        display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px 4px 6px;
+      }
+      .summary .chip.current { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-bg); }
+      .summary .chip .dot { width: 16px; height: 16px; }
+      .summary .chip .pct { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 
       /* ---------- Side panels ---------- */
       .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; margin-bottom: 16px; }
       .panel h2 { margin: 0 0 10px; font-size: 1.05rem; }
       .pcard { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--surface-2); }
       .pcard.current { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-bg), var(--shadow); background: var(--surface); }
-      .pcard .phead { display: flex; align-items: center; gap: 8px; }
-      .pcard .phead b { font-size: 1rem; }
+      .pcard .phead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .pcard .motto { color: var(--ink-soft); font-size: .82rem; margin-left: auto; text-align: right; }
-      .pcard .badge-done { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); font-size: .72rem; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
+      .badge-done { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold); font-size: .72rem; border-radius: 999px; padding: 1px 8px; font-weight: 700; }
       .prog { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 14px; margin-top: 8px; }
       @media (max-width: 420px) { .prog { grid-template-columns: 1fr; } }
       .prog-row { font-size: .8rem; display: flex; align-items: center; gap: 6px; }
@@ -184,43 +209,70 @@
       .prog-row .cnt { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
       .talent-row { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: .82rem; flex-wrap: wrap; }
       .talent-row .talent-label { color: var(--gold); font-weight: 900; flex: none; }
-      .talent-row .bar i { background: var(--gold); }
+      .talent-row .bar i { background: #a57608; }
+      @media (prefers-color-scheme: dark) { .talent-row .bar i { background: var(--gold); } }
       .talent-row .cnt { flex: none; font-weight: 900; font-variant-numeric: tabular-nums; }
       .talent-row .talent-next { color: var(--ink-soft); font-size: .75rem; }
       .reward-big { font-family: "Noto Serif TC", serif; font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 900; color: var(--gold); line-height: 1.15; margin: 8px 0 2px; }
       .treasures { margin-top: 8px; font-size: .82rem; }
-      .treasures .titem { display: inline-block; background: var(--gold-bg); border: 1px solid var(--gold); color: inherit; border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; font-size: .76rem; font-weight: 700; }
+      .treasures .titem { display: inline-block; background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 9px; margin: 2px 3px 2px 0; font-size: .76rem; font-weight: 700; }
       .treasures .none { color: var(--ink-soft); }
       .log { max-height: 260px; overflow-y: auto; font-size: .86rem; }
       .log div { padding: 5px 2px; border-bottom: 1px dashed var(--line); }
       .log div:last-child { border-bottom: 0; }
-      .log .lt { color: var(--ink-soft); font-size: .75rem; margin-right: 6px; }
+      .log .lt { color: var(--ink-soft); font-size: .75rem; margin-right: 6px; font-variant-numeric: tabular-nums; }
 
       /* ---------- Modals ---------- */
       .overlay {
-        position: fixed; inset: 0; background: rgba(15, 22, 14, .55);
-        display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+        position: fixed; inset: 0; background: rgba(15, 22, 14, .58);
+        display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 50;
+        padding-bottom: calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
       }
       .modal {
         background: var(--surface); color: var(--ink); border-radius: 18px; box-shadow: var(--shadow);
-        width: min(560px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; padding: clamp(16px, 4vw, 28px);
+        width: min(560px, 100%); max-height: calc(100dvh - 36px); overflow-y: auto;
+        padding: clamp(16px, 4vw, 28px);
       }
-      .modal .qtype {
-        display: inline-block; font-size: .78rem; font-weight: 900; letter-spacing: .08em;
-        border-radius: 999px; padding: 3px 12px; margin-bottom: 10px; color: #fff;
+      .modal:focus { outline: none; }
+      .group-bar {
+        border-radius: 10px; color: #fff; font-weight: 900; padding: 8px 14px; margin-bottom: 12px;
+        display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
       }
-      .qt-qa { background: #4a7fb5; } .qt-sing { background: #c4506e; } .qt-verse { background: #7d5ba6; } .qt-act { background: #e08b3a; }
+      .group-bar .gb-cell { font-weight: 500; font-size: .9rem; opacity: .95; }
+      .reward-line {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+        padding: 8px 12px; font-size: .92rem; margin-bottom: 12px;
+      }
+      .qtype {
+        display: inline-block; font-size: .8rem; font-weight: 900; letter-spacing: .08em;
+        border-radius: 999px; padding: 4px 12px; margin-bottom: 10px; color: #fff;
+      }
+      .qt-qa { background: #2c5f8f; } .qt-sing { background: #9c3350; }
+      .qt-verse { background: #5f4390; } .qt-act { background: #9a4d0d; }
       .modal h3 { margin: 0 0 8px; font-size: 1.25rem; line-height: 1.45; }
       .modal .qbody { font-size: 1.02rem; white-space: pre-wrap; }
+      .secret-box {
+        border: 2px dashed var(--gold); background: var(--gold-bg); border-radius: 12px;
+        padding: 16px 12px; text-align: center; margin: 12px 0;
+      }
+      .secret-box .secret-word {
+        font-family: "Noto Serif TC", serif; font-size: clamp(1.5rem, 6vw, 2.1rem);
+        font-weight: 900; min-height: 1.4em; letter-spacing: .04em;
+      }
+      .secret-box .secret-hint { color: var(--ink-soft); font-size: .88rem; margin-top: 4px; }
+      .hold-btn { width: 100%; font-size: 1.05rem; padding: .8rem 1rem; user-select: none; -webkit-user-select: none; touch-action: none; }
       .modal .answer-box {
         background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 10px;
         padding: 10px 14px; margin-top: 12px; white-space: pre-wrap;
       }
-      .modal .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-      .modal .btn-row button { flex: 1 1 130px; padding: .65rem 1rem; font-size: 1rem; }
+      .modal .sub-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .modal .sub-row button { flex: 1 1 150px; }
+      .modal .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+      .modal .btn-row button { flex: 1 1 130px; padding: .7rem 1rem; font-size: 1.05rem; min-height: 52px; }
       .btn-correct { background: var(--primary); color: var(--primary-ink); border-color: transparent; }
       .btn-wrong { background: var(--surface-2); }
-      .timer-display { font-size: 2.2rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0; }
+      .judge-hint { color: var(--ink-soft); font-size: .88rem; margin-top: 10px; text-align: center; }
+      .timer-display { font-size: 2.4rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0 4px; }
       .timer-display.low { color: var(--danger); }
       .treasure-card {
         text-align: center; padding: 18px 10px; border: 2px solid var(--gold); border-radius: 14px;
@@ -228,11 +280,74 @@
       }
       .treasure-card .tname { font-family: "Noto Serif TC", serif; font-size: 1.9rem; font-weight: 900; margin: 6px 0 2px; }
       @keyframes pop { 0% { transform: scale(.7) rotate(-3deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-      @media (prefers-reduced-motion: reduce) { .treasure-card { animation: none; } }
+      .choice-list { display: grid; gap: 10px; margin-top: 14px; }
+      .choice-list button { text-align: left; padding: .75rem 1rem; font-size: 1rem; display: flex; justify-content: space-between; gap: 10px; }
+      .choice-list .choice-cnt { color: var(--ink-soft); font-weight: 500; font-variant-numeric: tabular-nums; }
+      .ranking { text-align: left; margin: 14px 0 4px; padding: 0; list-style: none; }
+      .ranking li {
+        display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+        border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; background: var(--surface-2);
+      }
+      .ranking .rk-pct { margin-left: auto; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .ranking .rk-sub { color: var(--ink-soft); font-size: .8rem; }
+      .rules-modal { padding: 0; display: flex; flex-direction: column; }
+      .rules-head {
+        position: sticky; top: 0; z-index: 2; background: var(--surface);
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 14px clamp(16px, 4vw, 28px); border-bottom: 1px solid var(--line);
+        border-radius: 18px 18px 0 0;
+      }
+      .rules-head h3 { margin: 0; }
+      .rules-body { padding: 6px clamp(16px, 4vw, 28px) 10px; }
       .rules-body h4 { margin: 16px 0 6px; font-family: "Noto Serif TC", serif; }
       .rules-body ul { margin: 4px 0 10px; padding-left: 1.3em; }
       .rules-body li { margin-bottom: 4px; }
+      .rules-foot {
+        position: sticky; bottom: 0; background: var(--surface);
+        padding: 12px clamp(16px, 4vw, 28px); border-top: 1px solid var(--line);
+        border-radius: 0 0 18px 18px;
+      }
+      .rules-foot button { width: 100%; padding: .7rem 1rem; }
       .winner-crown { font-size: 3rem; text-align: center; }
+      /* ---------- Multiplayer ---------- */
+      .entry-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+      .entry-row .seg button { padding: .65rem 1.1rem; font-size: 1rem; }
+      .net-warn { color: var(--danger); font-weight: 700; }
+      .join-code-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+      .join-code-row input {
+        flex: 1 1 200px; font-size: 1.6rem; font-weight: 900; letter-spacing: .35em; text-align: center;
+        min-height: 56px; padding: .4rem .6rem; border: 2px solid var(--line); border-radius: 10px;
+        background: var(--surface); color: var(--ink); font-variant-numeric: tabular-nums;
+      }
+      .join-code-row button { flex: 0 1 auto; padding: .6rem 1.6rem; font-size: 1.05rem; }
+      .claim-list { display: grid; gap: 10px; margin-top: 14px; }
+      .claim-row {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface-2);
+      }
+      .claim-row .cname { font-weight: 900; }
+      .claim-row .cmotto { color: var(--ink-soft); font-size: .85rem; }
+      .claim-row .cstatus { margin-left: auto; font-size: .88rem; color: var(--ink-soft); font-weight: 700; }
+      .claim-row.mine { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-bg); background: var(--surface); }
+      .room-code-big {
+        font-size: clamp(2.6rem, 12vw, 4.2rem); font-weight: 900; letter-spacing: .22em; text-align: center;
+        font-variant-numeric: tabular-nums; line-height: 1.15; margin: 4px 0 2px; text-indent: .22em;
+      }
+      .lobby-link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .lobby-link-row input { flex: 1 1 240px; }
+      .lobby-qr { display: flex; justify-content: center; margin-top: 14px; }
+      .lobby-qr img, .lobby-qr canvas { border: 8px solid #fff; border-radius: 8px; box-shadow: var(--shadow); }
+      .net-bar {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 8px 12px; margin-bottom: 12px; font-weight: 700; font-size: .92rem;
+      }
+      .net-bar .net-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .net-bar button { min-height: 40px; padding: .35rem .8rem; font-size: .9rem; }
+      .wait-hint {
+        background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 10px;
+        padding: 8px 12px; font-weight: 700; margin-bottom: 12px; text-align: center;
+      }
       .toast {
         position: fixed; left: 50%; bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         transform: translateX(-50%); background: var(--ink); color: var(--bg);
@@ -249,54 +364,126 @@
         <div class="setup-head">
           <h1>屬靈大富翁</h1>
           <p>從「伯特利」出發，2 到 8 個小組一起走過聚會與特會，收集印章、抽取寶物，答對問題還能累積「他連得」屬靈財產——先集滿紀錄卡的小組獲勝。</p>
-          <p id="restoreNote" class="hidden" style="margin-top:8px; font-weight:700; color:var(--primary);">偵測到上次未完成的遊戲，正在為你恢復進度…</p>
+          <p id="restoreNote" class="hidden" role="status">偵測到上次未完成的遊戲，正在為你恢復進度…</p>
         </div>
         <div class="setup-card">
+          <div class="entry-row">
+            <div class="seg" role="group" aria-label="遊玩方式">
+              <button type="button" id="entryLocal" class="active" aria-pressed="true">單機模式</button>
+              <button type="button" id="entryHost" aria-pressed="false">建立多人房間</button>
+              <button type="button" id="entryJoin" aria-pressed="false">加入房間</button>
+            </div>
+            <span class="mode-desc" id="entryDesc">一台裝置傳著玩，原本的玩法。</span>
+          </div>
+          <div id="joinZone" class="hidden">
+            <h2 class="serif" style="margin:0 0 8px;">加入多人房間</h2>
+            <p style="margin:0 0 14px; color:var(--ink-soft);">輸入主持人給的 6 位數字房間代碼，選擇你是哪一組。每組由一台裝置操作，其他人可以觀戰；主持人開始後會自動進入遊戲。</p>
+            <div class="join-code-row">
+              <input type="text" id="joinCodeInput" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000" aria-label="房間代碼" />
+              <button type="button" class="btn-primary" id="joinLookupBtn">查詢房間</button>
+            </div>
+            <p id="joinStatus" role="status" style="font-weight:700; margin:12px 0 0;"></p>
+            <div id="joinGroups"></div>
+          </div>
+          <div id="configZone">
           <h2 class="serif" style="margin:0 0 12px;">小組設定</h2>
           <div class="mode-row" style="margin-top:0; margin-bottom:16px;">
-            <span style="font-weight:700;">遊戲人數</span>
-            <div class="seg" id="countSeg" role="group" aria-label="遊戲人數"></div>
-            <span class="mode-desc">選 2–8 人，下面會出現對應數量的小組卡片。</span>
+            <span class="mode-label">小組數</span>
+            <div class="seg" id="countSeg" role="group" aria-label="小組數"></div>
+            <span class="mode-desc">選 2–8 組，下面會出現對應數量的小組卡片。改小組數不會清掉已輸入的名稱。</span>
           </div>
           <div class="setup-grid" id="setupGrid"></div>
           <div class="mode-row">
-            <span style="font-weight:700;">遊戲模式</span>
+            <span class="mode-label">遊戲模式</span>
             <div class="seg" role="group" aria-label="遊戲模式">
-              <button type="button" id="modeQuick" class="active">快速模式</button>
-              <button type="button" id="modeFull">完整模式</button>
+              <button type="button" id="modeQuick" class="active" aria-pressed="true">快速模式</button>
+              <button type="button" id="modeFull" aria-pressed="false">完整模式</button>
             </div>
             <span class="mode-desc" id="modeDesc"></span>
+          </div>
+          <div class="mode-row">
+            <span class="mode-label">限時結算</span>
+            <div class="seg" id="timeSeg" role="group" aria-label="限時結算"></div>
+            <span class="mode-desc" id="timeDesc"></span>
           </div>
           <div class="setup-actions">
             <button type="button" class="btn-primary" id="startBtn">開始遊戲</button>
             <button type="button" id="rulesBtnSetup">遊戲說明</button>
+          </div>
+          <p class="setup-note" id="setupNote">開始時會隨機抽籤決定由哪一組先擲骰子。遊戲進度會自動保存在這台裝置的瀏覽器裡，不小心關閉網頁，重新打開就能接著玩；按「重新開始」並確認後才會清除。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LOBBY ============ -->
+      <section id="lobbyView" class="hidden">
+        <div class="setup-head">
+          <h1>多人房間</h1>
+          <p>把房間代碼告訴各小組，請他們在自己的手機或電腦打開這個遊戲，選「加入房間」輸入代碼（或掃 QR Code），再選自己是哪一組。</p>
+        </div>
+        <div class="setup-card">
+          <div style="text-align:center; font-weight:900; letter-spacing:.15em; color:var(--ink-soft);">房間代碼</div>
+          <div class="room-code-big" id="lobbyCode">------</div>
+          <div class="lobby-link-row">
+            <input type="text" id="lobbyLink" readonly aria-label="加入連結" />
+            <button type="button" id="copyLinkBtn">複製加入連結</button>
+          </div>
+          <div class="lobby-qr" id="lobbyQr" aria-label="加入房間 QR Code"></div>
+          <p id="lobbySetupSummary" style="text-align:center; color:var(--ink-soft); margin:14px 0 0;"></p>
+          <h2 class="serif" style="margin:18px 0 4px;">小組加入狀況</h2>
+          <p style="margin:0; color:var(--ink-soft); font-size:.92rem;">每組由一台裝置操作（擲骰、答題判定）；同一組的其他人可以選「觀戰」看即時進度。還沒人加入的組別，開始後由主持人裝置代為操作。</p>
+          <div class="claim-list" id="lobbyGroups"></div>
+          <p id="lobbyStatus" role="status" style="font-weight:700; margin:16px 0 0;"></p>
+          <div class="setup-actions">
+            <button type="button" class="btn-primary" id="lobbyStartBtn">開始遊戲</button>
+            <button type="button" id="lobbySpectateBtn">改為觀戰</button>
+            <button type="button" id="lobbyLeaveBtn">離開房間</button>
+            <button type="button" id="rulesBtnLobby">遊戲說明</button>
           </div>
         </div>
       </section>
 
       <!-- ============ GAME ============ -->
       <section id="gameView" class="hidden">
+        <div class="net-bar hidden" id="netBar">
+          <span id="netInfo"></span>
+          <span class="net-actions">
+            <button type="button" id="skipBtn" class="hidden">跳過這一回合（主持人）</button>
+            <button type="button" id="releaseBtn" class="hidden">釋放目前組別裝置（主持人）</button>
+            <button type="button" id="leaveRoomBtn">離開房間</button>
+          </span>
+        </div>
         <div class="topbar">
-          <div class="turn-banner"><span class="dot" id="turnDot"></span><span id="turnText">輪到…</span></div>
+          <div class="turn-banner"><span class="dot" id="turnDot"></span><span id="turnText" aria-live="polite">輪到…</span></div>
+          <span class="countdown hidden" id="countdown" aria-label="剩餘時間"></span>
           <div class="tools">
             <button type="button" id="rulesBtnGame">遊戲說明</button>
+            <button type="button" id="settleBtn">立即結算</button>
             <button type="button" id="restartBtn">重新開始</button>
           </div>
+        </div>
+        <div class="undo-bar hidden" id="undoBar" role="status">
+          <span id="undoText">剛才的判定可以復原。</span>
+          <span style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="undoBtn">復原上一步</button>
+            <button type="button" id="undoCloseBtn">不用了</button>
+          </span>
         </div>
         <div class="game-grid">
           <div>
             <div class="board-frame">
-              <div class="board" id="board">
+              <div class="board" id="board" role="img" aria-label="44 格環形棋盤，從右下角伯特利出發，沿格子上的箭頭方向前進">
                 <div class="board-center">
                   <div class="bc-title">屬靈大富翁</div>
-                  <div class="bc-sub" style="font-weight:700;">起點：伯特利</div>
-                  <div class="dice" id="dice" aria-label="骰子"></div>
+                  <div class="bc-sub" style="font-weight:700;">起點：伯特利（右下角）・沿箭頭前進</div>
+                  <div class="dice" id="dice" role="img" aria-label="骰子"></div>
                   <button type="button" class="btn-primary roll-btn" id="rollBtn">擲骰子</button>
-                  <div class="status-line" id="statusLine">按下「擲骰子」開始這一回合</div>
-                  <div class="bc-sub">經過或停在「恩典與恩賜」格，就能抽一張寶物牌。</div>
+                  <div class="status-line" id="statusLine" aria-live="polite">按下「擲骰子」開始這一回合</div>
+                  <div class="bc-sub">經過或停在「恩典與恩賜」格，就能抽一張寶物牌（寶物不影響勝負）。</div>
                 </div>
               </div>
             </div>
+            <div class="summary" id="summary" aria-label="各組進度摘要"></div>
             <div class="legend" id="legend"></div>
           </div>
           <div>
@@ -315,134 +502,164 @@
 
     <!-- ============ QUESTION MODAL ============ -->
     <div class="overlay hidden" id="questionModal">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qTitle" tabindex="-1">
+        <div class="group-bar" id="qGroupBar"><span id="qGroupName"></span><span class="gb-cell" id="qGroupCell"></span></div>
+        <div class="wait-hint hidden" id="qWaitHint"></div>
+        <div class="reward-line" id="qRewardLine"></div>
         <span class="qtype" id="qType"></span>
         <h3 id="qTitle"></h3>
         <div class="qbody" id="qBody"></div>
-        <div id="timerZone" class="hidden">
+        <div id="actZone" class="hidden">
+          <div class="secret-box">
+            <div class="secret-word" id="secretWord" aria-live="off">？？？</div>
+            <div class="secret-hint" id="secretHint">題目已隱藏。表演者按住下方按鈕才看得到，放開就藏起來——其他人請先閉眼或轉頭。</div>
+          </div>
+          <button type="button" class="btn-gold hold-btn" id="holdBtn">按住看題目（表演者專用）</button>
           <div class="timer-display" id="timerDisplay">60</div>
           <div style="text-align:center;"><button type="button" id="timerBtn">開始計時 60 秒</button></div>
         </div>
         <div class="answer-box hidden" id="answerBox"></div>
-        <div class="btn-row">
+        <div class="sub-row">
+          <button type="button" id="swapBtn">換一題（每回合一次）</button>
           <button type="button" id="showAnswerBtn" class="hidden">顯示答案</button>
+        </div>
+        <div class="btn-row">
           <button type="button" id="correctBtn" class="btn-correct">答對了 ✓</button>
           <button type="button" id="wrongBtn" class="btn-wrong">答錯了</button>
         </div>
+        <div class="judge-hint hidden" id="judgeHint">比手畫腳要先按「開始計時」，才能判定答對或答錯。</div>
+      </div>
+    </div>
+
+    <!-- ============ STAMP CHOICE MODAL ============ -->
+    <div class="overlay hidden" id="choiceModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="choiceTitle" tabindex="-1">
+        <div class="group-bar" id="choiceGroupBar"><span id="choiceGroupName"></span></div>
+        <h3 id="choiceTitle">重複印章怎麼換？</h3>
+        <div class="qbody" id="choiceBody"></div>
+        <div class="choice-list" id="choiceList"></div>
       </div>
     </div>
 
     <!-- ============ TREASURE MODAL ============ -->
     <div class="overlay hidden" id="treasureModal">
-      <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="treasureName" tabindex="-1">
         <div class="treasure-card">
           <div style="font-weight:900; letter-spacing:.15em; color:var(--gold);">✦ 抽到寶物 ✦</div>
           <div class="tname" id="treasureName"></div>
-          <div id="treasureNote" style="color:var(--ink-soft); font-size:.9rem;"></div>
+          <div id="treasureNote" style="color:var(--ink-soft); font-size:.92rem;"></div>
         </div>
-        <div class="btn-row" style="display:flex; margin-top:16px;">
-          <button type="button" class="btn-gold" id="treasureOkBtn" style="flex:1; padding:.65rem 1rem; font-size:1rem;">收下寶物</button>
+        <div class="btn-row">
+          <button type="button" class="btn-gold" id="treasureOkBtn">收下寶物</button>
         </div>
       </div>
     </div>
 
     <!-- ============ TALENT REWARD MODAL ============ -->
     <div class="overlay hidden" id="rewardModal">
-      <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rewardTitle" tabindex="-1">
         <div class="treasure-card">
           <div style="font-weight:900; letter-spacing:.15em; color:var(--gold);">✦ 獎勵時刻 ✦</div>
           <div class="reward-big" id="rewardBig"></div>
           <div id="rewardTitle" style="font-family:'Noto Serif TC',serif; font-size:1.3rem; font-weight:900;"></div>
           <div id="rewardBody" style="color:var(--ink-soft); font-size:.95rem; margin-top:6px;"></div>
         </div>
-        <div class="btn-row" style="display:flex; margin-top:16px;">
-          <button type="button" class="btn-gold" id="rewardOkBtn" style="flex:1; padding:.65rem 1rem; font-size:1rem;">領受獎勵，繼續遊戲</button>
+        <div class="btn-row">
+          <button type="button" class="btn-gold" id="rewardOkBtn">領受獎勵，繼續遊戲</button>
         </div>
       </div>
     </div>
 
     <!-- ============ WINNER MODAL ============ -->
     <div class="overlay hidden" id="winnerModal">
-      <div class="modal" role="dialog" aria-modal="true" style="text-align:center;">
-        <div class="winner-crown">👑</div>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="winnerTitle" tabindex="-1" style="text-align:center;">
+        <div class="winner-crown" aria-hidden="true">👑</div>
         <h3 id="winnerTitle" style="font-size:1.5rem;"></h3>
         <p id="winnerBody"></p>
-        <div class="btn-row" style="display:flex;">
-          <button type="button" class="btn-primary" id="winnerRestartBtn" style="flex:1; padding:.65rem 1rem;">再玩一局</button>
-          <button type="button" id="winnerCloseBtn" style="flex:1; padding:.65rem 1rem;">繼續觀看棋盤</button>
+        <ol class="ranking" id="winnerRanking"></ol>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="winnerRestartBtn">再玩一局</button>
+          <button type="button" id="winnerCloseBtn">繼續觀看棋盤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CONFIRM MODAL ============ -->
+    <div class="overlay hidden" id="confirmModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" tabindex="-1">
+        <h3 id="confirmTitle"></h3>
+        <p id="confirmBody" style="margin:0;"></p>
+        <div class="btn-row">
+          <button type="button" id="confirmCancelBtn">取消</button>
+          <button type="button" class="btn-danger" id="confirmOkBtn">確定</button>
         </div>
       </div>
     </div>
 
     <!-- ============ RULES MODAL ============ -->
     <div class="overlay hidden" id="rulesModal">
-      <div class="modal rules-body" role="dialog" aria-modal="true">
-        <h3 style="margin-top:0;">遊戲說明</h3>
-        <h4>檔案原規則（取自遊戲說明檔）</h4>
-        <ul>
-          <li>棋盤共 44 格，環形排列，從右下角的起點「伯特利」出發，順時針繞圈前進。停在或回到「伯特利」時不用抽問題，直接結束這一回合。</li>
-          <li>遊戲進行中若不小心關閉網頁，只要沒有按「重新開始」，下次在同一台裝置、同一瀏覽器重新打開，就會自動恢復關閉前的進度（棋子位置、印章、寶物、他連得與遊戲紀錄）。按「重新開始」會清除舊紀錄，回到設定畫面重新開局。</li>
-          <li>經過或停在「恩典與恩賜」格就抽一張寶物牌，且在該格不用抽問題。寶物牌共 9 張：兒童詩歌 ×2、大本詩歌 ×2、小本詩歌 ×2、新約聖經 ×1、舊約聖經 ×1、晨興聖言 ×1。</li>
-          <li>停在聚會／特會格要抽問題卡；答對了，就在紀錄卡上得到該聚會 1 個收集印章。</li>
-          <li>每組有自己的紀錄卡：小組名稱、小組宣告、收集進度與屬靈財產（寶物）。集滿紀錄卡上的數目就是獲勝目標——完整模式：一個月的主日聚會 12、禱告聚會 6、小排聚會 6、初信造就特會 1、基礎成全特會 1、竹苗地區相調 1、新春華語特會 1（陳弟兄家喝咖啡與恩典與恩賜不計入收集）。</li>
-        </ul>
-        <h4>補充玩法（讓遊戲在網頁上玩得起來）</h4>
-        <ul>
-          <li>2–8 位玩家（小組）在同一台裝置輪流操作，每回合擲一顆骰子（1–6 點），棋子順時針前進。</li>
-          <li>問題卡有四種：問答題（可按「顯示答案」核對）、唱詩歌、背經節、比手畫腳（限時 60 秒，全組猜中算答對）。答對得印章，答錯不得，由全組一起評斷。</li>
-          <li>每次答對問題，另外獲得 1、2 或 5 個「他連得」，累積在紀錄卡上作為每位玩家的屬靈財產：一般題目隨機獲得 1 或 2 個，只有「背誦經節」題目才有機會獲得 5 個（背經節隨機獲得 1、2 或 5 個）；每累積滿 10 的倍數（10、20、30… 個），就會跳出獎勵畫面慶祝，關閉後繼續遊戲。</li>
-          <li>停在「陳弟兄家喝咖啡」：休息一下，獎勵再擲一次。</li>
-          <li>寶物牌 9 張抽完後，會把棄牌洗回牌堆繼續抽。</li>
-          <li>快速模式（預設）：目標減半——主日聚會 6、禱告聚會 3、小排聚會 3，其餘特會各 1，讓一次聚會就能玩完一局；可在開始畫面切換完整模式。</li>
-          <li>集滿全部 6 種寶物可得「恩賜滿滿」徽章（展示用，不影響勝負）。先集滿全部收集目標的小組獲勝。</li>
-        </ul>
-        <div class="btn-row" style="display:flex;">
-          <button type="button" class="btn-primary" id="rulesCloseBtn" style="flex:1; padding:.65rem 1rem;">關閉</button>
+      <div class="modal rules-modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" tabindex="-1">
+        <div class="rules-head">
+          <h3 id="rulesTitle">遊戲說明</h3>
+          <button type="button" id="rulesCloseTopBtn" aria-label="關閉遊戲說明">✕ 關閉</button>
+        </div>
+        <div class="rules-body">
+          <h4>勝利條件</h4>
+          <ul>
+            <li>先集滿自己紀錄卡上全部收集目標的小組獲勝。目標依模式與小組數而定，開始畫面會顯示這一局的目標；小組越多，快速模式的目標越低，讓 6–8 組也能在一次聚會（約 60–90 分鐘）玩完。</li>
+            <li>如果選了「限時結算」，時間到（或按「立即結算」）就以印章完成度判定勝負：完成度最高者勝；相同時比他連得，再相同比寶物件數。</li>
+            <li>寶物與他連得都不影響勝負（限時結算同分時才比他連得與寶物）。集滿 6 種寶物會得到「恩賜滿滿」徽章，純展示。</li>
+          </ul>
+          <h4>回合流程</h4>
+          <ul>
+            <li>開始時隨機抽籤決定先後，之後依序輪流。輪到的小組按「擲骰子」，棋子沿格子上的箭頭方向前進 1–6 格。棋盤共 44 格，起點是右下角的「伯特利」。</li>
+            <li>經過或停在「恩典與恩賜」格，抽一張寶物牌。停在該格不用答題，抽完寶物就結束回合。</li>
+            <li>停在聚會／特會格，抽一張問題卡，全組一起作答、一起評斷。答對得到該類別 1 個印章；若該類別已經集滿，這枚重複印章可以換成一個尚未集滿類別的印章，或換成額外 3 個他連得。</li>
+            <li>停在「伯特利」休息一回合；停在「陳弟兄家喝咖啡」可以再擲一次。</li>
+            <li>每回合可以「換一題」一次。判定答對／答錯後，短時間內可以按「復原上一步」改判。</li>
+          </ul>
+          <h4>問題卡與他連得</h4>
+          <ul>
+            <li>問題卡有四種：問答題、唱詩歌、背經節、比手畫腳。問答與背經可以按「顯示答案」核對（要按兩次，避免誤觸）。</li>
+            <li>比手畫腳：表演者按住「按住看題目」才看得到要比的詞，放開就隱藏，請其他人先閉眼。看好後按「開始計時 60 秒」才能判定；時間到可以重新計時。只能比手畫腳、不能出聲，全組猜中算答對。</li>
+            <li>每次答對另外獲得他連得，累積為屬靈財產：一般題目隨機獲得 1 或 2 個，只有「背誦經節」隨機獲得 1、2 或 5 個。累積跨過 10 的倍數（10、20、30…）時會跳出獎勵畫面慶祝。</li>
+          </ul>
+          <h4>棋盤與寶物</h4>
+          <ul>
+            <li>收集類別共七種：主日聚會、禱告聚會、小排聚會、初信造就特會、基礎成全特會、竹苗地區相調、新春華語特會。「恩典與恩賜」「陳弟兄家喝咖啡」「伯特利」不計入收集。</li>
+            <li>完整模式目標：主日 12、禱告 6、小排 6、四種特會各 1。快速模式依小組數縮放：2–3 組主日 6／禱告 3／小排 3；4–5 組主日 5／禱告 2／小排 2；6 組主日 4／禱告 2／小排 2；7–8 組主日 3／禱告 1／小排 1；特會都是各 1。</li>
+            <li>寶物牌共 9 張：兒童詩歌 ×2、大本詩歌 ×2、小本詩歌 ×2、新約聖經 ×1、舊約聖經 ×1、晨興聖言 ×1。抽完後會把棄牌洗回牌堆繼續抽。</li>
+          </ul>
+          <h4>多人連線模式</h4>
+          <ul>
+            <li>主持人選「建立多人房間」，設定小組後會得到 6 位數字房間代碼與加入連結（可做 QR Code）。各小組用自己的裝置打開遊戲，選「加入房間」輸入代碼，選擇自己是哪一組；每組由一台裝置操作，其他人可以觀戰。</li>
+            <li>所有裝置即時同步棋盤、印章、他連得、寶物與紀錄。只有輪到的那一組的裝置能擲骰、答題判定、換一題、抽寶物確認、換印章與領獎勵；其他裝置會顯示「等待 ○○ 組操作」。比手畫腳的題目只有輪到組的裝置按住才看得到。</li>
+            <li>主持人裝置可以開始遊戲、重新開始（回到等待畫面）、立即結算，以及在某組裝置卡住時跳過該回合或釋放該組的裝置綁定。還沒人加入的組別由主持人裝置代為操作。</li>
+            <li>裝置重新整理或斷線後，重新打開遊戲會自動回到同一間房間、同一個組別；主持人裝置斷線不影響其他人繼續遊戲。多人模式需要網路，現場網路不穩時建議改用單機模式。</li>
+          </ul>
+          <h4>保存進度</h4>
+          <ul>
+            <li>進度會自動保存在這台裝置、這個瀏覽器裡：不小心關閉網頁（包含答題、抽寶物、獎勵畫面開著的時候），重新打開會回到同一步，不會遺失或多一回合。</li>
+            <li>按「重新開始」會先跳出確認，確認後清除這一局，回到設定畫面；小組名稱、模式與限時設定會保留，方便馬上再開一局。</li>
+          </ul>
+        </div>
+        <div class="rules-foot">
+          <button type="button" class="btn-primary" id="rulesCloseBtn">關閉，開始玩</button>
         </div>
       </div>
     </div>
 
-    <div class="toast hidden" id="toast"></div>
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
     <script>
     "use strict";
-    /* ================= DATA (from upload.xlsx via research report) ================= */
+    /* ================= DATA (題庫與棋盤，沿用原版) ================= */
     var BOARD = [
       "伯特利","小排聚會","禱告聚會","小排聚會","恩典與恩賜","初信造就特會","禱告聚會","初信造就特會","初信造就特會","一個月的主日聚會","一個月的主日聚會",
       "恩典與恩賜","小排聚會","禱告聚會","小排聚會","基礎成全特會","基礎成全特會","禱告聚會","基礎成全特會","一個月的主日聚會","一個月的主日聚會","一個月的主日聚會",
       "恩典與恩賜","小排聚會","禱告聚會","小排聚會","竹苗地區相調","禱告聚會","竹苗地區相調","陳弟兄家喝咖啡","一個月的主日聚會","一個月的主日聚會","一個月的主日聚會",
       "恩典與恩賜","小排聚會","禱告聚會","小排聚會","新春華語特會","禱告聚會","新春華語特會","陳弟兄家喝咖啡","恩典與恩賜","一個月的主日聚會","一個月的主日聚會"
     ];
-    var TYPE_INFO = {
-      "伯特利":       { cls: "t-bethel", short: "伯特利", key: null },
-      "恩典與恩賜":   { cls: "t-grace",  short: "恩典\n與恩賜", key: null },
-      "一個月的主日聚會": { cls: "t-lord", short: "主日聚會", key: "lord" },
-      "禱告聚會":     { cls: "t-pray",   short: "禱告聚會", key: "pray" },
-      "小排聚會":     { cls: "t-small",  short: "小排聚會", key: "small" },
-      "初信造就特會": { cls: "t-newb",   short: "初信造就", key: "newb" },
-      "基礎成全特會": { cls: "t-basic",  short: "基礎成全", key: "basic" },
-      "竹苗地區相調": { cls: "t-blend",  short: "竹苗相調", key: "blend" },
-      "新春華語特會": { cls: "t-newy",   short: "新春特會", key: "newy" },
-      "陳弟兄家喝咖啡": { cls: "t-coffee", short: "喝咖啡", key: null }
-    };
-    var CATS = [
-      { key: "lord",  label: "主日聚會" },
-      { key: "pray",  label: "禱告聚會" },
-      { key: "small", label: "小排聚會" },
-      { key: "newb",  label: "初信造就特會" },
-      { key: "basic", label: "基礎成全特會" },
-      { key: "blend", label: "竹苗地區相調" },
-      { key: "newy",  label: "新春華語特會" }
-    ];
-    var TARGETS = {
-      quick: { lord: 6, pray: 3, small: 3, newb: 1, basic: 1, blend: 1, newy: 1 },
-      full:  { lord: 12, pray: 6, small: 6, newb: 1, basic: 1, blend: 1, newy: 1 }
-    };
-    var TREASURE_DECK = ["兒童詩歌","兒童詩歌","大本詩歌","大本詩歌","小本詩歌","小本詩歌","新約聖經","舊約聖經","晨興聖言"];
-    var TREASURE_KINDS = ["兒童詩歌","大本詩歌","小本詩歌","新約聖經","舊約聖經","晨興聖言"];
-    var PLAYER_COLORS = ["#d94f4f","#3b82c4","#43a05c","#e8a13a","#8b5fc7","#e06ba7","#14a8a0","#7c6a4f"];
-    var DEFAULT_NAMES = ["第一組","第二組","第三組","第四組","第五組","第六組","第七組","第八組"];
-
     var QA = [
       ["新約聖經共有幾卷書？","27 卷"],
       ["舊約聖經共有幾卷書？","39 卷"],
@@ -482,7 +699,6 @@
       ["「…，比財主進神的國還容易」——請填空","駱駝穿過鍼的眼"],
       ["請說出聖經中最大的兩條誡命（馬可福音 12:29-31）","你要全心、全魂、全心思並全力，愛主你的神；要愛鄰舍如同自己"]
     ];
-
     var SING = [
       ["大本詩歌 12 首","當我觀賞，父你廣大的創造…祢何稀奇，祢何偉大"],
       ["大本詩歌 36 首","我們不會疲倦不唱這首舊詩章…神的兒女有權力…榮耀歸神，阿利路亞"],
@@ -504,7 +720,6 @@
       ["小本詩歌 310 首","何等快樂日…進入祂光明的國度"],
       ["兒童詩歌（任選一首）","請全組一起唱一首兒童詩歌"]
     ];
-
     var VERSES = [
       ["馬太福音 16:24","耶穌對門徒說，若有人要跟從我，就當否認己，背起他的十字架，並跟從我。"],
       ["馬太福音 16:25","因為凡要救自己魂生命的，必喪失魂生命；凡為我喪失自己魂生命的，必得著魂生命。"],
@@ -544,292 +759,542 @@
       ["馬太福音 7:7","你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。"],
       ["馬可福音 11:24","所以我告訴你們，凡你們禱告祈求的，無論是什麼，只要信已經得著了，就必得著。"]
     ];
-
     var ACTS = ["挪亞方舟","摩西分紅海","大衛打敗歌利亞","五餅二魚","耶穌行走水面","浪子回頭","好撒瑪利亞人","保羅在大馬色路上遇見主","但以理在獅子坑","耶穌復活","施洗約翰","巴別塔"];
 
-    /* ================= STATE ================= */
-    var mode = "quick";
-    var playerCount = 6;
-    var players = [];
-    var current = 0;
-    var busy = false;
-    var gameOver = false;
-    var questionDeck = [], treasureDeck = [], treasureDiscard = [];
-    var pendingTreasures = [];   /* treasures earned while moving */
-    var pendingLanding = null;   /* cell index to resolve after treasure modals */
-    var currentCard = null;      /* question card being judged */
-    var timerId = null, timerLeft = 0;
-    var turnCount = 0;
-    var gameStarted = false;
-    var isRestoring = false;
-    var lastDice = 6;
+    var TYPE_INFO = {
+      "伯特利":       { cls: "t-bethel", short: "伯特利", small: true, key: null },
+      "恩典與恩賜":   { cls: "t-grace",  short: "恩典\n與恩賜", small: true, key: null },
+      "一個月的主日聚會": { cls: "t-lord", short: "主日", key: "lord" },
+      "禱告聚會":     { cls: "t-pray",   short: "禱告", key: "pray" },
+      "小排聚會":     { cls: "t-small",  short: "小排", key: "small" },
+      "初信造就特會": { cls: "t-newb",   short: "初信", key: "newb" },
+      "基礎成全特會": { cls: "t-basic",  short: "基礎", key: "basic" },
+      "竹苗地區相調": { cls: "t-blend",  short: "竹苗", key: "blend" },
+      "新春華語特會": { cls: "t-newy",   short: "新春", key: "newy" },
+      "陳弟兄家喝咖啡": { cls: "t-coffee", short: "咖啡", small: true, key: null }
+    };
+    var CATS = [
+      { key: "lord",  label: "主日聚會", shortLabel: "主日聚會" },
+      { key: "pray",  label: "禱告聚會", shortLabel: "禱告聚會" },
+      { key: "small", label: "小排聚會", shortLabel: "小排聚會" },
+      { key: "newb",  label: "初信造就特會", shortLabel: "初信造就" },
+      { key: "basic", label: "基礎成全特會", shortLabel: "基礎成全" },
+      { key: "blend", label: "竹苗地區相調", shortLabel: "竹苗相調" },
+      { key: "newy",  label: "新春華語特會", shortLabel: "新春特會" }
+    ];
+    var CAT_LABEL = {};
+    CATS.forEach(function (c) { CAT_LABEL[c.key] = c.label; });
+    var TREASURE_DECK = ["兒童詩歌","兒童詩歌","大本詩歌","大本詩歌","小本詩歌","小本詩歌","新約聖經","舊約聖經","晨興聖言"];
+    var TREASURE_KINDS = ["兒童詩歌","大本詩歌","小本詩歌","新約聖經","舊約聖經","晨興聖言"];
+    var PLAYER_COLORS = ["#c0392b","#2c6fad","#2e7d46","#b96f0e","#7447ad","#b8437d","#0e7c74","#66563c"];
+    var DEFAULT_NAMES = ["第一組","第二組","第三組","第四組","第五組","第六組","第七組","第八組"];
+    var QTYPE_LABEL = { qa: ["問答題", "qt-qa"], sing: ["唱詩歌", "qt-sing"], verse: ["背經節", "qt-verse"], act: ["比手畫腳", "qt-act"] };
+    var PHASES = ["awaitRoll", "moving", "treasure", "question", "stampChoice", "reward", "gameOver"];
     var SAVE_KEY = "spiritual-monopoly-save-v1";
+    var NET_SESSION_KEY = "spiritual-monopoly-net-v1";
+    var DEVICE_KEY = "spiritual-monopoly-device-v1";
+    var LOG_CAP = 80;
+    /* Firebase 公開設定（專案識別資訊，非密碼）；多人同步用 Realtime Database */
+    var FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD_RjWwewsuY_KE0xamS3ATGZhg0l3o8ak",
+      authDomain: "shuling-dafuweng.firebaseapp.com",
+      databaseURL: "https://shuling-dafuweng-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "shuling-dafuweng",
+      storageBucket: "shuling-dafuweng.firebasestorage.app",
+      messagingSenderId: "361999927221",
+      appId: "1:361999927221:web:2b1630974d32654864bbfc"
+    };
+    var FIREBASE_SDK_VERSION = "13.5.1";
+
+    /* 快速模式依小組數縮放：組數越多，每組目標越低，一次聚會玩得完 */
+    function computeTargets(mode, count) {
+      if (mode === "full") return { lord: 12, pray: 6, small: 6, newb: 1, basic: 1, blend: 1, newy: 1 };
+      if (count <= 3) return { lord: 6, pray: 3, small: 3, newb: 1, basic: 1, blend: 1, newy: 1 };
+      if (count <= 5) return { lord: 5, pray: 2, small: 2, newb: 1, basic: 1, blend: 1, newy: 1 };
+      if (count === 6) return { lord: 4, pray: 2, small: 2, newb: 1, basic: 1, blend: 1, newy: 1 };
+      return { lord: 3, pray: 1, small: 1, newb: 1, basic: 1, blend: 1, newy: 1 };
+    }
+    function targetTotal(t) { return CATS.reduce(function (s, c) { return s + t[c.key]; }, 0); }
+    function targetSummaryText(mode, count) {
+      var t = computeTargets(mode, count);
+      return "主日 " + t.lord + "、禱告 " + t.pray + "、小排 " + t.small + "、四種特會各 1（共 " + targetTotal(t) + " 個印章）";
+    }
+
+    /* ================= STATE =================
+       S 是唯一遊戲狀態，全部可序列化、直接存入 localStorage。
+       phase 明確記錄進行到哪一步，任何時刻關閉網頁都能原步恢復：
+       awaitRoll / moving / treasure / question / stampChoice / reward / gameOver */
+    var S = null;
+    var setupCount = 6;
+    var setupMode = "quick";
+    var setupTimeLimit = 0; /* 分鐘，0 = 不限時 */
+    var setupCache = [];
+    for (var ci = 0; ci < 8; ci++) setupCache.push({ name: DEFAULT_NAMES[ci], motto: "" });
+
+    /* 僅存在於本次開啟期間的 UI 狀態，不存檔 */
+    var rolling = false;
+    var judging = false;
+    var actStarted = false;
+    var actTimerId = null, actTimerLeft = 60;
+    var answerArmed = false, answerArmTimer = null;
+    var undoSnapshot = null, undoTimer = null;
+    var timeUpToasted = false;
+    var clockId = null;
+    var confirmAction = null;
+
+    /* ================= MULTIPLAYER STATE =================
+       NET.mode: local（單機）/ host（主持人）/ guest（加入者，含觀戰）
+       多人時 S 仍是唯一遊戲狀態，存於 rooms/{代碼}/game，所有裝置訂閱同一份。 */
+    var NET = {
+      mode: "local", code: null, isHost: false, myGroup: null,
+      deviceId: null, db: null, roomRef: null, room: null,
+      fbReady: false, fbFailed: false, fbLoading: false,
+      writeSeq: 0, undoData: null, winnerShownKey: null,
+      lastCardKey: null, lastChoiceKey: null, lastTreasureKey: null, lastRewardKey: null,
+      joinCache: null, applyingRemote: false, writeErrorAt: 0
+    };
+    var entryMode = "local"; /* local / host / join（設定畫面入口） */
+
+    /* 所有 timer 統一登記，重新開始時一次清除，避免殘留回呼出錯 */
+    var liveTimers = {};
+    var timerSeq = 0;
+    var generation = 0;
+    function later(fn, ms) {
+      var gen = generation, id = ++timerSeq;
+      var handle = setTimeout(function () {
+        delete liveTimers[id];
+        if (gen !== generation) return;
+        fn();
+      }, ms);
+      liveTimers[id] = { handle: handle, interval: false };
+      return id;
+    }
+    function every(fn, ms) {
+      var gen = generation, id = ++timerSeq;
+      var handle = setInterval(function () {
+        if (gen !== generation) return;
+        fn();
+      }, ms);
+      liveTimers[id] = { handle: handle, interval: true };
+      return id;
+    }
+    function clearTimerById(id) {
+      var t = liveTimers[id];
+      if (!t) return;
+      if (t.interval) clearInterval(t.handle); else clearTimeout(t.handle);
+      delete liveTimers[id];
+    }
+    function clearAllTimers() {
+      generation++;
+      Object.keys(liveTimers).forEach(function (id) {
+        var t = liveTimers[id];
+        if (t.interval) clearInterval(t.handle); else clearTimeout(t.handle);
+      });
+      liveTimers = {};
+      actTimerId = null; undoTimer = null; answerArmTimer = null; clockId = null;
+    }
 
     function $(id) { return document.getElementById(id); }
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    function cur() { return S.players[S.current]; }
 
-    /* ================= PERSISTENCE (same device / same browser) ================= */
+    /* ================= PERSISTENCE ================= */
     function saveGame() {
-      if (!gameStarted || isRestoring || !players.length) return;
+      if (!S) return;
+      S.savedAt = Date.now();
+      var st = $("statusLine");
+      if (st) S.statusText = st.textContent;
+      if (isNet()) { pushRoomGame(); return; }
       try {
-        var data = {
-          version: 1,
-          savedAt: Date.now(),
-          mode: mode,
-          playerCount: playerCount,
-          players: players,
-          current: current,
-          gameOver: gameOver,
-          turnCount: turnCount,
-          questionDeck: questionDeck,
-          treasureDeck: treasureDeck,
-          treasureDiscard: treasureDiscard,
-          pendingTreasures: pendingTreasures,
-          pendingLanding: pendingLanding,
-          currentCard: currentCard,
-          lastDice: lastDice,
-          logHTML: $("log") ? $("log").innerHTML : "",
-          statusText: $("statusLine") ? $("statusLine").textContent : ""
-        };
-        localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-      } catch (e) { /* storage unavailable (private mode etc.) - game still works in-session */ }
+        localStorage.setItem(SAVE_KEY, JSON.stringify(S));
+      } catch (e) { /* 無法存檔（無痕模式等）時，遊戲仍可在本次開啟中進行 */ }
     }
+    function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+    function isNum(x) { return typeof x === "number" && isFinite(x); }
+    function validateState(d) {
+      if (!d || typeof d !== "object") return null;
+      if (!Array.isArray(d.players) || d.players.length < 2 || d.players.length > 8) return null;
+      if (PHASES.indexOf(d.phase) < 0) return null;
+      if (!isNum(d.current) || d.current < 0 || d.current >= d.players.length) return null;
+      if (!d.targets || typeof d.targets !== "object") return null;
+      for (var i = 0; i < CATS.length; i++) {
+        if (!isNum(d.targets[CATS[i].key]) || d.targets[CATS[i].key] < 1) return null;
+      }
+      for (var p = 0; p < d.players.length; p++) {
+        var pl = d.players[p];
+        if (!pl || typeof pl.name !== "string" || !pl.name) return null;
+        if (!isNum(pl.pos) || pl.pos < 0 || pl.pos > 43) return null;
+        if (!pl.stamps || typeof pl.stamps !== "object") return null;
+        for (var c = 0; c < CATS.length; c++) {
+          if (!isNum(pl.stamps[CATS[c].key]) || pl.stamps[CATS[c].key] < 0) return null;
+          pl.stamps[CATS[c].key] = Math.min(pl.stamps[CATS[c].key], d.targets[CATS[c].key]);
+        }
+        if (!isNum(pl.talents) || pl.talents < 0) return null;
+        if (!Array.isArray(pl.treasures)) return null;
+        if (typeof pl.motto !== "string") pl.motto = "";
+      }
+      if (!Array.isArray(d.questionDeck) || !Array.isArray(d.treasureDeck) || !Array.isArray(d.treasureDiscard)) return null;
+      if (!Array.isArray(d.logEntries)) d.logEntries = [];
+      d.logEntries = d.logEntries.filter(function (e) { return e && typeof e.text === "string"; }).slice(0, LOG_CAP);
+      if (!isNum(d.turnCount)) d.turnCount = d.logEntries.length;
+      if (!isNum(d.pendingTreasureCount) || d.pendingTreasureCount < 0) d.pendingTreasureCount = 0;
+      if (!(d.pendingLanding === null || (isNum(d.pendingLanding) && d.pendingLanding >= 0 && d.pendingLanding <= 43))) d.pendingLanding = null;
+      if (!(d.stepsLeft === null || (isNum(d.stepsLeft) && d.stepsLeft >= 0 && d.stepsLeft <= 6))) d.stepsLeft = null;
+      if (d.phase === "question" && !d.currentCard) return null;
+      if (d.phase === "treasure" && !d.currentTreasure) return null;
+      if (d.phase === "stampChoice" && !d.pendingChoice) return null;
+      if (d.phase === "reward" && !d.pendingReward) return null;
+      if (d.phase === "gameOver" && !d.winner) return null;
+      d.playerCount = d.players.length;
+      d.mode = d.mode === "full" ? "full" : "quick";
+      if (!isNum(d.timeLimitMin)) d.timeLimitMin = 0;
+      if (!(d.endsAt === null || isNum(d.endsAt))) d.endsAt = null;
+      if (!isNum(d.lastDice) || d.lastDice < 1 || d.lastDice > 6) d.lastDice = 6;
+      d.version = 2;
+      return d;
+    }
+    /* 舊版（v1）存檔遷移：盡量原步恢復，不讓進行中的遊戲消失 */
+    function migrateV1(d) {
+      if (!d || !Array.isArray(d.players) || !d.players.length) return null;
+      var mode = d.mode === "full" ? "full" : "quick";
+      var targets = mode === "full"
+        ? { lord: 12, pray: 6, small: 6, newb: 1, basic: 1, blend: 1, newy: 1 }
+        : { lord: 6, pray: 3, small: 3, newb: 1, basic: 1, blend: 1, newy: 1 };
+      var phase = "awaitRoll";
+      if (d.gameOver) phase = "gameOver";
+      else if (d.currentCard) phase = "question";
+      else if ((d.pendingTreasures && d.pendingTreasures.length) || d.pendingLanding !== null && d.pendingLanding !== undefined) phase = "moving";
+      var migrated = {
+        version: 2, mode: mode, playerCount: d.players.length,
+        players: d.players, current: d.current || 0, phase: phase,
+        targets: targets, timeLimitMin: 0, endsAt: null,
+        turnCount: d.turnCount || 0,
+        logEntries: [{ n: d.turnCount || 0, text: "已從舊版存檔恢復進度，繼續遊戲！" }],
+        questionDeck: d.questionDeck || [], treasureDeck: d.treasureDeck || [],
+        treasureDiscard: d.treasureDiscard || [],
+        pendingTreasureCount: d.pendingTreasures ? d.pendingTreasures.length : 0,
+        pendingLanding: (d.pendingLanding === undefined ? null : d.pendingLanding),
+        stepsLeft: phase === "moving" ? 0 : null,
+        currentCard: d.currentCard || null,
+        landingIdx: d.players[d.current || 0] ? d.players[d.current || 0].pos : 0,
+        swapUsed: false, currentTreasure: null, pendingChoice: null, pendingReward: null,
+        lastDice: d.lastDice || 6, statusText: "", winner: null, winnerSeen: true
+      };
+      if (phase === "gameOver") {
+        migrated.winner = { idx: migrated.current, reason: "full", ranking: null };
+        migrated.winnerSeen = true;
+      }
+      return validateState(migrated);
+    }
+    /* 回傳 {state} / {corrupt:true} / {}（無存檔） */
     function loadSavedGame() {
-      try {
-        var raw = localStorage.getItem(SAVE_KEY);
-        if (!raw) return null;
-        var data = JSON.parse(raw);
-        if (!data || !data.players || !data.players.length) return null;
-        return data;
-      } catch (e) { return null; }
-    }
-    function clearSave() {
-      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
-    }
-    function restoreGame(data) {
-      isRestoring = true;
-      mode = data.mode === "full" ? "full" : "quick";
-      playerCount = data.playerCount || data.players.length;
-      players = data.players;
-      current = typeof data.current === "number" ? data.current : 0;
-      gameOver = !!data.gameOver;
-      turnCount = data.turnCount || 0;
-      questionDeck = data.questionDeck || [];
-      treasureDeck = data.treasureDeck || [];
-      treasureDiscard = data.treasureDiscard || [];
-      pendingTreasures = [];
-      pendingLanding = null;
-      currentCard = data.currentCard || null;
-      lastDice = data.lastDice || 6;
-      busy = false;
-      gameStarted = true;
-      buildCountSeg();
-      buildSetup();
-      /* Keep the setup inputs in sync so 「再玩一局」 reuses the same group names */
-      players.forEach(function (p, idx) {
-        var nEl = $("pname" + idx), mEl = $("pmotto" + idx);
-        if (nEl) nEl.value = p.name || DEFAULT_NAMES[idx];
-        if (mEl) mEl.value = p.motto || "";
-      });
-      updateModeDesc();
-      $("setupView").classList.add("hidden");
-      $("gameView").classList.remove("hidden");
-      drawDice(lastDice);
-      buildBoard();
-      if (data.logHTML) $("log").innerHTML = data.logHTML;
-      renderPawns();
-      renderPanels();
-      updateTurnUI();
-      isRestoring = false;
-      if (gameOver) {
-        setStatus("上一局已經結束，按「重新開始」可以再玩一局");
-      } else if (currentCard) {
-        setStatus("已恢復上次進度：請繼續回答這一題");
-        /* Re-open the interrupted question so no progress is lost */
-        var savedCard = currentCard;
-        currentCard = null;
-        /* Put the card back and show it again */
-        currentCard = savedCard;
-        setTimeout(function () { showQuestionRestored(savedCard); }, 350);
-      } else {
-        setStatus("已恢復上次的遊戲進度，輪到 " + players[current].name + "，請擲骰子");
-      }
-      toast("已恢復上次的遊戲進度");
-      window.scrollTo({ top: 0 });
-    }
-    function showQuestionRestored(card) {
-      /* Show a previously saved question card without drawing a new one */
-      var label = QTYPE_LABEL[card.type];
-      var qt = $("qType");
-      qt.textContent = label[0];
-      qt.className = "qtype " + label[1];
-      $("qTitle").textContent = card.type === "act" ? "請比出這個題目，讓全組猜：" : card.title;
-      var body = "";
-      if (card.type === "sing") body = "提示歌詞：" + card.body + "\n全組一起唱，唱得出來就算答對！";
-      else if (card.type === "act") body = "限時 60 秒，只能比手畫腳、不能出聲；全組猜中算答對。";
-      else if (card.type === "verse") body = "請背出這節經文，由大家評斷是否正確。";
-      else body = "請全組一起回答，由大家評斷。";
-      $("qBody").textContent = body;
-      $("answerBox").classList.add("hidden");
-      $("answerBox").textContent = "";
-      $("showAnswerBtn").classList.toggle("hidden", !(card.answer));
-      $("timerZone").classList.toggle("hidden", card.type !== "act");
-      stopTimer();
-      $("timerDisplay").textContent = "60";
-      $("timerDisplay").classList.remove("low");
-      $("timerBtn").textContent = "開始計時 60 秒";
-      $("timerBtn").disabled = false;
-      busy = true;
-      $("questionModal").classList.remove("hidden");
+      var raw = null;
+      try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { return {}; }
+      if (!raw) return {};
+      var data;
+      try { data = JSON.parse(raw); } catch (e) { return { corrupt: true }; }
+      if (!data || typeof data !== "object") return { corrupt: true };
+      var state = data.version === 2 ? validateState(data) : migrateV1(data);
+      return state ? { state: state } : { corrupt: true };
     }
 
-    /* ================= SETUP ================= */
-    function buildCountSeg() {
-      var seg = $("countSeg"), html = "";
-      for (var n = 2; n <= 8; n++) {
-        html += '<button type="button" data-count="' + n + '"' + (n === playerCount ? ' class="active"' : '') + '>' + n + ' 人</button>';
+    /* ================= MODALS（焦點管理 + Esc） ================= */
+    var modalStack = [];
+    var DISMISSIBLE = { rulesModal: true, confirmModal: true, winnerModal: true };
+    function openModal(id) {
+      var overlay = $(id);
+      if (!overlay.classList.contains("hidden")) return;
+      overlay.classList.remove("hidden");
+      modalStack.push({ id: id, prevFocus: document.activeElement });
+      overlay.querySelector(".modal").focus();
+    }
+    function closeModal(id) {
+      var overlay = $(id);
+      if (overlay.classList.contains("hidden")) return;
+      overlay.classList.add("hidden");
+      for (var i = modalStack.length - 1; i >= 0; i--) {
+        if (modalStack[i].id === id) {
+          var prev = modalStack[i].prevFocus;
+          modalStack.splice(i, 1);
+          if (prev && document.contains(prev) && prev.focus) prev.focus();
+          break;
+        }
       }
-      seg.innerHTML = html;
-      var btns = seg.querySelectorAll("button");
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].addEventListener("click", function () {
-          var n = parseInt(this.getAttribute("data-count"), 10);
-          if (n === playerCount) return;
-          playerCount = n;
-          buildCountSeg();
-          buildSetup();
+    }
+    function closeAllModals() {
+      ["questionModal", "choiceModal", "treasureModal", "rewardModal", "winnerModal", "confirmModal", "rulesModal"]
+        .forEach(function (id) { $(id).classList.add("hidden"); });
+      modalStack = [];
+    }
+    document.addEventListener("keydown", function (e) {
+      if (!modalStack.length) return;
+      var top = modalStack[modalStack.length - 1];
+      if (e.key === "Escape") {
+        if (top.id === "confirmModal") { closeModal("confirmModal"); confirmAction = null; }
+        else if (DISMISSIBLE[top.id]) {
+          if (top.id === "winnerModal") markWinnerSeen();
+          closeModal(top.id);
+        }
+        return;
+      }
+      if (e.key === "Tab") {
+        var modal = $(top.id).querySelector(".modal");
+        var items = [];
+        modal.querySelectorAll("button:not(:disabled), input").forEach(function (el) {
+          if (el.offsetParent !== null) items.push(el);
         });
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
-    }
-    function buildSetup() {
-      var saved = [];
-      for (var k = 0; k < 8; k++) {
-        var nEl = $("pname" + k), mEl = $("pmotto" + k);
-        if (nEl) saved.push({ name: nEl.value, motto: mEl ? mEl.value : "" });
-      }
-      var grid = $("setupGrid"), html = "";
-      for (var i = 0; i < playerCount; i++) {
-        var nm = saved[i] ? saved[i].name : DEFAULT_NAMES[i];
-        var mt = saved[i] ? saved[i].motto : "";
-        html += '<div class="player-setup">'
-          + '<div class="pname-row"><span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span><b>第 ' + (i + 1) + ' 位玩家</b></div>'
-          + '<label for="pname' + i + '">小組名稱</label><input type="text" id="pname' + i + '" value="' + esc(nm) + '" maxlength="12" />'
-          + '<label for="pmotto' + i + '" style="margin-top:8px;">小組宣告（選填）</label><input type="text" id="pmotto' + i + '" value="' + esc(mt) + '" placeholder="例如：為著召會生活！" maxlength="24" />'
-          + '</div>';
-      }
-      grid.innerHTML = html;
-      updateModeDesc();
-    }
-    function updateModeDesc() {
-      $("modeDesc").textContent = mode === "quick"
-        ? "目標：主日 6、禱告 3、小排 3、特會各 1，一次聚會玩得完。"
-        : "目標：主日 12、禱告 6、小排 6、特會各 1（檔案原紀錄卡數目）。";
-      $("modeQuick").classList.toggle("active", mode === "quick");
-      $("modeFull").classList.toggle("active", mode === "full");
-    }
-    $("modeQuick").addEventListener("click", function () { mode = "quick"; updateModeDesc(); });
-    $("modeFull").addEventListener("click", function () { mode = "full"; updateModeDesc(); });
+    });
 
-    /* ================= BOARD ================= */
-    function cellPos(i) {
-      if (i <= 11) return { row: 12, col: 12 - i };
-      if (i <= 22) return { row: 12 - (i - 11), col: 1 };
-      if (i <= 33) return { row: 1, col: 1 + (i - 22) };
-      return { row: 1 + (i - 33), col: 12 };
-    }
-    function buildBoard() {
-      var board = $("board");
-      var centers = board.querySelector(".board-center");
-      board.innerHTML = "";
-      board.appendChild(centers);
-      for (var i = 0; i < 44; i++) {
-        var pos = cellPos(i), info = TYPE_INFO[BOARD[i]];
-        var d = document.createElement("div");
-        d.className = "cell " + info.cls;
-        d.id = "cell" + i;
-        d.style.gridRow = pos.row;
-        d.style.gridColumn = pos.col;
-        d.title = BOARD[i];
-        d.innerHTML = '<span class="cnum">' + i + '</span><span>' + esc(info.short).replace(/\n/g, "<br>") + '</span><span class="pawns"></span>';
-        board.appendChild(d);
-      }
-      var legend = $("legend"), seen = {}, lh = "";
-      Object.keys(TYPE_INFO).forEach(function (name) {
-        if (seen[name]) return; seen[name] = 1;
-        lh += '<span><i class="' + TYPE_INFO[name].cls + '" style="border:1px solid rgba(0,0,0,.15);"></i>' + esc(name) + '</span>';
-      });
-      legend.innerHTML = lh;
-    }
-    function renderPawns() {
-      for (var i = 0; i < 44; i++) {
-        var holder = $("cell" + i).querySelector(".pawns");
-        holder.innerHTML = "";
-      }
-      players.forEach(function (p, idx) {
-        var holder = $("cell" + p.pos).querySelector(".pawns");
-        var s = document.createElement("span");
-        s.className = "pawn" + (idx === current && !gameOver ? " here" : "");
-        s.style.background = PLAYER_COLORS[idx];
-        s.title = p.name;
-        holder.appendChild(s);
-      });
-    }
-
-    /* ================= DICE ================= */
-    var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-    function drawDice(n) {
-      var dice = $("dice"), html = "";
-      for (var i = 0; i < 9; i++) html += '<span class="pip' + (PIPS[n].indexOf(i) >= 0 ? " on" : "") + '"></span>';
-      dice.innerHTML = html;
-    }
-
-    /* ================= PANELS & LOG ================= */
-    function renderPanels() {
-      var targets = TARGETS[mode], html = "";
-      players.forEach(function (p, idx) {
-        var kinds = {};
-        p.treasures.forEach(function (t) { kinds[t] = 1; });
-        var allKinds = TREASURE_KINDS.every(function (k) { return kinds[k]; });
-        html += '<div class="pcard' + (idx === current && !gameOver ? " current" : "") + '">'
-          + '<div class="phead"><span class="dot" style="background:' + PLAYER_COLORS[idx] + '"></span><b>' + esc(p.name) + '</b>'
-          + (allKinds ? '<span class="badge-done">恩賜滿滿</span>' : '')
-          + (p.motto ? '<span class="motto">「' + esc(p.motto) + '」</span>' : '')
-          + '</div><div class="prog">';
-        CATS.forEach(function (c) {
-          var have = Math.min(p.stamps[c.key], targets[c.key]), pct = Math.round(have / targets[c.key] * 100);
-          html += '<div class="prog-row' + (p.stamps[c.key] >= targets[c.key] ? " full" : "") + '"><span class="lbl">' + c.label.replace("特會", "").replace("竹苗地區", "竹苗").replace("新春華語", "新春") + '</span>'
-            + '<span class="bar"><i style="width:' + pct + '%"></i></span><span class="cnt">' + p.stamps[c.key] + '/' + targets[c.key] + '</span></div>';
-        });
-        var tmod = p.talents % 10;
-        var tFill = p.talents === 0 ? 0 : (tmod === 0 ? 10 : tmod);
-        var tNext = 10 - tmod;
-        html += '</div>'
-          + '<div class="talent-row"><span class="talent-label">他連得（屬靈財產）</span>'
-          + '<span class="bar"><i style="width:' + (tFill * 10) + '%"></i></span>'
-          + '<span class="cnt">' + p.talents + ' 個</span>'
-          + '<span class="talent-next">再 ' + tNext + ' 個就有獎勵</span></div>'
-          + '<div class="treasures">寶物：'
-          + (p.treasures.length ? p.treasures.map(function (t) { return '<span class="titem">' + esc(t) + '</span>'; }).join("") : '<span class="none">尚無寶物</span>')
-          + '</div></div>';
-      });
-      $("playerPanels").innerHTML = html;
-    }
-    function log(msg) {
-      turnCount++;
-      var el = $("log");
-      var d = document.createElement("div");
-      d.innerHTML = '<span class="lt">#' + turnCount + '</span>' + msg;
-      el.insertBefore(d, el.firstChild);
-      saveGame();
-    }
     var toastTimer = null;
     function toast(msg) {
       var t = $("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 2600);
+      if (toastTimer) clearTimerById(toastTimer);
+      toastTimer = later(function () { t.classList.add("hidden"); }, 2800);
+    }
+
+    /* ================= SETUP ================= */
+    function syncSetupCacheFromInputs() {
+      for (var i = 0; i < setupCount; i++) {
+        var nEl = $("pname" + i), mEl = $("pmotto" + i);
+        if (nEl) setupCache[i].name = nEl.value;
+        if (mEl) setupCache[i].motto = mEl.value;
+      }
+    }
+    function buildCountSeg() {
+      var seg = $("countSeg"), html = "";
+      for (var n = 2; n <= 8; n++) {
+        html += '<button type="button" data-count="' + n + '" aria-pressed="' + (n === setupCount) + '"' +
+          (n === setupCount ? ' class="active"' : '') + '>' + n + ' 組</button>';
+      }
+      seg.innerHTML = html;
+      seg.querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var n = parseInt(btn.getAttribute("data-count"), 10);
+          if (n === setupCount) return;
+          syncSetupCacheFromInputs();
+          setupCount = n;
+          buildCountSeg();
+          buildSetup();
+        });
+      });
+    }
+    function buildTimeSeg() {
+      var options = [[0, "不限時"], [45, "45 分鐘"], [60, "60 分鐘"], [90, "90 分鐘"]];
+      var seg = $("timeSeg"), html = "";
+      options.forEach(function (o) {
+        html += '<button type="button" data-min="' + o[0] + '" aria-pressed="' + (o[0] === setupTimeLimit) + '"' +
+          (o[0] === setupTimeLimit ? ' class="active"' : '') + '>' + o[1] + '</button>';
+      });
+      seg.innerHTML = html;
+      seg.querySelectorAll("button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setupTimeLimit = parseInt(btn.getAttribute("data-min"), 10);
+          buildTimeSeg();
+          updateSetupDesc();
+        });
+      });
+    }
+    function buildSetup() {
+      var grid = $("setupGrid"), html = "";
+      for (var i = 0; i < setupCount; i++) {
+        html += '<div class="player-setup">'
+          + '<div class="pname-row"><span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span><b>第 ' + (i + 1) + ' 組</b></div>'
+          + '<label for="pname' + i + '"><span>小組名稱</span><span class="char-hint" id="pnameHint' + i + '"></span></label>'
+          + '<input type="text" id="pname' + i + '" value="' + esc(setupCache[i].name) + '" maxlength="12" />'
+          + '<label for="pmotto' + i + '" style="margin-top:8px;"><span>小組宣告（選填）</span><span class="char-hint" id="pmottoHint' + i + '"></span></label>'
+          + '<input type="text" id="pmotto' + i + '" value="' + esc(setupCache[i].motto) + '" placeholder="例如：為著召會生活！" maxlength="24" />'
+          + '</div>';
+      }
+      grid.innerHTML = html;
+      for (var k = 0; k < setupCount; k++) {
+        (function (idx) {
+          var nEl = $("pname" + idx), mEl = $("pmotto" + idx);
+          function hint() {
+            $("pnameHint" + idx).textContent = nEl.value.length + " / 12 字";
+            $("pmottoHint" + idx).textContent = mEl.value.length + " / 24 字";
+          }
+          nEl.addEventListener("input", function () { setupCache[idx].name = nEl.value; hint(); });
+          mEl.addEventListener("input", function () { setupCache[idx].motto = mEl.value; hint(); });
+          hint();
+        })(k);
+      }
+      updateSetupDesc();
+    }
+    function updateSetupDesc() {
+      $("modeDesc").textContent = setupMode === "quick"
+        ? setupCount + " 組快速模式目標：" + targetSummaryText("quick", setupCount) + "。小組越多目標越低，一次聚會玩得完。"
+        : "完整模式目標：" + targetSummaryText("full", setupCount) + "，適合慢慢玩一整場。";
+      $("modeQuick").classList.toggle("active", setupMode === "quick");
+      $("modeFull").classList.toggle("active", setupMode === "full");
+      $("modeQuick").setAttribute("aria-pressed", setupMode === "quick");
+      $("modeFull").setAttribute("aria-pressed", setupMode === "full");
+      $("timeDesc").textContent = setupTimeLimit
+        ? "時間到時，這一回合結束後就以印章完成度判定勝負（同分比他連得、再比寶物）。"
+        : "不設時間，玩到有小組集滿全部目標為止；中途也可以按「立即結算」。";
+    }
+    $("modeQuick").addEventListener("click", function () { setupMode = "quick"; updateSetupDesc(); });
+    $("modeFull").addEventListener("click", function () { setupMode = "full"; updateSetupDesc(); });
+
+    /* ================= BOARD ================= */
+    function cellPos(i) {
+      if (i <= 11) return { row: 12, col: 12 - i, arrow: "←" };
+      if (i <= 22) return { row: 12 - (i - 11), col: 1, arrow: "↑" };
+      if (i <= 33) return { row: 1, col: 1 + (i - 22), arrow: "→" };
+      return { row: 1 + (i - 33), col: 12, arrow: "↓" };
+    }
+    function buildBoard() {
+      var board = $("board");
+      var center = board.querySelector(".board-center");
+      board.innerHTML = "";
+      board.appendChild(center);
+      for (var i = 0; i < 44; i++) {
+        var pos = cellPos(i), info = TYPE_INFO[BOARD[i]];
+        var d = document.createElement("div");
+        d.className = "cell " + info.cls + (info.small ? " small-label" : "");
+        d.id = "cell" + i;
+        d.style.gridRow = pos.row;
+        d.style.gridColumn = pos.col;
+        d.title = BOARD[i] + (i === 0 ? "（起點）" : "");
+        d.innerHTML = '<span class="arrow" aria-hidden="true">' + pos.arrow + '</span>'
+          + '<span class="clabel">' + esc(info.short).replace(/\n/g, "<br>") + '</span>'
+          + '<span class="pawns"></span>';
+        board.appendChild(d);
+      }
+      var lh = "";
+      Object.keys(TYPE_INFO).forEach(function (name) {
+        lh += '<span><i class="' + TYPE_INFO[name].cls + '" style="border:1px solid rgba(0,0,0,.2);"></i>' + esc(name) + '</span>';
+      });
+      $("legend").innerHTML = lh;
+    }
+    function renderPawns() {
+      if (!S) return;
+      var byCell = {};
+      S.players.forEach(function (p, idx) {
+        (byCell[p.pos] = byCell[p.pos] || []).push(idx);
+      });
+      for (var i = 0; i < 44; i++) {
+        var holder = $("cell" + i).querySelector(".pawns");
+        var here = byCell[i] || [];
+        holder.className = "pawns" + (here.length > 4 ? " many" : "");
+        holder.innerHTML = here.map(function (idx) {
+          return '<span class="pawn' + (idx === S.current && S.phase !== "gameOver" ? " here" : "") +
+            '" style="background:' + PLAYER_COLORS[idx] + '" title="' + esc(S.players[idx].name) + '">' + (idx + 1) + '</span>';
+        }).join("");
+      }
+    }
+
+    /* ================= DICE ================= */
+    var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    function drawDice(n) {
+      var html = "";
+      for (var i = 0; i < 9; i++) html += '<span class="pip' + (PIPS[n].indexOf(i) >= 0 ? " on" : "") + '"></span>';
+      $("dice").innerHTML = html;
+      $("dice").setAttribute("aria-label", "骰子：" + n + " 點");
+    }
+
+    /* ================= PROGRESS / PANELS / LOG ================= */
+    function stampsDone(p) {
+      return CATS.reduce(function (s, c) { return s + Math.min(p.stamps[c.key], S.targets[c.key]); }, 0);
+    }
+    function progressRatio(p) { return stampsDone(p) / targetTotal(S.targets); }
+    function renderSummary() {
+      if (!S) return;
+      var total = targetTotal(S.targets);
+      $("summary").innerHTML = S.players.map(function (p, idx) {
+        var done = stampsDone(p);
+        return '<span class="chip' + (idx === S.current && S.phase !== "gameOver" ? " current" : "") + '">'
+          + '<span class="dot" style="background:' + PLAYER_COLORS[idx] + '"></span>'
+          + esc(p.name) + ' <span class="pct">' + done + '/' + total + '・' + Math.round(done / total * 100) + '%</span></span>';
+      }).join("");
+    }
+    function renderPanels() {
+      if (!S) return;
+      var html = "";
+      S.players.forEach(function (p, idx) {
+        var kinds = {};
+        p.treasures.forEach(function (t) { kinds[t] = 1; });
+        var allKinds = TREASURE_KINDS.every(function (k) { return kinds[k]; });
+        html += '<div class="pcard' + (idx === S.current && S.phase !== "gameOver" ? " current" : "") + '">'
+          + '<div class="phead"><span class="dot" style="background:' + PLAYER_COLORS[idx] + '"></span><b>' + (idx + 1) + '. ' + esc(p.name) + '</b>'
+          + (allKinds ? '<span class="badge-done">恩賜滿滿</span>' : '')
+          + (p.motto ? '<span class="motto">「' + esc(p.motto) + '」</span>' : '')
+          + '</div><div class="prog">';
+        CATS.forEach(function (c) {
+          var target = S.targets[c.key];
+          var have = Math.min(p.stamps[c.key], target);
+          var pct = Math.round(have / target * 100);
+          html += '<div class="prog-row' + (have >= target ? " full" : "") + '"><span class="lbl">' + c.shortLabel + '</span>'
+            + '<span class="bar"><i style="width:' + pct + '%"></i></span><span class="cnt">' + have + '/' + target + '</span></div>';
+        });
+        var tmod = p.talents % 10;
+        var tFill = p.talents === 0 ? 0 : (tmod === 0 ? 10 : tmod);
+        var nextMilestone = (Math.floor(p.talents / 10) + 1) * 10;
+        var tNextText;
+        if (p.talents > 0 && tmod === 0) {
+          tNextText = "已達 " + p.talents + " 個，獎勵已領取；再 10 個到下一個獎勵（" + nextMilestone + "）";
+        } else {
+          tNextText = "再 " + (nextMilestone - p.talents) + " 個到獎勵（" + nextMilestone + "）";
+        }
+        html += '</div>'
+          + '<div class="talent-row"><span class="talent-label">他連得（屬靈財產）</span>'
+          + '<span class="bar"><i style="width:' + (tFill * 10) + '%"></i></span>'
+          + '<span class="cnt">' + p.talents + ' 個</span>'
+          + '<span class="talent-next">' + tNextText + '</span></div>'
+          + '<div class="treasures">寶物：'
+          + (p.treasures.length ? p.treasures.map(function (t) { return '<span class="titem">' + esc(t) + '</span>'; }).join("") : '<span class="none">尚無寶物</span>')
+          + '</div></div>';
+      });
+      $("playerPanels").innerHTML = html;
+      renderSummary();
+    }
+    function renderLog() {
+      if (!S) return;
+      $("log").innerHTML = S.logEntries.map(function (e) {
+        return '<div><span class="lt">#' + e.n + '</span>' + esc(e.text) + '</div>';
+      }).join("");
+    }
+    function log(text) {
+      if (!S) return;
+      S.turnCount++;
+      S.logEntries.unshift({ n: S.turnCount, text: text });
+      if (S.logEntries.length > LOG_CAP) S.logEntries.length = LOG_CAP;
+      renderLog();
+    }
+    function setStatus(msg) {
+      $("statusLine").textContent = msg;
+      if (S) S.statusText = msg;
+    }
+    function updateTurnUI() {
+      if (!S) return;
+      var p = cur();
+      $("turnDot").style.background = PLAYER_COLORS[S.current];
+      $("turnText").textContent = S.phase === "gameOver" ? "遊戲結束" : "輪到：" + p.name;
+      var mine = canOperate();
+      $("rollBtn").disabled = rolling || S.phase !== "awaitRoll" || !mine;
+      $("rollBtn").textContent = (isNet() && !mine && S.phase !== "gameOver")
+        ? "等待 " + p.name + " 操作" : "擲骰子";
+      $("settleBtn").classList.toggle("hidden", isNet() && !NET.isHost);
+      $("restartBtn").classList.toggle("hidden", isNet() && !NET.isHost);
+      $("settleBtn").disabled = rolling || S.phase !== "awaitRoll" || (isNet() && !NET.isHost);
+      updateNetBar();
+      renderPawns();
+      renderPanels();
+      updateCountdown();
+    }
+    function renderAll() {
+      drawDice(S.lastDice);
+      renderLog();
+      updateTurnUI();
     }
 
     /* ================= DECKS ================= */
@@ -842,158 +1307,355 @@
       return shuffle(deck);
     }
     function drawQuestion() {
-      if (!questionDeck.length) questionDeck = buildQuestionDeck();
-      return questionDeck.pop();
+      if (!S.questionDeck.length) S.questionDeck = buildQuestionDeck();
+      return S.questionDeck.pop();
     }
     function drawTreasure() {
-      if (!treasureDeck.length) { treasureDeck = shuffle(treasureDiscard.slice()); treasureDiscard = []; }
-      return treasureDeck.pop();
+      if (!S.treasureDeck.length) {
+        S.treasureDeck = shuffle(S.treasureDiscard.slice());
+        S.treasureDiscard = [];
+      }
+      return S.treasureDeck.pop();
     }
 
-    /* ================= GAME FLOW ================= */
-    function startGame() {
-      clearSave();
-      players = [];
-      for (var i = 0; i < playerCount; i++) {
-        var nameEl = $("pname" + i);
-        var mottoEl = $("pmotto" + i);
-        var name = nameEl ? nameEl.value.trim() : DEFAULT_NAMES[i];
-        var motto = mottoEl ? mottoEl.value.trim() : "";
-        if (!name) name = DEFAULT_NAMES[i];
-        var stamps = {}; CATS.forEach(function (c) { stamps[c.key] = 0; });
+    /* ================= GAME START / RESTART ================= */
+    function syncSetupCacheFromState() {
+      if (!S) return;
+      S.players.forEach(function (p, idx) {
+        setupCache[idx] = { name: p.name, motto: p.motto || "" };
+      });
+      setupCount = S.players.length;
+      setupMode = S.mode;
+      setupTimeLimit = S.timeLimitMin || 0;
+    }
+    /* cfg: {count, mode, timeLimitMin, groups:[{name,motto}]}；單機與多人共用 */
+    function buildInitialState(cfg) {
+      var players = [];
+      for (var i = 0; i < cfg.count; i++) {
+        var g = cfg.groups[i] || {};
+        var name = (g.name || "").trim().slice(0, 12) || DEFAULT_NAMES[i];
+        var motto = (g.motto || "").trim().slice(0, 24);
+        var stamps = {};
+        CATS.forEach(function (c) { stamps[c.key] = 0; });
         players.push({ name: name, motto: motto, pos: 0, stamps: stamps, treasures: [], talents: 0 });
       }
-      current = 0; busy = false; gameOver = false; turnCount = 0; lastDice = 6; currentCard = null;
-      gameStarted = true;
-      questionDeck = buildQuestionDeck();
-      treasureDeck = shuffle(TREASURE_DECK.slice());
-      treasureDiscard = [];
-      pendingTreasures = []; pendingLanding = null;
-      $("log").innerHTML = "";
+      var first = Math.floor(Math.random() * cfg.count);
+      return {
+        version: 2, mode: cfg.mode, playerCount: cfg.count, players: players,
+        current: first, phase: "awaitRoll",
+        targets: computeTargets(cfg.mode, cfg.count),
+        timeLimitMin: cfg.timeLimitMin || 0,
+        endsAt: cfg.timeLimitMin ? Date.now() + cfg.timeLimitMin * 60000 : null,
+        turnCount: 0, logEntries: [],
+        questionDeck: buildQuestionDeck(),
+        treasureDeck: shuffle(TREASURE_DECK.slice()), treasureDiscard: [],
+        pendingTreasureCount: 0, pendingLanding: null, stepsLeft: null,
+        currentCard: null, landingIdx: 0, swapUsed: false,
+        currentTreasure: null, pendingChoice: null, pendingReward: null,
+        lastDice: 6, statusText: "", winner: null, winnerSeen: false, actionId: null
+      };
+    }
+    function currentSetupConfig() {
+      syncSetupCacheFromInputs();
+      var groups = [];
+      for (var i = 0; i < setupCount; i++) {
+        var name = (setupCache[i].name || "").trim().slice(0, 12) || DEFAULT_NAMES[i];
+        var motto = (setupCache[i].motto || "").trim().slice(0, 24);
+        setupCache[i] = { name: name, motto: motto };
+        groups.push({ name: name, motto: motto });
+      }
+      return { count: setupCount, mode: setupMode, timeLimitMin: setupTimeLimit, groups: groups };
+    }
+    function startGame() {
+      var cfg = currentSetupConfig();
+      clearAllTimers();
+      closeAllModals();
+      clearSave();
+      undoSnapshot = null; judging = false; rolling = false; timeUpToasted = false;
+      $("undoBar").classList.add("hidden");
+      $("restoreNote").classList.add("hidden");
+      S = buildInitialState(cfg);
+      var players = S.players, first = S.current;
       $("setupView").classList.add("hidden");
       $("gameView").classList.remove("hidden");
-      drawDice(6);
       buildBoard();
-      renderPawns();
-      renderPanels();
-      updateTurnUI();
-      setStatus("按下「擲骰子」，由 " + players[0].name + " 先開始");
-      log("遊戲開始（" + (mode === "quick" ? "快速模式" : "完整模式") + "），從伯特利出發，祝大家滿得恩典與恩賜！");
+      setStatus("抽籤決定由 " + players[first].name + " 先開始，請擲骰子");
+      log("遊戲開始（" + (cfg.mode === "quick" ? "快速模式" : "完整模式") + "，" + cfg.count + " 組" +
+        (cfg.timeLimitMin ? "，限時 " + cfg.timeLimitMin + " 分鐘" : "") + "），目標：" +
+        targetSummaryText(cfg.mode, cfg.count) + "。抽籤決定由 " + players[first].name + " 先開始，從伯特利出發！");
+      renderAll();
       saveGame();
+      startClock();
+      toast("抽籤結果：由 " + players[first].name + " 先開始");
       window.scrollTo({ top: 0 });
     }
-    function updateTurnUI() {
-      if (!players.length) return;
-      var p = players[current];
-      $("turnDot").style.background = PLAYER_COLORS[current];
-      $("turnText").textContent = gameOver ? "遊戲結束" : "輪到：" + p.name;
-      $("rollBtn").disabled = busy || gameOver;
-      renderPawns();
-      renderPanels();
-      saveGame();
+    function restartToSetup() {
+      syncSetupCacheFromState();
+      clearAllTimers();
+      closeAllModals();
+      clearSave();
+      S = null;
+      undoSnapshot = null; judging = false; rolling = false;
+      $("undoBar").classList.add("hidden");
+      $("restoreNote").classList.add("hidden");
+      $("countdown").classList.add("hidden");
+      $("gameView").classList.add("hidden");
+      $("setupView").classList.remove("hidden");
+      buildCountSeg();
+      buildTimeSeg();
+      buildSetup();
+      toast("已重新開始，舊的遊戲紀錄已清除");
+      window.scrollTo({ top: 0 });
     }
-    function setStatus(msg) { $("statusLine").textContent = msg; }
+    function askConfirm(title, body, okText, action) {
+      $("confirmTitle").textContent = title;
+      $("confirmBody").textContent = body;
+      $("confirmOkBtn").textContent = okText;
+      confirmAction = action;
+      openModal("confirmModal");
+    }
+    $("confirmCancelBtn").addEventListener("click", function () {
+      confirmAction = null;
+      closeModal("confirmModal");
+    });
+    $("confirmOkBtn").addEventListener("click", function () {
+      var action = confirmAction;
+      confirmAction = null;
+      closeModal("confirmModal");
+      if (action) action();
+    });
+    $("restartBtn").addEventListener("click", function () {
+      if (isNet()) {
+        if (!NET.isHost) return;
+        askConfirm("確定要重新開始嗎？",
+          "這一局會結束，所有裝置回到多人房間等待畫面（房間代碼與各組加入狀態保留），主持人可以再按「開始遊戲」開新的一局。",
+          "確定重新開始", hostBackToLobby);
+        return;
+      }
+      askConfirm("確定要重新開始嗎？",
+        "這一局的進度（棋子位置、印章、寶物、他連得與紀錄）會全部清除，回到設定畫面。小組名稱、模式與限時設定會保留。",
+        "確定重新開始", restartToSetup);
+    });
+    $("settleBtn").addEventListener("click", function () {
+      if (!S || S.phase !== "awaitRoll" || rolling) return;
+      if (isNet() && !NET.isHost) return;
+      askConfirm("現在就結算嗎？",
+        "會立刻以目前的印章完成度判定勝負（同分比他連得、再比寶物件數），這一局就此結束。",
+        "確定結算", function () { settleGame("manual"); });
+    });
 
+    /* ================= CLOCK / TIME LIMIT ================= */
+    function timeExpired() {
+      return !!(S && S.endsAt && Date.now() >= S.endsAt && S.phase !== "gameOver");
+    }
+    function updateCountdown() {
+      var el = $("countdown");
+      if (!S || !S.endsAt) { el.classList.add("hidden"); return; }
+      el.classList.remove("hidden");
+      var left = Math.max(0, S.endsAt - Date.now());
+      var sec = Math.ceil(left / 1000);
+      var mm = Math.floor(sec / 60), ss = sec % 60;
+      el.textContent = "剩餘時間 " + mm + ":" + (ss < 10 ? "0" : "") + ss;
+      el.classList.toggle("low", left <= 5 * 60000);
+    }
+    function startClock() {
+      if (clockId) clearTimerById(clockId);
+      clockId = every(function () {
+        if (!S) return;
+        updateCountdown();
+        if (!timeExpired()) return;
+        if (S.phase === "awaitRoll" && !rolling && canSettleOnTime()) {
+          settleGame("time");
+        } else if (!timeUpToasted) {
+          timeUpToasted = true;
+          toast("時間到！這一回合結束後就結算");
+          setStatus("時間到！這一回合結束後，以印章完成度結算勝負");
+        }
+      }, 1000);
+      updateCountdown();
+    }
+
+    /* ================= TURN FLOW ================= */
+    function enterAwaitRoll(message) {
+      S.phase = "awaitRoll";
+      S.stepsLeft = null;
+      S.pendingLanding = null;
+      if (message) setStatus(message);
+      updateTurnUI();
+      saveGame();
+      if (timeExpired() && canSettleOnTime()) {
+        later(function () { if (S && S.phase === "awaitRoll" && !rolling && canSettleOnTime()) settleGame("time"); }, 600);
+      }
+    }
+    function advanceTurn(messagePrefix) {
+      var next = (S.current + 1) % S.players.length;
+      S.current = next;
+      S.actionId = null;
+      enterAwaitRoll((messagePrefix ? messagePrefix + "。" : "") + "輪到 " + S.players[next].name + "，請擲骰子");
+    }
     function rollDice() {
-      if (busy || gameOver) return;
-      busy = true;
+      if (!S || rolling || S.phase !== "awaitRoll") return;
+      if (!canOperate()) { toast("等待 " + cur().name + " 操作"); return; }
+      if (timeExpired() && canSettleOnTime()) { settleGame("time"); return; }
+      clearUndo();
+      rolling = true;
       updateTurnUI();
       var dice = $("dice");
       dice.classList.add("rolling");
-      setStatus(players[current].name + " 擲骰子中…");
+      setStatus(cur().name + " 擲骰子中…");
       var ticks = 0;
-      var iv = setInterval(function () {
+      var stateAtRoll = S;
+      var iv = every(function () {
+        if (S !== stateAtRoll) { clearTimerById(iv); dice.classList.remove("rolling"); rolling = false; return; }
         drawDice(1 + Math.floor(Math.random() * 6));
         if (++ticks >= 7) {
-          clearInterval(iv);
+          clearTimerById(iv);
           dice.classList.remove("rolling");
           var n = 1 + Math.floor(Math.random() * 6);
-          lastDice = n;
+          S.lastDice = n;
           drawDice(n);
-          log(esc(players[current].name) + " 擲出 <b>" + n + "</b> 點");
-          setStatus(players[current].name + " 擲出 " + n + " 點，前進中…");
-          moveSteps(n);
+          S.phase = "moving";
+          S.actionId = NET.deviceId + "-" + Date.now() + "-" + Math.floor(Math.random() * 1e9);
+          S.stepsLeft = n;
+          S.pendingTreasureCount = 0;
+          S.pendingLanding = null;
+          log(cur().name + " 擲出 " + n + " 點");
+          setStatus(cur().name + " 擲出 " + n + " 點，前進中…");
+          updateTurnUI();
+          saveGame();
+          moveSteps();
         }
       }, 80);
     }
-    function moveSteps(n) {
-      var p = players[current];
-      var step = 0;
-      var iv = setInterval(function () {
-        p.pos = (p.pos + 1) % 44;
-        step++;
-        if (BOARD[p.pos] === "恩典與恩賜") pendingTreasures.push(p.pos);
-        renderPawns();
-        if (step >= n) {
-          clearInterval(iv);
-          pendingLanding = p.pos;
+    function moveSteps() {
+      var myAction = S ? S.actionId : null;
+      var iv = every(function () {
+        if (!S || S.phase !== "moving" || S.actionId !== myAction) { clearTimerById(iv); rolling = false; return; }
+        if (S.stepsLeft > 0) {
+          var p = cur();
+          p.pos = (p.pos + 1) % 44;
+          S.stepsLeft--;
+          if (BOARD[p.pos] === "恩典與恩賜") S.pendingTreasureCount++;
+          renderPawns();
+          saveGame(); /* 每一步都存檔，移動途中關閉也能接著走 */
+        }
+        if (S.stepsLeft <= 0) {
+          clearTimerById(iv);
+          rolling = false;
+          S.pendingLanding = cur().pos;
           saveGame();
-          setTimeout(resolveNext, 320);
+          later(function () { if (S && S.actionId === myAction) resolveNext(); }, 320);
         }
       }, 300);
     }
     function resolveNext() {
-      if (pendingTreasures.length) {
-        pendingTreasures.shift();
+      if (!S) return;
+      if (S.pendingTreasureCount > 0) {
+        S.pendingTreasureCount--;
         showTreasure();
         return;
       }
-      var idx = pendingLanding;
-      pendingLanding = null;
+      var idx = S.pendingLanding;
+      S.pendingLanding = null;
+      if (idx === null || idx === undefined) idx = cur().pos;
       resolveLanding(idx);
     }
     function showTreasure() {
-      var p = players[current];
+      var p = cur();
       var t = drawTreasure();
       p.treasures.push(t);
-      treasureDiscard.push(t);
+      S.treasureDiscard.push(t);
       var kinds = {};
       p.treasures.forEach(function (x) { kinds[x] = 1; });
+      var kindsCount = Object.keys(kinds).length;
       var allKinds = TREASURE_KINDS.every(function (k) { return kinds[k]; });
-      $("treasureName").textContent = t;
-      $("treasureNote").textContent = p.name + " 得到寶物「" + t + "」" + (allKinds ? "，並集滿 6 種寶物，獲得「恩賜滿滿」徽章！" : "（已收集 " + Object.keys(kinds).length + " / 6 種）");
-      log(esc(p.name) + " 經過恩典與恩賜，抽到寶物「" + t + "」");
+      S.currentTreasure = { name: t, playerIdx: S.current, kindsCount: kindsCount, allKinds: allKinds };
+      S.phase = "treasure";
+      log(p.name + " 經過恩典與恩賜，抽到寶物「" + t + "」");
       renderPanels();
-      saveGame();
-      $("treasureModal").classList.remove("hidden");
+      saveGame(); /* 寶物已入帳並存檔，關閉後恢復只會重開同一張卡，不會重抽 */
+      renderTreasureModal();
+      openModal("treasureModal");
+    }
+    function renderTreasureModal() {
+      var ct = S.currentTreasure;
+      var p = S.players[ct.playerIdx];
+      $("treasureName").textContent = ct.name;
+      $("treasureNote").textContent = p.name + " 得到寶物「" + ct.name + "」" +
+        (ct.allKinds ? "，並集滿 6 種寶物，獲得「恩賜滿滿」徽章！" : "（已收集 " + ct.kindsCount + " / 6 種）") +
+        "寶物不影響勝負。";
+      var okBtn = $("treasureOkBtn");
+      okBtn.disabled = !canOperate();
+      okBtn.textContent = canOperate() ? "收下寶物" : "等待 " + p.name + " 收下寶物";
     }
     $("treasureOkBtn").addEventListener("click", function () {
-      $("treasureModal").classList.add("hidden");
-      setTimeout(resolveNext, 150);
+      if (!S || S.phase !== "treasure" || !canOperate()) return;
+      closeModal("treasureModal");
+      S.currentTreasure = null;
+      saveGame();
+      resolveNext();
     });
-
     function resolveLanding(idx) {
-      var p = players[current];
+      var p = cur();
       var name = BOARD[idx];
       if (name === "伯特利") {
-        setStatus(p.name + " 回到起點「伯特利」，休息一下");
-        log(esc(p.name) + " 回到起點「伯特利」");
-        saveGame();
-        endTurn(false);
+        log(p.name + " 回到起點「伯特利」，休息一回合");
+        toast(p.name + " 回到伯特利，休息一回合");
+        advanceTurn(p.name + " 回到起點「伯特利」，休息一下，結束這一回合");
       } else if (name === "恩典與恩賜") {
-        setStatus(p.name + " 停在恩典與恩賜，寶物已經抽好了");
-        log(esc(p.name) + " 停在「恩典與恩賜」");
-        endTurn(false);
+        log(p.name + " 停在「恩典與恩賜」，抽完寶物結束回合");
+        toast(p.name + " 停在恩典與恩賜：抽寶物後結束回合，不用答題");
+        advanceTurn(p.name + " 停在「恩典與恩賜」，寶物已經抽好了，不用答題，結束這一回合");
       } else if (name === "陳弟兄家喝咖啡") {
-        setStatus(p.name + " 到陳弟兄家喝咖啡，休息一下，再擲一次！");
-        log(esc(p.name) + " 停在「陳弟兄家喝咖啡」，再擲一次");
+        log(p.name + " 停在「陳弟兄家喝咖啡」，再擲一次");
         toast("☕ " + p.name + "：喝杯咖啡，再擲一次！");
-        busy = false;
-        saveGame();
-        updateTurnUI();
+        enterAwaitRoll(p.name + " 到陳弟兄家喝咖啡，休息一下，再擲一次！");
       } else {
-        setStatus(p.name + " 停在「" + name + "」，抽一張問題卡");
-        log(esc(p.name) + " 停在「" + esc(name) + "」，抽問題卡");
-        setTimeout(showQuestion, 350);
+        S.landingIdx = idx;
+        S.currentCard = drawQuestion();
+        S.swapUsed = false;
+        S.phase = "question";
+        log(p.name + " 停在「" + name + "」，抽問題卡");
+        setStatus(p.name + " 停在「" + name + "」，請回答問題卡");
+        updateTurnUI();
+        saveGame();
+        renderQuestion();
+        openModal("questionModal");
       }
     }
 
     /* ================= QUESTIONS ================= */
-    var QTYPE_LABEL = { qa: ["問答題", "qt-qa"], sing: ["唱詩歌", "qt-sing"], verse: ["背經節", "qt-verse"], act: ["比手畫腳", "qt-act"] };
-    function showQuestion() {
-      currentCard = drawQuestion();
-      var card = currentCard;
+    function talentRangeText(card) {
+      return card.type === "verse" ? "隨機 1、2 或 5 個他連得" : "隨機 1 或 2 個他連得";
+    }
+    function renderQuestion() {
+      var card = S.currentCard;
+      var p = cur();
+      var cellName = BOARD[S.landingIdx];
+      var key = TYPE_INFO[cellName].key;
       var label = QTYPE_LABEL[card.type];
+
+      var bar = $("qGroupBar");
+      bar.style.background = PLAYER_COLORS[S.current];
+      $("qGroupName").textContent = p.name + " 的回合";
+      $("qGroupCell").textContent = "停在「" + cellName + "」";
+      var reward;
+      if (key && p.stamps[key] >= S.targets[key]) {
+        reward = "答對獎勵：「" + CAT_LABEL[key] + "」印章已集滿，答對可換一個尚未集滿的印章（或額外 3 個他連得），再加 " + talentRangeText(card) + "。";
+      } else if (key) {
+        reward = "答對獎勵：得「" + CAT_LABEL[key] + "」印章 1 個（目前 " + Math.min(p.stamps[key], S.targets[key]) + "/" + S.targets[key] + "），再加 " + talentRangeText(card) + "。";
+      } else {
+        reward = "答對獎勵：" + talentRangeText(card) + "。";
+      }
+      $("qRewardLine").textContent = reward;
+      var mine = canOperate();
+      var waitHint = $("qWaitHint");
+      waitHint.classList.toggle("hidden", !(isNet() && !mine));
+      if (isNet() && !mine) {
+        waitHint.textContent = "等待 " + p.name + " 操作——大家可以一起討論" +
+          (card.type === "act" ? "，比手畫腳的題目只有 " + p.name + " 的裝置看得到。" : "，由 " + p.name + " 的裝置判定。");
+      }
+
       var qt = $("qType");
       qt.textContent = label[0];
       qt.className = "qtype " + label[1];
@@ -1004,168 +1666,1320 @@
       else if (card.type === "verse") body = "請背出這節經文，由大家評斷是否正確。";
       else body = "請全組一起回答，由大家評斷。";
       $("qBody").textContent = body;
-      $("answerBox").classList.add("hidden");
-      $("answerBox").textContent = "";
-      $("showAnswerBtn").classList.toggle("hidden", !(card.answer));
-      $("timerZone").classList.toggle("hidden", card.type !== "act");
-      stopTimer();
+
+      /* 比手畫腳：題目預設隱藏，計時狀態重置 */
+      stopActTimer();
+      actStarted = false;
+      actTimerLeft = 60;
+      $("actZone").classList.toggle("hidden", card.type !== "act");
+      $("secretWord").textContent = "？？？";
+      $("secretHint").textContent = mine
+        ? "題目已隱藏。表演者按住下方按鈕才看得到，放開就藏起來——其他人請先閉眼或轉頭。"
+        : "題目只有 " + p.name + " 的裝置看得到，請看表演者比手畫腳一起猜。";
+      $("holdBtn").disabled = !mine;
+      $("holdBtn").textContent = mine ? "按住看題目（表演者專用）" : "題目只顯示在 " + p.name + " 的裝置";
       $("timerDisplay").textContent = "60";
       $("timerDisplay").classList.remove("low");
-      $("timerBtn").textContent = "開始計時 60 秒";
-      $("timerBtn").disabled = false;
-      $("questionModal").classList.remove("hidden");
-      saveGame();
+      $("timerBtn").disabled = !mine;
+      $("timerBtn").textContent = mine ? "開始計時 60 秒" : "等待 " + p.name + " 開始計時";
+
+      /* 答案與換題重置 */
+      answerArmed = false;
+      if (answerArmTimer) { clearTimerById(answerArmTimer); answerArmTimer = null; }
+      $("answerBox").classList.add("hidden");
+      $("answerBox").textContent = "";
+      var showBtn = $("showAnswerBtn");
+      showBtn.classList.toggle("hidden", !card.answer || !mine);
+      showBtn.disabled = !mine;
+      showBtn.textContent = "顯示答案";
+      var swapBtn = $("swapBtn");
+      swapBtn.disabled = !!S.swapUsed || !mine;
+      swapBtn.textContent = S.swapUsed ? "換一題（這一回合已用過）" : "換一題（每回合一次）";
+
+      updateJudgeButtons();
     }
-    $("showAnswerBtn").addEventListener("click", function () {
-      if (!currentCard) return;
-      var box = $("answerBox");
-      box.textContent = "答案：" + currentCard.answer;
-      box.classList.remove("hidden");
-      $("showAnswerBtn").classList.add("hidden");
-    });
-    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+    function updateJudgeButtons() {
+      var card = S && S.currentCard;
+      var blocked = judging || !card || !canOperate() || (card.type === "act" && !actStarted);
+      $("correctBtn").disabled = blocked;
+      $("wrongBtn").disabled = blocked;
+      $("judgeHint").classList.toggle("hidden", !(card && card.type === "act" && !actStarted && canOperate()));
+    }
+
+    /* 按住才顯示題目（滑鼠、觸控、鍵盤皆可），放開即隱藏 */
+    function revealSecret() {
+      if (!S || !S.currentCard || S.currentCard.type !== "act" || actStarted || !canOperate()) return;
+      $("secretWord").textContent = S.currentCard.title;
+      $("secretHint").textContent = "記好題目後放開按鈕，題目就會藏起來。";
+    }
+    function hideSecret() {
+      if (!S || !S.currentCard || S.currentCard.type !== "act") return;
+      if (actStarted) return;
+      $("secretWord").textContent = "？？？";
+      $("secretHint").textContent = "題目已隱藏。表演者按住下方按鈕才看得到，放開就藏起來——其他人請先閉眼或轉頭。";
+    }
+    (function wireHoldButton() {
+      var btn = $("holdBtn");
+      btn.addEventListener("pointerdown", function (e) { e.preventDefault(); revealSecret(); });
+      ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+        btn.addEventListener(ev, hideSecret);
+      });
+      btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      btn.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); revealSecret(); }
+      });
+      btn.addEventListener("keyup", function (e) {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); hideSecret(); }
+      });
+      btn.addEventListener("click", function (e) { e.preventDefault(); });
+    })();
+
+    function stopActTimer() {
+      if (actTimerId) { clearTimerById(actTimerId); actTimerId = null; }
+    }
     $("timerBtn").addEventListener("click", function () {
-      stopTimer();
-      timerLeft = 60;
+      if (!S || !S.currentCard || S.currentCard.type !== "act" || judging || !canOperate()) return;
+      stopActTimer();
+      actStarted = true;
+      actTimerLeft = 60;
+      $("secretWord").textContent = "？？？";
+      $("secretHint").textContent = "計時開始，題目不再顯示——表演者加油，全組一起猜！";
+      $("holdBtn").disabled = true;
+      $("holdBtn").textContent = "計時中，題目已隱藏";
       $("timerBtn").disabled = true;
       $("timerBtn").textContent = "計時中…";
-      timerId = setInterval(function () {
-        timerLeft--;
+      $("timerDisplay").textContent = "60";
+      $("timerDisplay").classList.remove("low");
+      updateJudgeButtons();
+      actTimerId = every(function () {
+        actTimerLeft--;
         var d = $("timerDisplay");
-        d.textContent = timerLeft;
-        d.classList.toggle("low", timerLeft <= 10);
-        if (timerLeft <= 0) {
-          stopTimer();
-          $("timerBtn").textContent = "時間到！";
-          toast("⏰ 時間到！請評斷是否猜中");
+        d.textContent = Math.max(0, actTimerLeft);
+        d.classList.toggle("low", actTimerLeft <= 10);
+        if (actTimerLeft <= 0) {
+          stopActTimer();
+          $("timerBtn").disabled = false;
+          $("timerBtn").textContent = "重新計時 60 秒";
+          toast("⏰ 時間到！可以重新計時，或直接判定是否猜中");
         }
       }, 1000);
-      $("timerDisplay").textContent = "60";
     });
-    var pendingRewardCb = null;
-    function showReward(p, gain, milestone) {
-      $("rewardBig").textContent = milestone + " 個他連得";
-      $("rewardTitle").textContent = "🎉 " + p.name + " 累積滿 " + milestone + " 個他連得！";
-      $("rewardBody").textContent = "這次答對獲得 " + gain + " 個他連得，屬靈財產越來越豐富了——目前共累積 " + p.talents + " 個他連得。作忠信良善的僕人，繼續為主得人、得地！";
-      log("🎉 " + esc(p.name) + " 累積滿 " + milestone + " 個他連得，跳出獎勵畫面！");
-      $("rewardModal").classList.remove("hidden");
-    }
-    $("rewardOkBtn").addEventListener("click", function () {
-      $("rewardModal").classList.add("hidden");
-      var cb = pendingRewardCb;
-      pendingRewardCb = null;
-      if (cb) setTimeout(cb, 150);
-    });
-    function judge(correct) {
-      stopTimer();
-      $("questionModal").classList.add("hidden");
-      var p = players[current];
-      var cellName = BOARD[p.pos];
-      var key = TYPE_INFO[cellName].key;
-      var milestone = 0, gain = 0;
-      if (correct && key) {
-        p.stamps[key]++;
-        var isVerse = currentCard && currentCard.type === "verse";
-        if (isVerse) {
-          var verseOptions = [1, 2, 5];
-          gain = verseOptions[Math.floor(Math.random() * verseOptions.length)];
-        } else {
-          gain = 1 + Math.floor(Math.random() * 2);
-        }
-        var before = p.talents;
-        p.talents += gain;
-        if (Math.floor(p.talents / 10) > Math.floor(before / 10)) milestone = Math.floor(p.talents / 10) * 10;
-        log(esc(p.name) + " 答對了！「" + cellName + "」+1（" + p.stamps[key] + "/" + TARGETS[mode][key] + "），獲得 " + gain + " 個他連得（共 " + p.talents + " 個）");
-        setStatus(p.name + " 答對了，「" + cellName + "」收集 +1，並獲得 " + gain + " 個他連得");
-        toast("✓ " + p.name + " 答對了！+" + gain + " 個他連得");
-      } else {
-        log(esc(p.name) + " 答錯了，這次沒有得到印章");
-        setStatus(p.name + " 答錯了，沒關係，繼續加油");
-        toast(p.name + " 答錯了，下次再接再厲");
-      }
-      currentCard = null;
-      renderPanels();
-      saveGame();
-      if (milestone) {
-        pendingRewardCb = function () { finishJudge(p, correct); };
-        setTimeout(function () { showReward(p, gain, milestone); }, 250);
+
+    /* 顯示答案：按兩次確認，避免誤觸 */
+    $("showAnswerBtn").addEventListener("click", function () {
+      if (!S || !S.currentCard || !S.currentCard.answer || judging || !canOperate()) return;
+      var btn = $("showAnswerBtn");
+      if (!answerArmed) {
+        answerArmed = true;
+        btn.textContent = "確定要看答案嗎？再按一次顯示";
+        if (answerArmTimer) clearTimerById(answerArmTimer);
+        answerArmTimer = later(function () {
+          answerArmed = false;
+          btn.textContent = "顯示答案";
+        }, 3000);
         return;
       }
-      finishJudge(p, correct);
+      answerArmed = false;
+      if (answerArmTimer) { clearTimerById(answerArmTimer); answerArmTimer = null; }
+      var box = $("answerBox");
+      box.textContent = "答案：" + S.currentCard.answer;
+      box.classList.remove("hidden");
+      btn.classList.add("hidden");
+    });
+
+    /* 換一題：每回合一次，舊題放回牌堆底部 */
+    $("swapBtn").addEventListener("click", function () {
+      if (!S || S.phase !== "question" || S.swapUsed || judging || !canOperate()) return;
+      S.questionDeck.unshift(S.currentCard);
+      S.currentCard = drawQuestion();
+      S.swapUsed = true;
+      log(cur().name + " 使用了「換一題」");
+      saveGame();
+      renderQuestion();
+      toast("已換一題（這一回合不能再換）");
+    });
+
+    /* ================= JUDGE ================= */
+    function applyTalents(p, gain) {
+      var before = p.talents;
+      p.talents += gain;
+      if (Math.floor(p.talents / 10) > Math.floor(before / 10)) {
+        return Math.floor(p.talents / 10) * 10;
+      }
+      return 0;
     }
-    function finishJudge(p, correct) {
-      if (correct && checkWin(p)) { showWinner(p); return; }
-      endTurn(false);
+    function judge(correct) {
+      if (!S || S.phase !== "question" || !S.currentCard || judging || !canOperate()) return;
+      if (S.currentCard.type === "act" && !actStarted) return;
+      judging = true;
+      updateJudgeButtons();
+      $("swapBtn").disabled = true;
+      $("showAnswerBtn").disabled = true;
+      stopActTimer();
+      undoSnapshot = clone(S); /* 判定前快照，供「復原上一步」 */
+      if (isNet()) {
+        NET.undoData = {
+          snapshot: clone(S), playerName: cur().name, byGroup: S.current,
+          ready: false, expiresAt: Date.now() + 20000
+        };
+      }
+      var p = cur();
+      var cellName = BOARD[S.landingIdx];
+      var key = TYPE_INFO[cellName].key;
+      var card = S.currentCard;
+      closeModal("questionModal");
+
+      if (!correct) {
+        S.currentCard = null;
+        log(p.name + " 答錯了，這次沒有得到印章");
+        setStatus(p.name + " 答錯了，沒關係，繼續加油");
+        toast(p.name + " 答錯了，下次再接再厲");
+        renderPanels();
+        saveGame();
+        finishAfterJudge();
+        return;
+      }
+      var gain = card.type === "verse"
+        ? [1, 2, 5][Math.floor(Math.random() * 3)]
+        : 1 + Math.floor(Math.random() * 2);
+      if (key && p.stamps[key] >= S.targets[key]) {
+        /* 重複印章：讓玩家選換缺的印章或額外他連得 */
+        S.pendingChoice = { cellKey: key, cellName: cellName, gain: gain, cardType: card.type };
+        S.currentCard = null;
+        S.phase = "stampChoice";
+        log(p.name + " 答對了！「" + cellName + "」印章已集滿，正在選擇重複印章的換法");
+        renderPanels();
+        saveGame();
+        renderChoiceModal();
+        openModal("choiceModal");
+        return;
+      }
+      if (key) p.stamps[key] = Math.min(p.stamps[key] + 1, S.targets[key]);
+      var milestone = applyTalents(p, gain);
+      S.currentCard = null;
+      log(p.name + " 答對了！" + (key ? "「" + cellName + "」印章 " + p.stamps[key] + "/" + S.targets[key] + "，" : "") +
+        "獲得 " + gain + " 個他連得（共 " + p.talents + " 個）");
+      setStatus(p.name + " 答對了" + (key ? "，「" + cellName + "」收集 +1" : "") + "，並獲得 " + gain + " 個他連得");
+      toast("✓ " + p.name + " 答對了！+" + gain + " 個他連得");
+      renderPanels();
+      saveGame();
+      afterJudgeRewards(gain, milestone);
     }
     $("correctBtn").addEventListener("click", function () { judge(true); });
     $("wrongBtn").addEventListener("click", function () { judge(false); });
-    function checkWin(p) {
-      var t = TARGETS[mode];
-      return CATS.every(function (c) { return p.stamps[c.key] >= t[c.key]; });
+
+    function renderChoiceModal() {
+      var p = cur();
+      var pc = S.pendingChoice;
+      $("choiceGroupBar").style.background = PLAYER_COLORS[S.current];
+      $("choiceGroupName").textContent = p.name + " 的回合";
+      $("choiceBody").textContent = "答對了！不過「" + CAT_LABEL[pc.cellKey] + "」印章已經集滿（" +
+        S.targets[pc.cellKey] + "/" + S.targets[pc.cellKey] + "），這枚重複印章可以換成下面其中一項：" +
+        "（另外還會獲得 " + pc.gain + " 個他連得）" +
+        (canOperate() ? "" : "等待 " + p.name + " 選擇。");
+      var list = $("choiceList");
+      list.innerHTML = "";
+      CATS.forEach(function (c) {
+        if (p.stamps[c.key] >= S.targets[c.key]) return;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.innerHTML = "<span>換「" + esc(c.label) + "」印章 +1</span>" +
+          '<span class="choice-cnt">目前 ' + p.stamps[c.key] + "/" + S.targets[c.key] + "</span>";
+        btn.disabled = !canOperate();
+        btn.addEventListener("click", function () { chooseStamp(c.key); });
+        list.appendChild(btn);
+      });
+      var talentBtn = document.createElement("button");
+      talentBtn.type = "button";
+      talentBtn.innerHTML = "<span>換成額外 3 個他連得</span>" +
+        '<span class="choice-cnt">目前 ' + p.talents + " 個</span>";
+      talentBtn.disabled = !canOperate();
+      talentBtn.addEventListener("click", function () { chooseStamp(null); });
+      list.appendChild(talentBtn);
     }
-    function showWinner(p) {
-      gameOver = true;
-      busy = false;
-      $("winnerTitle").textContent = p.name + " 獲勝！";
-      $("winnerBody").textContent = (p.motto ? "「" + p.motto + "」—— " : "") + p.name + " 集滿了紀錄卡上的全部目標：主日聚會、禱告聚會、小排聚會與各項特會都完成了，還收集了 " + p.treasures.length + " 件寶物，並累積了 " + p.talents + " 個他連得作為屬靈財產。感謝主，滿得恩典與恩賜！";
-      log("🏆 " + esc(p.name) + " 集滿全部目標，贏得這局遊戲！");
-      updateTurnUI();
-      $("winnerModal").classList.remove("hidden");
-    }
-    function endTurn() {
-      current = (current + 1) % players.length;
-      busy = false;
-      updateTurnUI();
-      setStatus("輪到 " + players[current].name + "，請擲骰子");
+    function chooseStamp(catKey) {
+      if (!S || S.phase !== "stampChoice" || !S.pendingChoice || !canOperate()) return;
+      var p = cur();
+      var pc = S.pendingChoice;
+      var extra = 0, choiceText;
+      if (catKey) {
+        if (p.stamps[catKey] >= S.targets[catKey]) return;
+        p.stamps[catKey] = Math.min(p.stamps[catKey] + 1, S.targets[catKey]);
+        choiceText = "把重複印章換成「" + CAT_LABEL[catKey] + "」印章（" + p.stamps[catKey] + "/" + S.targets[catKey] + "）";
+      } else {
+        extra = 3;
+        choiceText = "把重複印章換成額外 3 個他連得";
+      }
+      var totalGain = pc.gain + extra;
+      var milestone = applyTalents(p, totalGain);
+      S.pendingChoice = null;
+      closeModal("choiceModal");
+      log(p.name + " " + choiceText + "，共獲得 " + totalGain + " 個他連得（共 " + p.talents + " 個）");
+      setStatus(p.name + " " + choiceText + "，並獲得 " + totalGain + " 個他連得");
+      toast("✓ " + p.name + "：" + choiceText);
+      renderPanels();
       saveGame();
+      afterJudgeRewards(totalGain, milestone);
     }
 
-    /* ================= WIRING ================= */
-    $("rollBtn").addEventListener("click", rollDice);
-    $("startBtn").addEventListener("click", startGame);
-    $("restartBtn").addEventListener("click", function () {
-      stopTimer();
-      ["questionModal", "treasureModal", "winnerModal", "rewardModal"].forEach(function (id) { $(id).classList.add("hidden"); });
-      pendingRewardCb = null;
-      clearSave();
-      gameStarted = false;
-      players = [];
-      currentCard = null;
-      pendingTreasures = []; pendingLanding = null;
-      $("gameView").classList.add("hidden");
-      $("setupView").classList.remove("hidden");
-      buildSetup();
-      toast("已重新開始，舊的遊戲紀錄已清除");
-      window.scrollTo({ top: 0 });
+    function afterJudgeRewards(gain, milestone) {
+      if (milestone) {
+        S.pendingReward = { gain: gain, milestone: milestone, playerIdx: S.current };
+        S.phase = "reward";
+        log("🎉 " + cur().name + " 累積滿 " + milestone + " 個他連得！");
+        saveGame(); /* 獎勵畫面狀態存檔，關閉後恢復會重開，之後才結算勝負與換人 */
+        renderRewardModal();
+        later(function () { if (S && S.phase === "reward") openModal("rewardModal"); }, 250);
+        return;
+      }
+      finishAfterJudge();
+    }
+    function renderRewardModal() {
+      var pr = S.pendingReward;
+      var p = S.players[pr.playerIdx];
+      $("rewardBig").textContent = pr.milestone + " 個他連得";
+      $("rewardTitle").textContent = "🎉 " + p.name + " 累積滿 " + pr.milestone + " 個他連得！";
+      $("rewardBody").textContent = "這次答對獲得 " + pr.gain + " 個他連得，屬靈財產越來越豐富了——目前共累積 " +
+        p.talents + " 個他連得。作忠信良善的僕人，繼續為主得人、得地！";
+      var rBtn = $("rewardOkBtn");
+      rBtn.disabled = !canOperate();
+      rBtn.textContent = canOperate() ? "領受獎勵，繼續遊戲" : "等待 " + p.name + " 領受獎勵";
+    }
+    $("rewardOkBtn").addEventListener("click", function () {
+      if (!S || S.phase !== "reward" || !canOperate()) return;
+      closeModal("rewardModal");
+      S.pendingReward = null;
+      saveGame();
+      finishAfterJudge();
     });
+
+    function checkWin(p) {
+      return CATS.every(function (c) { return p.stamps[c.key] >= S.targets[c.key]; });
+    }
+    function finishAfterJudge() {
+      judging = false;
+      var p = cur();
+      if (checkWin(p)) {
+        showWinner(S.current, "full");
+        showUndo(p.name);
+        return;
+      }
+      var name = p.name;
+      advanceTurn(name + " 的回合結束");
+      showUndo(name);
+    }
+
+    /* ================= UNDO ================= */
+    function showUndo(playerName) {
+      if (!undoSnapshot) return;
+      if (isNet() && NET.undoData && !NET.undoData.ready) {
+        NET.undoData.ready = true;
+        NET.undoData.expiresAt = Date.now() + 20000;
+        saveGame(); /* 把可復原狀態同步給其他裝置 */
+      }
+      $("undoText").textContent = "剛才判定了 " + playerName + " 的答案，按錯了可以復原（20 秒內）。";
+      $("undoBar").classList.remove("hidden");
+      if (undoTimer) clearTimerById(undoTimer);
+      undoTimer = later(clearUndo, 20000);
+    }
+    function clearUndo() {
+      var hadNetUndo = isNet() && !!NET.undoData;
+      undoSnapshot = null;
+      NET.undoData = null;
+      if (undoTimer) { clearTimerById(undoTimer); undoTimer = null; }
+      $("undoBar").classList.add("hidden");
+      if (hadNetUndo && NET.roomRef) {
+        NET.roomRef.child("undo").set(null).catch(function () {});
+      }
+    }
+    $("undoCloseBtn").addEventListener("click", clearUndo);
+    $("undoBtn").addEventListener("click", function () {
+      if (!undoSnapshot) return;
+      if (isNet() && !(NET.isHost || (NET.undoData && NET.undoData.byGroup === NET.myGroup) ||
+          (NET.undoData && NET.isHost && !groupClaimed(NET.undoData.byGroup)))) return;
+      S = normalizeState(clone(undoSnapshot)) || clone(undoSnapshot);
+      var wasNet = isNet();
+      undoSnapshot = null;
+      NET.undoData = null;
+      if (undoTimer) { clearTimerById(undoTimer); undoTimer = null; }
+      $("undoBar").classList.add("hidden");
+      judging = false; rolling = false;
+      closeAllModals();
+      buildBoard();
+      setStatus("已復原上一步：請重新判定 " + cur().name + " 的答案");
+      renderAll();
+      saveGame();
+      if (S.phase === "question") {
+        renderQuestion();
+        openModal("questionModal");
+      }
+      toast(wasNet ? "已復原並同步，請重新判定" : "已復原，請重新判定");
+    });
+
+    /* ================= WINNER / SETTLEMENT ================= */
+    function computeRanking() {
+      return S.players.map(function (p, idx) {
+        return {
+          idx: idx, name: p.name, done: stampsDone(p), total: targetTotal(S.targets),
+          ratio: progressRatio(p), talents: p.talents, treasures: p.treasures.length
+        };
+      }).sort(function (a, b) {
+        if (b.ratio !== a.ratio) return b.ratio - a.ratio;
+        if (b.talents !== a.talents) return b.talents - a.talents;
+        return b.treasures - a.treasures;
+      });
+    }
+    function settleGame(reason) {
+      if (!S || S.phase === "gameOver") return;
+      clearUndo();
+      var ranking = computeRanking();
+      showWinner(ranking[0].idx, reason, ranking);
+    }
+    function showWinner(winnerIdx, reason, ranking) {
+      S.phase = "gameOver";
+      S.winner = { idx: winnerIdx, reason: reason, ranking: ranking || computeRanking() };
+      S.winnerSeen = false;
+      judging = false; rolling = false;
+      var p = S.players[winnerIdx];
+      if (reason === "full") {
+        log("🏆 " + p.name + " 集滿全部目標，贏得這局遊戲！");
+      } else {
+        log("🏆 " + (reason === "time" ? "時間到結算" : "立即結算") + "：" + p.name + " 以印章完成度 " +
+          Math.round(progressRatio(p) * 100) + "% 獲勝！");
+      }
+      setStatus("遊戲結束：" + p.name + " 獲勝！");
+      updateTurnUI();
+      saveGame();
+      renderWinnerModal();
+      openModal("winnerModal");
+    }
+    function renderWinnerModal() {
+      var w = S.winner;
+      var p = S.players[w.idx];
+      var ranking = w.ranking || computeRanking();
+      var tied = ranking.length > 1 && ranking[0].ratio === ranking[1].ratio &&
+        ranking[0].talents === ranking[1].talents && ranking[0].treasures === ranking[1].treasures;
+      $("winnerTitle").textContent = p.name + " 獲勝！" + (tied && w.reason !== "full" ? "（與下一名並列）" : "");
+      var intro;
+      if (w.reason === "full") {
+        intro = (p.motto ? "「" + p.motto + "」—— " : "") + p.name +
+          " 集滿了紀錄卡上的全部目標：主日聚會、禱告聚會、小排聚會與各項特會都完成了，還收集了 " +
+          p.treasures.length + " 件寶物，並累積了 " + p.talents + " 個他連得作為屬靈財產。感謝主，滿得恩典與恩賜！";
+      } else {
+        intro = (w.reason === "time" ? "時間到！" : "結算結果：") + p.name + " 的印章完成度最高（" +
+          stampsDone(p) + "/" + targetTotal(S.targets) + "，" + Math.round(progressRatio(p) * 100) + "%），" +
+          "累積 " + p.talents + " 個他連得、" + p.treasures.length + " 件寶物。感謝主，滿得恩典與恩賜！";
+      }
+      $("winnerBody").textContent = intro;
+      var wrBtn = $("winnerRestartBtn");
+      wrBtn.disabled = isNet() && !NET.isHost;
+      wrBtn.textContent = (isNet() && !NET.isHost) ? "等待主持人再開一局" : "再玩一局";
+      $("winnerRanking").innerHTML = ranking.map(function (r, i) {
+        return "<li><span class=\"dot\" style=\"background:" + PLAYER_COLORS[r.idx] + "\"></span>" +
+          "<span><b>" + (i + 1) + ". " + esc(r.name) + "</b><br><span class=\"rk-sub\">印章 " + r.done + "/" + r.total +
+          "・他連得 " + r.talents + "・寶物 " + r.treasures + "</span></span>" +
+          '<span class="rk-pct">' + Math.round(r.ratio * 100) + "%</span></li>";
+      }).join("");
+    }
+    function markWinnerSeen() {
+      if (!S || S.phase !== "gameOver") return;
+      if (isNet()) { NET.winnerShownKey = winnerKey(); return; } /* 只記在自己裝置，不影響其他人 */
+      S.winnerSeen = true; saveGame();
+    }
     $("winnerRestartBtn").addEventListener("click", function () {
-      $("winnerModal").classList.add("hidden");
+      if (isNet()) {
+        if (!NET.isHost) return;
+        closeModal("winnerModal");
+        hostStartNetGame();
+        return;
+      }
+      syncSetupCacheFromState();
+      buildCountSeg();
+      buildTimeSeg();
+      buildSetup();
+      closeModal("winnerModal");
       startGame();
     });
-    $("winnerCloseBtn").addEventListener("click", function () { $("winnerModal").classList.add("hidden"); });
-    function openRules() { $("rulesModal").classList.remove("hidden"); }
-    function closeRules() { $("rulesModal").classList.add("hidden"); }
+    $("winnerCloseBtn").addEventListener("click", function () {
+      markWinnerSeen();
+      closeModal("winnerModal");
+    });
+
+    /* ================= RESTORE ================= */
+    function restoreGame(state) {
+      S = state;
+      syncSetupCacheFromState();
+      buildCountSeg();
+      buildTimeSeg();
+      buildSetup();
+      $("restoreNote").classList.add("hidden");
+      $("setupView").classList.add("hidden");
+      $("gameView").classList.remove("hidden");
+      buildBoard();
+      judging = false; rolling = false; timeUpToasted = false;
+      renderAll();
+      startClock();
+      window.scrollTo({ top: 0 });
+
+      /* 依 phase 原步恢復：不遺失步驟、不多一回合、不跳過勝利判定 */
+      if (S.phase === "gameOver") {
+        setStatus("上一局已經結束，按「重新開始」可以再玩一局");
+        updateTurnUI();
+        if (!S.winnerSeen) {
+          renderWinnerModal();
+          later(function () { if (S && S.phase === "gameOver") openModal("winnerModal"); }, 350);
+        }
+      } else if (S.phase === "question") {
+        setStatus("已恢復上次進度：請繼續回答 " + cur().name + " 的這一題");
+        updateTurnUI();
+        later(function () {
+          if (S && S.phase === "question") { renderQuestion(); openModal("questionModal"); }
+        }, 350);
+      } else if (S.phase === "treasure") {
+        setStatus("已恢復上次進度：" + cur().name + " 的寶物還沒收下");
+        updateTurnUI();
+        later(function () {
+          if (S && S.phase === "treasure") { renderTreasureModal(); openModal("treasureModal"); }
+        }, 350);
+      } else if (S.phase === "stampChoice") {
+        setStatus("已恢復上次進度：請選擇重複印章的換法");
+        updateTurnUI();
+        later(function () {
+          if (S && S.phase === "stampChoice") { renderChoiceModal(); openModal("choiceModal"); }
+        }, 350);
+      } else if (S.phase === "reward") {
+        setStatus("已恢復上次進度：獎勵畫面還沒領受");
+        updateTurnUI();
+        later(function () {
+          if (S && S.phase === "reward") { renderRewardModal(); openModal("rewardModal"); }
+        }, 350);
+      } else if (S.phase === "moving") {
+        if (S.stepsLeft === null) {
+          /* 擲骰動畫中關閉：尚未決定點數，回到擲骰前 */
+          S.phase = "awaitRoll";
+          setStatus("已恢復上次進度，輪到 " + cur().name + "，請擲骰子");
+          updateTurnUI();
+          saveGame();
+        } else if (S.stepsLeft > 0) {
+          setStatus("已恢復上次進度：" + cur().name + " 繼續前進");
+          updateTurnUI();
+          rolling = true;
+          updateTurnUI();
+          later(moveSteps, 500);
+        } else {
+          setStatus("已恢復上次進度：繼續結算 " + cur().name + " 的落點");
+          updateTurnUI();
+          later(resolveNext, 500);
+        }
+      } else { /* awaitRoll */
+        setStatus(S.statusText || ("已恢復上次進度，輪到 " + cur().name + "，請擲骰子"));
+        updateTurnUI();
+        if (timeExpired()) {
+          later(function () { if (S && S.phase === "awaitRoll" && !rolling) settleGame("time"); }, 800);
+        }
+      }
+      toast("已恢復上次的遊戲進度");
+    }
+
+
+    /* ================= MULTIPLAYER (Firebase Realtime Database) =================
+       房間資料：rooms/{6位代碼} = { meta, setup, status, claims, presence, game, undo, seq }
+       game 就是單機版的 S（全狀態），所有裝置訂閱同一份即時同步。
+       Firebase 以傳統 script（compat 版）動態載入：載入失敗或離線時單機模式照常可用。 */
+    function isNet() { return NET.mode !== "local"; }
+    function getDeviceId() {
+      if (NET.deviceId) return NET.deviceId;
+      var id = null;
+      try { id = localStorage.getItem(DEVICE_KEY); } catch (e) {}
+      if (!id) {
+        id = "d" + Date.now().toString(36) + Math.floor(Math.random() * 1e12).toString(36);
+        try { localStorage.setItem(DEVICE_KEY, id); } catch (e) {}
+      }
+      NET.deviceId = id;
+      return id;
+    }
+    function toArray(v) {
+      if (Array.isArray(v)) return v;
+      if (v && typeof v === "object") {
+        return Object.keys(v).sort(function (a, b) { return (+a) - (+b); })
+          .map(function (k) { return v[k]; });
+      }
+      return [];
+    }
+    function groupClaimed(idx) {
+      if (!NET.room || !NET.room.claims) return false;
+      return !!NET.room.claims[idx];
+    }
+    function canOperate() {
+      if (!isNet()) return true;
+      if (!S) return false;
+      if (NET.myGroup === S.current) return true;
+      if (NET.isHost && !groupClaimed(S.current)) return true; /* 無人加入的組別由主持人代操作 */
+      return false;
+    }
+    function canSettleOnTime() { return !isNet() || NET.isHost || canOperate(); }
+    function winnerKey() {
+      return S && S.winner ? (S.turnCount + "-" + S.winner.idx + "-" + S.winner.reason) : "";
+    }
+    /* Firebase 會移除 null 與空陣列，套用遠端狀態前先補齊預設值再驗證 */
+    function normalizeState(d) {
+      if (!d || typeof d !== "object") return null;
+      d.players = toArray(d.players);
+      d.players.forEach(function (pl) {
+        if (!pl) return;
+        pl.treasures = toArray(pl.treasures);
+        if (typeof pl.motto !== "string") pl.motto = "";
+      });
+      d.logEntries = toArray(d.logEntries);
+      d.questionDeck = toArray(d.questionDeck);
+      d.treasureDeck = toArray(d.treasureDeck);
+      d.treasureDiscard = toArray(d.treasureDiscard);
+      ["pendingLanding", "stepsLeft", "currentCard", "currentTreasure",
+       "pendingChoice", "pendingReward", "winner", "endsAt", "actionId"].forEach(function (k) {
+        if (d[k] === undefined) d[k] = null;
+      });
+      if (d.winner && d.winner.ranking) d.winner.ranking = toArray(d.winner.ranking);
+      if (typeof d.statusText !== "string") d.statusText = "";
+      if (typeof d.swapUsed !== "boolean") d.swapUsed = !!d.swapUsed;
+      if (typeof d.winnerSeen !== "boolean") d.winnerSeen = !!d.winnerSeen;
+      if (!isNum(d.landingIdx)) d.landingIdx = d.players[d.current] ? d.players[d.current].pos : 0;
+      return validateState(d);
+    }
+    function friendlyFbError(err) {
+      var msg = err && (err.code || err.message) ? String(err.code || err.message) : "";
+      if (/permission|PERMISSION/i.test(msg)) {
+        return "連不上房間：資料庫規則可能尚未設定，請主持人到 Firebase 主控台貼上 rooms 讀寫規則後再試。";
+      }
+      return "連不上房間，請檢查代碼或網路後再試。";
+    }
+    var fbCallbacks = [];
+    function loadFirebase(cb) {
+      if (NET.fbReady) { cb(null); return; }
+      fbCallbacks.push(cb);
+      if (NET.fbLoading) return;
+      NET.fbLoading = true;
+      function done(err) {
+        NET.fbLoading = false;
+        NET.fbReady = !err;
+        NET.fbFailed = !!err;
+        var cbs = fbCallbacks; fbCallbacks = [];
+        cbs.forEach(function (f) { f(err); });
+        updateEntryDesc();
+      }
+      function initDb() {
+        try {
+          if (!window.firebase || !firebase.database) throw new Error("sdk missing");
+          if (!firebase.apps || !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          NET.db = firebase.database();
+          done(null);
+        } catch (e) { done(e); }
+      }
+      if (window.firebase && firebase.database) { initDb(); return; }
+      var base = "https://www.gstatic.com/firebasejs/" + FIREBASE_SDK_VERSION + "/";
+      loadScript(base + "firebase-app-compat.js", function (err) {
+        if (err) { done(err); return; }
+        loadScript(base + "firebase-database-compat.js", function (err2) {
+          if (err2) { done(err2); return; }
+          initDb();
+        });
+      });
+    }
+    function loadScript(src, cb) {
+      var done = false;
+      var el = document.createElement("script");
+      el.src = src;
+      el.async = true;
+      var timer = setTimeout(function () { if (!done) { done = true; cb(new Error("timeout")); } }, 12000);
+      el.onload = function () { if (!done) { done = true; clearTimeout(timer); cb(null); } };
+      el.onerror = function () { if (!done) { done = true; clearTimeout(timer); cb(new Error("load failed")); } };
+      document.head.appendChild(el);
+    }
+    function saveNetSession() {
+      try {
+        if (NET.code) {
+          localStorage.setItem(NET_SESSION_KEY, JSON.stringify(
+            { code: NET.code, myGroup: NET.myGroup, isHost: NET.isHost }));
+        } else localStorage.removeItem(NET_SESSION_KEY);
+      } catch (e) {}
+    }
+    function loadNetSession() {
+      try {
+        var raw = localStorage.getItem(NET_SESSION_KEY);
+        if (!raw) return null;
+        var d = JSON.parse(raw);
+        if (d && /^\d{6}$/.test(d.code || "")) return d;
+      } catch (e) {}
+      return null;
+    }
+    /* 加入連結：同一個遊戲頁面帶 ?room=代碼，方便做 QR Code 給各組掃描加入 */
+    function joinLink(code) {
+      return window.location.origin + window.location.pathname + "?room=" + code;
+    }
+    /* 把目前 S 推到房間（只有參賽組別或主持人裝置會寫入，觀戰裝置不寫） */
+    function pushRoomGame() {
+      if (!NET.roomRef || !S) return;
+      if (NET.myGroup === null && !NET.isHost) return;
+      var seq = NET.deviceId + ":" + (++NET.writeSeq);
+      NET.roomRef.update({
+        game: clone(S),
+        undo: NET.undoData ? clone(NET.undoData) : null,
+        seq: seq,
+        status: S.phase === "gameOver" ? "ended" : "playing",
+        updatedAt: Date.now()
+      }).catch(function (err) {
+        var now = Date.now();
+        if (now - NET.writeErrorAt > 8000) {
+          NET.writeErrorAt = now;
+          toast(friendlyFbError(err));
+        }
+      });
+    }
+    function updatePresence() {
+      if (!NET.db || !NET.code) return;
+      var ref = NET.db.ref("rooms/" + NET.code + "/presence/" + NET.deviceId);
+      ref.set({ group: NET.myGroup, at: Date.now() }).catch(function () {});
+      try { ref.onDisconnect().remove(); } catch (e) {}
+    }
+    function attachRoom(code) {
+      detachRoomListener();
+      NET.code = code;
+      NET.roomRef = NET.db.ref("rooms/" + code);
+      NET.roomRef.on("value", onRoomValue, function (err) {
+        toast(friendlyFbError(err));
+      });
+      updatePresence();
+    }
+    function detachRoomListener() {
+      if (NET.roomRef) { try { NET.roomRef.off(); } catch (e) {} NET.roomRef = null; }
+    }
+    function onRoomValue(snap) {
+      var room = snap && snap.val ? snap.val() : null;
+      if (!room || !room.meta || !room.setup) {
+        if (isNet()) {
+          toast("房間已不存在或已過期，已回到設定畫面");
+          doLeaveRoom(false);
+        }
+        return;
+      }
+      NET.room = room;
+      NET.isHost = !!(room.meta && room.meta.hostId === NET.deviceId);
+      NET.mode = NET.isHost ? "host" : "guest";
+      /* 以 claims 為準校正我的組別（被主持人釋放時變成觀戰） */
+      var claims = room.claims || {};
+      var mine = null;
+      Object.keys(claims).forEach(function (k) {
+        if (claims[k] === NET.deviceId) mine = parseInt(k, 10);
+      });
+      if (mine !== NET.myGroup) {
+        NET.myGroup = mine;
+        updatePresence();
+      }
+      saveNetSession();
+      if (room.status === "lobby" || !room.game) {
+        showLobby();
+        return;
+      }
+      NET.undoData = room.undo || null;
+      var isEcho = typeof room.seq === "string" && room.seq.indexOf(NET.deviceId + ":") === 0;
+      if (isEcho && S && !$("gameView").classList.contains("hidden")) {
+        refreshUndoBar();
+        updateTurnUI();
+        return;
+      }
+      applyRemoteGame(room.game);
+    }
+    function applyRemoteGame(gameData) {
+      var state = normalizeState(clone(gameData));
+      if (!state) { toast("房間資料異常，請主持人重新開始"); return; }
+      var wasHidden = $("gameView").classList.contains("hidden");
+      S = state;
+      judging = false;
+      if (S.phase !== "moving") rolling = false;
+      if (S.phase !== "question") stopActTimer();
+      $("setupView").classList.add("hidden");
+      $("lobbyView").classList.add("hidden");
+      $("gameView").classList.remove("hidden");
+      $("restoreNote").classList.add("hidden");
+      if (wasHidden) { buildBoard(); startClock(); }
+      if (S.statusText) $("statusLine").textContent = S.statusText;
+      renderAll();
+      syncModalsFromPhase();
+      refreshUndoBar();
+    }
+    function syncModalsFromPhase() {
+      if (!S) return;
+      var phase = S.phase;
+      if (phase !== "question") { closeModal("questionModal"); NET.lastCardKey = null; }
+      if (phase !== "stampChoice") { closeModal("choiceModal"); NET.lastChoiceKey = null; }
+      if (phase !== "treasure") { closeModal("treasureModal"); NET.lastTreasureKey = null; }
+      if (phase !== "reward") { closeModal("rewardModal"); NET.lastRewardKey = null; }
+      if (phase !== "gameOver") closeModal("winnerModal");
+      if (phase === "question" && S.currentCard) {
+        var key = S.current + "|" + S.landingIdx + "|" + S.currentCard.type + "|" +
+          S.currentCard.title + "|" + S.swapUsed + "|" + canOperate();
+        if (key !== NET.lastCardKey) { NET.lastCardKey = key; renderQuestion(); }
+        openModal("questionModal");
+      } else if (phase === "stampChoice" && S.pendingChoice) {
+        var ckey = S.current + "|" + S.pendingChoice.cellKey + "|" + S.pendingChoice.gain + "|" + canOperate();
+        if (ckey !== NET.lastChoiceKey) { NET.lastChoiceKey = ckey; renderChoiceModal(); }
+        openModal("choiceModal");
+      } else if (phase === "treasure" && S.currentTreasure) {
+        var tkey = S.currentTreasure.playerIdx + "|" + S.currentTreasure.name + "|" + S.turnCount + "|" + canOperate();
+        if (tkey !== NET.lastTreasureKey) { NET.lastTreasureKey = tkey; renderTreasureModal(); }
+        openModal("treasureModal");
+      } else if (phase === "reward" && S.pendingReward) {
+        var rkey = S.pendingReward.playerIdx + "|" + S.pendingReward.milestone + "|" + S.turnCount + "|" + canOperate();
+        if (rkey !== NET.lastRewardKey) { NET.lastRewardKey = rkey; renderRewardModal(); }
+        openModal("rewardModal");
+      } else if (phase === "gameOver" && S.winner) {
+        if (NET.winnerShownKey !== winnerKey()) {
+          NET.winnerShownKey = winnerKey();
+          renderWinnerModal();
+          openModal("winnerModal");
+        }
+      }
+    }
+    function refreshUndoBar() {
+      var undo = NET.undoData;
+      var canUndo = undo && undo.ready && Date.now() < undo.expiresAt &&
+        (NET.isHost || undo.byGroup === NET.myGroup);
+      if (canUndo) {
+        undoSnapshot = clone(undo.snapshot);
+        $("undoText").textContent = "剛才判定了 " + undo.playerName + " 的答案，按錯了可以復原（20 秒內，會同步給所有人）。";
+        $("undoBar").classList.remove("hidden");
+        if (undoTimer) clearTimerById(undoTimer);
+        undoTimer = later(clearUndo, Math.max(500, undo.expiresAt - Date.now()));
+      } else if (!undo || !undo.ready || Date.now() >= undo.expiresAt) {
+        if (!undo) undoSnapshot = null;
+        $("undoBar").classList.add("hidden");
+      }
+    }
+    function updateNetBar() {
+      var bar = $("netBar");
+      if (!isNet() || !S) { bar.classList.add("hidden"); return; }
+      bar.classList.remove("hidden");
+      var who = NET.myGroup === null ? "觀戰中"
+        : "你操作「" + (S.players[NET.myGroup] ? S.players[NET.myGroup].name : "") + "」";
+      $("netInfo").textContent = "多人房間 " + NET.code + "・" + who + (NET.isHost ? "・主持人" : "");
+      var hostTools = NET.isHost && S.phase !== "gameOver";
+      $("skipBtn").classList.toggle("hidden", !hostTools);
+      $("releaseBtn").classList.toggle("hidden", !hostTools);
+      $("releaseBtn").disabled = !groupClaimed(S.current) ||
+        (NET.room && NET.room.claims && NET.room.claims[S.current] === NET.deviceId);
+    }
+    function showLobby() {
+      var wasInGame = !$("gameView").classList.contains("hidden");
+      if (wasInGame) {
+        clearAllTimers();
+        closeAllModals();
+        S = null;
+        judging = false; rolling = false;
+        NET.undoData = null; undoSnapshot = null;
+        NET.winnerShownKey = null;
+        $("undoBar").classList.add("hidden");
+        $("countdown").classList.add("hidden");
+      }
+      $("setupView").classList.add("hidden");
+      $("gameView").classList.add("hidden");
+      $("lobbyView").classList.remove("hidden");
+      $("restoreNote").classList.add("hidden");
+      renderLobby();
+    }
+    function roomSetup() {
+      var setup = (NET.room && NET.room.setup) || {};
+      return {
+        count: setup.count || 6,
+        mode: setup.mode === "full" ? "full" : "quick",
+        timeLimitMin: setup.timeLimitMin || 0,
+        groups: toArray(setup.groups)
+      };
+    }
+    function renderLobby() {
+      if (!NET.room) return;
+      var setup = roomSetup();
+      $("lobbyCode").textContent = NET.code || "------";
+      $("lobbyLink").value = NET.code ? joinLink(NET.code) : "";
+      $("lobbySetupSummary").textContent = setup.count + " 組・" +
+        (setup.mode === "quick" ? "快速模式" : "完整模式") +
+        (setup.timeLimitMin ? "・限時 " + setup.timeLimitMin + " 分鐘" : "・不限時") +
+        "・目標：" + targetSummaryText(setup.mode, setup.count);
+      renderQr();
+      var claims = NET.room.claims || {};
+      var presence = NET.room.presence || {};
+      var joined = 0;
+      var html = "";
+      for (var i = 0; i < setup.count; i++) {
+        var g = setup.groups[i] || {};
+        var claimer = claims[i];
+        var isMine = claimer === NET.deviceId;
+        if (claimer) joined++;
+        var status = !claimer ? "尚未加入"
+          : isMine ? "你操作這組"
+          : "已加入" + (presence[claimer] ? "（在線）" : "（離線）");
+        html += '<div class="claim-row' + (isMine ? " mine" : "") + '">'
+          + '<span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span>'
+          + '<span class="cname">' + (i + 1) + ". " + esc(g.name || DEFAULT_NAMES[i]) + "</span>"
+          + (g.motto ? '<span class="cmotto">「' + esc(g.motto) + '」</span>' : "")
+          + '<span class="cstatus">' + status + "</span>"
+          + (!claimer ? '<button type="button" data-claim="' + i + '">加入這組</button>' : "")
+          + (isMine ? '<button type="button" data-release-mine="1">離開這組</button>' : "")
+          + (NET.isHost && claimer && !isMine
+              ? '<button type="button" data-release="' + i + '">釋放裝置</button>' : "")
+          + "</div>";
+      }
+      $("lobbyGroups").innerHTML = html;
+      $("lobbyGroups").querySelectorAll("[data-claim]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          claimGroup(parseInt(btn.getAttribute("data-claim"), 10));
+        });
+      });
+      $("lobbyGroups").querySelectorAll("[data-release]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          hostReleaseGroup(parseInt(btn.getAttribute("data-release"), 10));
+        });
+      });
+      var mineBtn = $("lobbyGroups").querySelector("[data-release-mine]");
+      if (mineBtn) mineBtn.addEventListener("click", releaseMyGroup);
+      $("lobbyStartBtn").classList.toggle("hidden", !NET.isHost);
+      $("lobbySpectateBtn").disabled = NET.myGroup === null;
+      $("lobbyStatus").textContent = NET.isHost
+        ? "已加入 " + joined + " / " + setup.count + " 組。等各組加入後按「開始遊戲」；還沒人加入的組別會由你的裝置代為操作。"
+        : "已加入 " + joined + " / " + setup.count + " 組，等待主持人開始遊戲…";
+    }
+    function renderQr() {
+      var el = $("lobbyQr");
+      if (!NET.code || NET.qrRenderedFor === NET.code) return;
+      var code = NET.code;
+      function draw() {
+        if (!window.QRCode || NET.code !== code) return;
+        el.innerHTML = "";
+        try {
+          new QRCode(el, { text: joinLink(code), width: 176, height: 176 });
+          NET.qrRenderedFor = code;
+        } catch (e) { el.innerHTML = ""; }
+      }
+      if (window.QRCode) { draw(); return; }
+      loadScript("https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js", function (err) {
+        if (!err) draw();
+      });
+    }
+    function claimGroup(idx) {
+      if (!NET.db || !NET.code) return;
+      var prev = NET.myGroup;
+      NET.db.ref("rooms/" + NET.code + "/claims/" + idx).transaction(function (cur) {
+        if (cur === null || cur === NET.deviceId) return NET.deviceId;
+        return undefined;
+      }, function (err, committed) {
+        if (err) { toast(friendlyFbError(err)); return; }
+        if (!committed) { toast("這組剛被其他裝置選走了，請選其他組或觀戰"); return; }
+        if (prev !== null && prev !== idx) {
+          NET.db.ref("rooms/" + NET.code + "/claims/" + prev).set(null).catch(function () {});
+        }
+        NET.myGroup = idx;
+        updatePresence();
+        saveNetSession();
+        toast("你操作第 " + (idx + 1) + " 組");
+      });
+    }
+    function releaseMyGroup() {
+      if (!NET.db || !NET.code || NET.myGroup === null) return;
+      NET.db.ref("rooms/" + NET.code + "/claims/" + NET.myGroup).set(null)
+        .catch(function (err) { toast(friendlyFbError(err)); });
+      NET.myGroup = null;
+      updatePresence();
+      saveNetSession();
+    }
+    function hostReleaseGroup(idx) {
+      if (!NET.db || !NET.code || !NET.isHost) return;
+      NET.db.ref("rooms/" + NET.code + "/claims/" + idx).set(null)
+        .then(function () { toast("已釋放第 " + (idx + 1) + " 組的裝置綁定"); })
+        .catch(function (err) { toast(friendlyFbError(err)); });
+    }
+    function enterRoom(code, group, isHostGuess) {
+      NET.mode = isHostGuess ? "host" : "guest";
+      NET.isHost = !!isHostGuess;
+      NET.myGroup = group;
+      NET.room = null;
+      NET.winnerShownKey = null;
+      NET.qrRenderedFor = null;
+      attachRoom(code);
+      saveNetSession();
+      $("setupView").classList.add("hidden");
+      $("gameView").classList.add("hidden");
+      $("lobbyView").classList.remove("hidden");
+      $("lobbyCode").textContent = code;
+      $("lobbyLink").value = joinLink(code);
+      $("lobbyStatus").textContent = "正在連線到房間 " + code + "…";
+    }
+    function createRoomFlow() {
+      var cfg = currentSetupConfig();
+      var btn = $("startBtn");
+      btn.disabled = true;
+      btn.textContent = "建立房間中…";
+      loadFirebase(function (err) {
+        btn.disabled = false;
+        btn.textContent = "建立多人房間";
+        if (err) {
+          toast("多人連線載入失敗，請檢查網路後再試；單機模式仍可玩");
+          updateEntryDesc();
+          return;
+        }
+        attemptCreateRoom(cfg, 0);
+      });
+    }
+    function attemptCreateRoom(cfg, tries) {
+      var code = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
+      var roomObj = {
+        meta: { createdAt: Date.now(), hostId: NET.deviceId, version: 2 },
+        setup: cfg, status: "lobby", seq: "", updatedAt: Date.now()
+      };
+      NET.db.ref("rooms/" + code).transaction(function (cur) {
+        if (cur === null) return roomObj;
+        var created = cur.meta && cur.meta.createdAt;
+        if (!created || Date.now() - created > 12 * 3600 * 1000) return roomObj; /* 過期房間可重用代碼 */
+        return undefined;
+      }, function (err, committed) {
+        if (err) { toast(friendlyFbError(err)); return; }
+        if (!committed) {
+          if (tries < 8) { attemptCreateRoom(cfg, tries + 1); return; }
+          toast("房間代碼一直衝突，請再按一次建立房間");
+          return;
+        }
+        enterRoom(code, null, true);
+        toast("房間已建立，代碼 " + code + "，請各組加入後再開始");
+      });
+    }
+    function joinLookup() {
+      var code = ($("joinCodeInput").value || "").replace(/\D/g, "");
+      $("joinCodeInput").value = code;
+      if (!/^\d{6}$/.test(code)) {
+        $("joinStatus").textContent = "請輸入 6 位數字房間代碼。";
+        return;
+      }
+      $("joinStatus").textContent = "查詢房間 " + code + " 中…";
+      $("joinGroups").innerHTML = "";
+      loadFirebase(function (err) {
+        if (err) {
+          $("joinStatus").textContent = "多人連線載入失敗，請檢查網路後再試；單機模式仍可玩。";
+          return;
+        }
+        NET.db.ref("rooms/" + code).once("value").then(function (snap) {
+          var room = snap.val();
+          var created = room && room.meta && room.meta.createdAt;
+          if (!room || !room.setup || (created && Date.now() - created > 24 * 3600 * 1000)) {
+            $("joinStatus").textContent = "連不上房間，請檢查代碼或網路（房間可能已過期）。";
+            return;
+          }
+          NET.joinCache = { code: code, room: room };
+          renderJoinGroups();
+        }).catch(function (err2) {
+          $("joinStatus").textContent = friendlyFbError(err2);
+        });
+      });
+    }
+    function renderJoinGroups() {
+      var cache = NET.joinCache;
+      if (!cache) return;
+      var room = cache.room;
+      var setup = {
+        count: room.setup.count || 6,
+        mode: room.setup.mode === "full" ? "full" : "quick",
+        timeLimitMin: room.setup.timeLimitMin || 0,
+        groups: toArray(room.setup.groups)
+      };
+      var claims = room.claims || {};
+      $("joinStatus").textContent = "房間 " + cache.code + "：" + setup.count + " 組・" +
+        (setup.mode === "quick" ? "快速模式" : "完整模式") +
+        (room.status === "lobby" ? "・等待主持人開始" : "・遊戲進行中") +
+        "。請選擇你是哪一組：";
+      var html = '<div class="claim-list">';
+      for (var i = 0; i < setup.count; i++) {
+        var g = setup.groups[i] || {};
+        var claimer = claims[i];
+        var isMine = claimer === NET.deviceId;
+        html += '<div class="claim-row' + (isMine ? " mine" : "") + '">'
+          + '<span class="dot" style="background:' + PLAYER_COLORS[i] + '"></span>'
+          + '<span class="cname">' + (i + 1) + ". " + esc(g.name || DEFAULT_NAMES[i]) + "</span>"
+          + (g.motto ? '<span class="cmotto">「' + esc(g.motto) + '」</span>' : "")
+          + '<span class="cstatus">' + (!claimer ? "尚未加入" : isMine ? "你之前操作這組" : "已被選走") + "</span>"
+          + '<button type="button" data-join-group="' + i + '"' + (claimer && !isMine ? " disabled" : "") + ">"
+          + (isMine ? "回到這組" : "我是這組") + "</button></div>";
+      }
+      html += "</div>"
+        + '<div class="setup-actions"><button type="button" id="joinSpectateBtn">觀戰加入（只看進度）</button></div>';
+      $("joinGroups").innerHTML = html;
+      $("joinGroups").querySelectorAll("[data-join-group]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          claimAndEnter(cache.code, parseInt(btn.getAttribute("data-join-group"), 10));
+        });
+      });
+      $("joinSpectateBtn").addEventListener("click", function () {
+        enterRoom(cache.code, null, false);
+      });
+    }
+    function claimAndEnter(code, idx) {
+      NET.db.ref("rooms/" + code + "/claims/" + idx).transaction(function (cur) {
+        if (cur === null || cur === NET.deviceId) return NET.deviceId;
+        return undefined;
+      }, function (err, committed) {
+        if (err) { toast(friendlyFbError(err)); return; }
+        if (!committed) {
+          toast("這組剛被其他裝置選走了，請選其他組或觀戰");
+          joinLookup();
+          return;
+        }
+        enterRoom(code, idx, false);
+      });
+    }
+    function hostStartNetGame() {
+      if (!NET.isHost || !NET.room) return;
+      var cfg = roomSetup();
+      clearAllTimers();
+      closeAllModals();
+      judging = false; rolling = false; timeUpToasted = false;
+      NET.undoData = null; undoSnapshot = null;
+      NET.winnerShownKey = null;
+      NET.lastCardKey = NET.lastChoiceKey = NET.lastTreasureKey = NET.lastRewardKey = null;
+      $("undoBar").classList.add("hidden");
+      S = buildInitialState(cfg);
+      $("setupView").classList.add("hidden");
+      $("lobbyView").classList.add("hidden");
+      $("gameView").classList.remove("hidden");
+      buildBoard();
+      setStatus("抽籤決定由 " + S.players[S.current].name + " 先開始，請擲骰子");
+      log("遊戲開始（多人房間 " + NET.code + "，" + (cfg.mode === "quick" ? "快速模式" : "完整模式") +
+        "，" + cfg.count + " 組" + (cfg.timeLimitMin ? "，限時 " + cfg.timeLimitMin + " 分鐘" : "") +
+        "），目標：" + targetSummaryText(cfg.mode, cfg.count) +
+        "。抽籤決定由 " + S.players[S.current].name + " 先開始，從伯特利出發！");
+      renderAll();
+      saveGame();
+      startClock();
+      toast("抽籤結果：由 " + S.players[S.current].name + " 先開始");
+      window.scrollTo({ top: 0 });
+    }
+    function hostBackToLobby() {
+      if (!NET.isHost || !NET.roomRef) return;
+      clearAllTimers();
+      closeAllModals();
+      judging = false; rolling = false;
+      NET.undoData = null; undoSnapshot = null;
+      NET.winnerShownKey = null;
+      $("undoBar").classList.add("hidden");
+      $("countdown").classList.add("hidden");
+      S = null;
+      var seq = NET.deviceId + ":" + (++NET.writeSeq);
+      NET.roomRef.update({ status: "lobby", game: null, undo: null, seq: seq, updatedAt: Date.now() })
+        .catch(function (err) { toast(friendlyFbError(err)); });
+      if (NET.room) { NET.room.status = "lobby"; NET.room.game = null; }
+      showLobby();
+      toast("已回到等待畫面，可以再開一局");
+    }
+    function doLeaveRoom(releaseClaim) {
+      var code = NET.code, group = NET.myGroup;
+      detachRoomListener();
+      if (releaseClaim && NET.db && code) {
+        NET.db.ref("rooms/" + code + "/presence/" + NET.deviceId).remove().catch(function () {});
+        if (group !== null) {
+          NET.db.ref("rooms/" + code + "/claims/" + group).set(null).catch(function () {});
+        }
+      }
+      clearAllTimers();
+      closeAllModals();
+      S = null;
+      judging = false; rolling = false;
+      NET.mode = "local"; NET.code = null; NET.room = null;
+      NET.myGroup = null; NET.isHost = false; NET.undoData = null;
+      NET.winnerShownKey = null; NET.qrRenderedFor = null;
+      undoSnapshot = null;
+      $("undoBar").classList.add("hidden");
+      $("countdown").classList.add("hidden");
+      $("gameView").classList.add("hidden");
+      $("lobbyView").classList.add("hidden");
+      $("setupView").classList.remove("hidden");
+      saveNetSession();
+      buildCountSeg();
+      buildTimeSeg();
+      buildSetup();
+      setEntryMode("local");
+      window.scrollTo({ top: 0 });
+    }
+    function askLeaveRoom() {
+      askConfirm("離開多人房間？",
+        NET.isHost
+          ? "你離開後其他裝置仍可繼續遊戲；之後用同一台裝置輸入房間代碼 " + NET.code + " 加入，就能回到主持人身分。"
+          : "離開後你操作的小組會釋放出來，其他裝置可以接手；之後輸入房間代碼 " + NET.code + " 就能再加入。",
+        "確定離開", function () { doLeaveRoom(true); toast("已離開房間"); });
+    }
+    function updateEntryDesc() {
+      var desc = $("entryDesc");
+      var note = $("setupNote");
+      if (entryMode === "local") {
+        desc.textContent = "一台裝置傳著玩，原本的玩法。";
+        desc.classList.remove("net-warn");
+        note.textContent = "開始時會隨機抽籤決定由哪一組先擲骰子。遊戲進度會自動保存在這台裝置的瀏覽器裡，不小心關閉網頁，重新打開就能接著玩；按「重新開始」並確認後才會清除。";
+      } else if (entryMode === "host") {
+        desc.textContent = NET.fbFailed
+          ? "多人連線載入失敗（可能離線），單機模式仍可玩；按「建立多人房間」會再試一次。"
+          : "你是主持人：設定小組後建立房間，把 6 位代碼給各小組加入。";
+        desc.classList.toggle("net-warn", NET.fbFailed);
+        note.textContent = "建立房間後會產生 6 位數字代碼與加入連結（可做 QR Code）。各組用自己的裝置加入並選組，你在等待畫面按「開始遊戲」。還沒人加入的組別會由你的裝置代為操作。";
+      } else {
+        desc.textContent = NET.fbFailed
+          ? "多人連線載入失敗（可能離線），單機模式仍可玩；查詢房間時會再試一次。"
+          : "輸入主持人給的房間代碼，選擇你是哪一組。";
+        desc.classList.toggle("net-warn", NET.fbFailed);
+      }
+    }
+    function setEntryMode(mode) {
+      entryMode = mode;
+      [["entryLocal", "local"], ["entryHost", "host"], ["entryJoin", "join"]].forEach(function (pair) {
+        var btn = $(pair[0]);
+        btn.classList.toggle("active", mode === pair[1]);
+        btn.setAttribute("aria-pressed", mode === pair[1]);
+      });
+      $("joinZone").classList.toggle("hidden", mode !== "join");
+      $("configZone").classList.toggle("hidden", mode === "join");
+      $("startBtn").textContent = mode === "host" ? "建立多人房間" : "開始遊戲";
+      updateEntryDesc();
+      if (mode !== "local" && !NET.fbReady) loadFirebase(function () {});
+    }
+
+    /* ================= WIRING / INIT ================= */
+    $("rollBtn").addEventListener("click", rollDice);
+    $("startBtn").addEventListener("click", function () {
+      if (entryMode === "host") createRoomFlow();
+      else startGame();
+    });
+    $("entryLocal").addEventListener("click", function () { setEntryMode("local"); });
+    $("entryHost").addEventListener("click", function () { setEntryMode("host"); });
+    $("entryJoin").addEventListener("click", function () { setEntryMode("join"); });
+    $("joinLookupBtn").addEventListener("click", joinLookup);
+    $("joinCodeInput").addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 6);
+    });
+    $("joinCodeInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") joinLookup();
+    });
+    $("lobbyStartBtn").addEventListener("click", function () {
+      if (!NET.isHost || !NET.room) return;
+      var setup = roomSetup();
+      var unclaimed = 0;
+      for (var i = 0; i < setup.count; i++) if (!groupClaimed(i)) unclaimed++;
+      if (unclaimed > 0) {
+        askConfirm("還有 " + unclaimed + " 組沒人加入",
+          "現在開始的話，沒人加入的組別會由你的裝置代為操作（擲骰、答題判定都在這台裝置）。之後他們仍可用代碼加入並選組接手。要現在開始嗎？",
+          "開始遊戲", hostStartNetGame);
+      } else hostStartNetGame();
+    });
+    $("lobbySpectateBtn").addEventListener("click", releaseMyGroup);
+    $("lobbyLeaveBtn").addEventListener("click", askLeaveRoom);
+    $("leaveRoomBtn").addEventListener("click", askLeaveRoom);
+    $("skipBtn").addEventListener("click", function () {
+      if (!NET.isHost || !S || S.phase === "gameOver") return;
+      var name = cur().name;
+      askConfirm("跳過 " + name + " 的回合？",
+        "這一回合會直接結束，換下一組擲骰子。適合該組裝置斷線或卡住時使用。",
+        "確定跳過", function () {
+          if (!S || S.phase === "gameOver") return;
+          NET.undoData = null; undoSnapshot = null;
+          $("undoBar").classList.add("hidden");
+          closeAllModals();
+          judging = false; rolling = false;
+          S.currentCard = null; S.pendingChoice = null;
+          S.pendingReward = null; S.currentTreasure = null;
+          S.pendingTreasureCount = 0; S.pendingLanding = null; S.stepsLeft = null;
+          log("主持人跳過了 " + name + " 的回合");
+          advanceTurn("主持人跳過了 " + name + " 的回合");
+          toast("已跳過 " + name + " 的回合");
+        });
+    });
+    $("releaseBtn").addEventListener("click", function () {
+      if (!NET.isHost || !S) return;
+      var idx = S.current;
+      if (!groupClaimed(idx)) { toast("這一組目前由主持人裝置代操作"); return; }
+      askConfirm("釋放 " + S.players[idx].name + " 的裝置綁定？",
+        "釋放後這一組改由主持人裝置代為操作，原裝置會變成觀戰；之後可用代碼重新加入選組。",
+        "確定釋放", function () { hostReleaseGroup(idx); });
+    });
+    $("copyLinkBtn").addEventListener("click", function () {
+      var input = $("lobbyLink");
+      function fallback() {
+        input.focus();
+        input.select();
+        try { document.execCommand("copy"); toast("已複製加入連結"); }
+        catch (e) { toast("請長按連結手動複製"); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(function () {
+          toast("已複製加入連結，可貼上分享或做 QR Code");
+        }).catch(fallback);
+      } else fallback();
+    });
+    function openRules() { openModal("rulesModal"); }
+    function closeRules() { closeModal("rulesModal"); }
     $("rulesBtnSetup").addEventListener("click", openRules);
     $("rulesBtnGame").addEventListener("click", openRules);
+    $("rulesBtnLobby").addEventListener("click", openRules);
     $("rulesCloseBtn").addEventListener("click", closeRules);
+    $("rulesCloseTopBtn").addEventListener("click", closeRules);
     $("rulesModal").addEventListener("click", function (e) { if (e.target === this) closeRules(); });
+    $("confirmModal").addEventListener("click", function (e) {
+      if (e.target === this) { confirmAction = null; closeModal("confirmModal"); }
+    });
 
+    getDeviceId();
     buildCountSeg();
+    buildTimeSeg();
     buildSetup();
+    buildBoard();
     drawDice(6);
-    /* Auto-restore: if a game was in progress and the page was closed
-       without pressing 「重新開始」, reopening restores the exact progress. */
-    (function () {
-      var saved = loadSavedGame();
-      if (saved) {
-        var note = $("restoreNote");
-        if (note) note.classList.remove("hidden");
-        setTimeout(function () { restoreGame(saved); }, 60);
+
+    (function initRestore() {
+      var roomParam = null;
+      try {
+        var m = /[?&]room=(\d{6})(?:&|$)/.exec(window.location.search || "");
+        if (m) roomParam = m[1];
+      } catch (e) {}
+      var session = loadNetSession();
+      if (session && (!roomParam || session.code === roomParam)) {
+        /* 斷線重連：自動回到同一間房間（組別以雲端 claims 為準） */
+        $("restoreNote").textContent = "偵測到你之前加入的多人房間 " + session.code + "，正在重新連線…";
+        $("restoreNote").classList.remove("hidden");
+        loadFirebase(function (err) {
+          if (err) {
+            $("restoreNote").classList.add("hidden");
+            setEntryMode("join");
+            $("joinCodeInput").value = session.code;
+            toast("多人連線載入失敗，請檢查網路後按「查詢房間」再加入；單機模式仍可玩");
+            return;
+          }
+          enterRoom(session.code, session.myGroup != null ? session.myGroup : null, !!session.isHost);
+        });
+        return;
+      }
+      if (roomParam) {
+        setEntryMode("join");
+        $("joinCodeInput").value = roomParam;
+        joinLookup();
+        return;
+      }
+      var loaded = loadSavedGame();
+      if (loaded.state) {
+        $("restoreNote").classList.remove("hidden");
+        later(function () { restoreGame(loaded.state); }, 60);
+      } else if (loaded.corrupt) {
+        clearSave();
+        later(function () {
+          toast("上次的存檔已損壞，已清除並回到設定畫面");
+        }, 300);
       }
     })();
-    /* Also save right before the page is hidden/closed as a safety net */
-    window.addEventListener("pagehide", saveGame);
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") saveGame(); });
+
+    /* 關閉／切換分頁前再存一次，作為保險（多人狀態已在雲端，不重複寫入） */
+    window.addEventListener("pagehide", function () { if (!isNet()) saveGame(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden" && !isNet()) saveGame();
+    });
     </script>
   </body>
 </html>
