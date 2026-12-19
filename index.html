@@ -153,6 +153,18 @@
       .t-blend  { background: #1f6b64; color: #fff; }
       .t-newy   { background: #9c3350; color: #fff; }
       .t-coffee { background: #66482a; color: #fff; }
+      .t-church-big { background: #5c430f; color: #fff3c4; border: 2px solid #c9a227; }
+      .t-church-small { background: #d9bd8a; color: #3a2a10; border: 1px solid #a8843c; }
+      .cell .owner {
+        position: absolute; top: 0; left: 1px; min-width: 1.15em; height: 1.15em;
+        border-radius: 999px; color: #fff; font-size: .68em; font-weight: 900; line-height: 1.15em;
+        text-align: center; border: 1px solid rgba(255,255,255,.85); pointer-events: none; z-index: 3;
+      }
+      .hall-row { margin-top: 8px; font-size: .82rem; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+      .hall-row .hall-label { color: var(--gold); font-weight: 900; }
+      .hall-row .hitem { background: var(--gold-bg); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 9px; font-size: .76rem; font-weight: 700; }
+      .hall-row .none { color: var(--ink-soft); }
+      .hall-row .sell-btn { min-height: 32px; padding: .15rem .6rem; font-size: .78rem; border-radius: 999px; }
       .t-bethel { background: #4f4212; color: #fff3c4; border: 2px solid #a57608; }
       @media (prefers-color-scheme: dark) { .t-grace { background: #c9a227; color: #2e2300; } }
       .board-center {
@@ -368,7 +380,7 @@
       <section id="setupView">
         <div class="setup-head">
           <h1>屬靈大富翁</h1>
-          <p>從「伯特利」出發，2 到 8 個小組一起走過聚會與特會，收集印章、抽取寶物，答對問題還能累積「他連得」屬靈財產——先集滿紀錄卡的小組獲勝。</p>
+          <p>從「伯特利」出發，2 到 8 個小組一起走過聚會、特會與各地召會，收集印章、抽取寶物；每組開局有 100 個他連得，停在召會格可以蓋造會所，其他組停在你的會所要付奉獻款——先集滿紀錄卡的小組獲勝。</p>
           <p id="restoreNote" class="hidden" role="status">偵測到上次未完成的遊戲，正在為你恢復進度…</p>
         </div>
         <div class="setup-card">
@@ -509,7 +521,7 @@
                   <div class="dice" id="dice" role="img" aria-label="骰子"></div>
                   <button type="button" class="btn-primary roll-btn" id="rollBtn">擲骰子</button>
                   <div class="status-line" id="statusLine" aria-live="polite">按下「擲骰子」開始這一回合</div>
-                  <div class="bc-sub">經過或停在「恩典與恩賜」格，就能抽一張寶物牌（寶物不影響勝負）。</div>
+                  <div class="bc-sub">經過或停在伯特利領受 10 個他連得；經過或停在「恩典與恩賜」抽寶物；停在召會格可蓋造會所（六都 50、竹縣 30 他連得）。</div>
                 </div>
               </div>
             </div>
@@ -568,6 +580,21 @@
         <h3 id="choiceTitle">重複印章怎麼換？</h3>
         <div class="qbody" id="choiceBody"></div>
         <div class="choice-list" id="choiceList"></div>
+      </div>
+    </div>
+
+    <!-- ============ CHURCH / BUILD MODAL ============ -->
+    <div class="overlay hidden" id="churchModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="churchTitle" tabindex="-1">
+        <div class="group-bar" id="churchGroupBar"><span id="churchGroupName"></span><span class="gb-cell" id="churchGroupCell"></span></div>
+        <div class="wait-hint hidden" id="churchWaitHint"></div>
+        <h3 id="churchTitle">要蓋造會所嗎？</h3>
+        <div class="qbody" id="churchBody"></div>
+        <div class="choice-list" id="churchSellList"></div>
+        <div class="btn-row">
+          <button type="button" id="buildBtn" class="btn-gold">蓋造會所</button>
+          <button type="button" id="skipBuildBtn" class="btn-wrong">先不蓋造，繼續答題</button>
+        </div>
       </div>
     </div>
 
@@ -636,17 +663,26 @@
         <div class="rules-body">
           <h4>勝利條件</h4>
           <ul>
-            <li>先集滿自己紀錄卡上全部收集目標的小組獲勝。目標依模式與小組數而定，開始畫面會顯示這一局的目標；小組越多，快速模式的目標越低，讓 6–8 組也能在一次聚會（約 60–90 分鐘）玩完。</li>
-            <li>如果選了「限時結算」，時間到（或按「立即結算」）就以印章完成度判定勝負：完成度最高者勝；相同時比他連得，再相同比寶物件數。</li>
-            <li>寶物與他連得都不影響勝負（限時結算同分時才比他連得與寶物）。集滿 6 種寶物會得到「恩賜滿滿」徽章，純展示。</li>
+            <li>先集滿自己紀錄卡上全部收集目標的小組獲勝。目標依模式與小組數而定，開始畫面會顯示這一局的目標；小組越多，快速模式的目標越低，讓 6–8 組也能在一次聚會（約 60–90 分鐘）玩完。蓋會所是輔助與互動，不能取代收集印章——只蓋會所不答題收集印章，還是贏不了。</li>
+            <li>如果選了「限時結算」，時間到（或按「立即結算」）就以印章完成度判定勝負：完成度最高者勝；相同時比總資產（他連得餘額＋會所蓋造成本全額），再相同比寶物件數。</li>
+            <li>寶物不影響勝負（限時結算同分時才比總資產與寶物）。集滿 6 種寶物會得到「恩賜滿滿」徽章，純展示。</li>
           </ul>
           <h4>回合流程</h4>
           <ul>
-            <li>開始時隨機抽籤決定先後，之後依序輪流。輪到的小組按「擲骰子」，棋子沿格子上的箭頭方向前進 1–6 格。棋盤共 44 格，起點是右下角的「伯特利」。</li>
-            <li>經過或停在「恩典與恩賜」格，抽一張寶物牌。停在該格不用答題，抽完寶物就結束回合。</li>
+            <li>開始時隨機抽籤決定先後，之後依序輪流。每組開局擁有 100 個他連得。輪到的小組按「擲骰子」，棋子沿格子上的箭頭方向前進 1–6 格。棋盤共 44 格，起點是右下角的「伯特利」。</li>
+            <li>經過或停在「伯特利」，領受 10 個他連得；停在伯特利再休息一回合（結束這一回合）。經過或停在「恩典與恩賜」格，抽一張寶物牌；停在該格不用答題，抽完寶物就結束回合。停在「陳弟兄家喝咖啡」可以再擲一次。</li>
             <li>停在聚會／特會格，抽一張問題卡，全組一起作答，由其他組判定是否答對（答題組不能判定自己的答案）。答對得到該類別 1 個印章；若該類別已經集滿，這枚重複印章可以換成一個尚未集滿類別的印章，或換成額外 3 個他連得。</li>
-            <li>停在「伯特利」休息一回合；停在「陳弟兄家喝咖啡」可以再擲一次。</li>
+            <li>停在召會格，先處理會所（見下「蓋造會所與奉獻款」），然後一樣抽問題卡作答：答對獲得他連得，但召會格不計印章，印章要在聚會／特會格收集。</li>
             <li>每回合可以「換一題」一次。判定答對／答錯後，短時間內判定組（或主持人）可以按「復原上一步」改判。</li>
+          </ul>
+          <h4>蓋造會所與奉獻款（大富翁玩法）</h4>
+          <ul>
+            <li>棋盤上有 17 個召會格：六都大召會——台北市召會、新北市召會（同一邊，中間隔 3 格）、桃園市召會、台中市召會、台南市召會、高雄市召會（同一邊，中間隔 3 格）；以及新竹縣 11 個召會——竹北市、新豐鄉、湖口鎮、新埔鎮、竹東鎮、芎林鄉、橫山鄉、關西鎮、寶山鄉、北埔鄉、峨眉鄉召會，平均分布在四邊。</li>
+            <li>停在還沒有人蓋造的召會格，輪到的小組可以選擇蓋造會所或放棄：六都會所蓋造成本 50 個他連得，竹縣會所 30 個；餘額不足不能蓋。蓋造後格子會顯示擁有者隊伍的顏色與組別編號，紀錄卡也會列出各組的會所。</li>
+            <li>停在其他組的會所，要自動支付奉獻款給蓋造者：六都會所 5 個他連得，竹縣會所 3 個，雙方餘額即時更新並寫入遊戲紀錄。停在自己的會所不用付費。</li>
+            <li>奉獻款付不出來時，只付全部餘額（餘額歸零），不會負債、不會淘汰，之後靠答題與經過伯特利慢慢補回來。建議蓋造時留一些他連得在手邊付奉獻款，不要一次花光。</li>
+            <li>現金不夠時，可以在自己回合開始（擲骰子前）從紀錄卡把會所賣回，拿回蓋造成本的一半（六都 25、竹縣 15 個他連得），該格恢復為無人蓋造。</li>
+            <li>限時結算時，會所以蓋造成本全額計入總資產，所以蓋會所不會讓資產縮水，只是把現金換成會所；奉獻款是額外收入。勝利條件仍是集滿印章。</li>
           </ul>
           <h4>問題卡與他連得</h4>
           <ul>
@@ -654,18 +690,18 @@
             <li>英翻中：卡面顯示英文單字、音標、詞性與級別（第 1 級最常用、數字越大越冷門），答題組說出中文意思，由其他組判定；中文答案只給判定組看。單字共 1000 個，來源是「一年七次特會英文綱要字彙」（依歷年一年七次特會英文綱要出現頻率排序，扣除國中字彙），中文譯詞用主恢復用語，例如 salvation＝救恩、economy＝經綸、fellowship＝交通。英翻中約佔抽題三成，1000 字洗牌後不重複抽取，抽完才重新洗牌。</li>
             <li>背誦經節的答案依<a href="https://recoveryversion.com.tw" target="_blank" rel="noopener noreferrer">網上聖經恢復本</a>的譯文與用詞；英翻中單字表可參考<a href="https://patmos-island.overcomer-jeffliu.workers.dev/conference-vocab/" target="_blank" rel="noopener noreferrer">一年七次特會英文綱要字彙</a>。</li>
             <li>比手畫腳：表演者按住「按住看題目」才看得到要比的詞，放開就隱藏，請其他人先閉眼。看好後按「開始計時 60 秒」，其他組才能判定；時間到可以重新計時。只能比手畫腳、不能出聲，全組猜中由其他組判定答對。</li>
-            <li>每次答對另外獲得他連得，累積為屬靈財產：一般題目隨機獲得 1 或 2 個，只有「背誦經節」隨機獲得 1、2 或 5 個。累積跨過 10 的倍數（10、20、30…）時會跳出獎勵畫面慶祝。</li>
+            <li>每次答對另外獲得他連得：一般題目隨機獲得 1 或 2 個，只有「背誦經節」隨機獲得 1、2 或 5 個，加入餘額可用來蓋會所。獎勵畫面以「答題累積獲得」的他連得計算（不含開局 100 個、經過伯特利的 10 個與奉獻款收入）：答題累積每跨過 10 的倍數（10、20、30…）就跳出獎勵畫面慶祝，蓋會所花掉他連得不會重複領獎。</li>
           </ul>
           <h4>棋盤與寶物</h4>
           <ul>
-            <li>收集類別共七種：主日聚會、禱告聚會、小排聚會、初信造就特會、基礎成全特會、竹苗地區相調、新春華語特會。「恩典與恩賜」「陳弟兄家喝咖啡」「伯特利」不計入收集。</li>
-            <li>完整模式目標：主日 12、禱告 6、小排 6、四種特會各 1。快速模式依小組數縮放：2–3 組主日 6／禱告 3／小排 3；4–5 組主日 5／禱告 2／小排 2；6 組主日 4／禱告 2／小排 2；7–8 組主日 3／禱告 1／小排 1；特會都是各 1。</li>
+            <li>收集類別共七種：主日聚會（5 格）、禱告聚會（4 格）、小排聚會（4 格）、初信造就特會、基礎成全特會、竹苗地區相調、新春華語特會（各 2 格），共 21 格。17 個召會格、3 個「恩典與恩賜」、2 個「陳弟兄家喝咖啡」與「伯特利」不計入收集（召會格答對只得他連得）。</li>
+            <li>因為印章格變少，目標也同步調低，遊戲長度與改版前差不多。完整模式目標：主日 6、禱告 3、小排 3、四種特會各 1（共 16 個）。快速模式依小組數縮放：2–3 組主日 3／禱告 2／小排 2（共 11 個）；4–5 組主日 3／禱告 1／小排 1（共 9 個）；6 組主日 2／禱告 1／小排 1（共 8 個）；7–8 組主日 1／禱告 1／小排 1（共 7 個）；特會都是各 1。</li>
             <li>寶物牌共 9 張：兒童詩歌 ×2、大本詩歌 ×2、小本詩歌 ×2、新約聖經 ×1、舊約聖經 ×1、晨興聖言 ×1。抽完後會把棄牌洗回牌堆繼續抽。</li>
           </ul>
           <h4>多人連線模式</h4>
           <ul>
             <li>主持人選「建立多人房間」，填自己隊伍的名稱並選小組數，會得到 6 位數字房間代碼與加入連結（可做 QR Code），並自動加入第一組。各小組用自己的裝置打開遊戲，選「加入房間」輸入代碼，填自己的隊伍名稱（最多 12 字，可加小組宣告）再選組別；隊名不能與其他隊伍重複。等待室與遊戲中都可以修改自己隊名，會即時同步到所有裝置的等待室、棋盤、紀錄卡、回合提示與遊戲紀錄。</li>
-            <li>所有裝置即時同步棋盤、印章、他連得、寶物與紀錄。只有輪到的那一組的裝置能擲骰、換一題、抽寶物確認、換印章與領獎勵；答對／答錯由其他已加入組別的裝置判定（任一組，先按先算），答題組不能自判，觀戰裝置不能判定。比手畫腳的題目只有輪到組的裝置按住才看得到，判定裝置只看到判定介面與計時狀態。</li>
+            <li>所有裝置即時同步棋盤、印章、他連得餘額、會所擁有權、寶物與紀錄。只有輪到的那一組的裝置能擲骰、決定蓋不蓋會所、賣回會所、換一題、抽寶物確認、換印章與領獎勵；答對／答錯由其他已加入組別的裝置判定（任一組，先按先算），答題組不能自判，觀戰裝置不能判定。比手畫腳的題目只有輪到組的裝置按住才看得到，判定裝置只看到判定介面與計時狀態。多人玩時請所有裝置都重新整理成最新版再加入房間，舊版裝置不認識召會格與會所。</li>
             <li>主持人裝置可以開始遊戲、重新開始（回到等待畫面）、立即結算，以及在某組裝置卡住時跳過該回合或釋放該組的裝置綁定。還沒人加入的組別由主持人裝置代為操作（顯示預設組名）；若其他組都未加入或離線，主持人裝置可代為判定，避免遊戲卡住，畫面會註明「主持人代判定」。</li>
             <li>裝置重新整理或斷線後，重新打開遊戲會自動回到同一間房間、同一個組別；主持人裝置斷線不影響其他人繼續遊戲。多人模式需要網路，現場網路不穩時建議改用單機模式。</li>
           </ul>
@@ -686,12 +722,29 @@
     <script>
     "use strict";
     /* ================= DATA (題庫與棋盤，沿用原版) ================= */
+    /* 棋盤 44 格（四邊各 11 格，含轉角）：伯特利起點＋三個轉角恩典與恩賜。
+       六都召會：台南（4）與高雄（8）同在底邊、中間隔 3 格；台中（17）左邊；
+       桃園（26）上邊；台北（35）與新北（39）同在右邊、中間隔 3 格。
+       竹縣 11 召會平均分布四邊（底 3、左 3、上 3、右 2）。
+       聚會／特會印章格共 21 格（主日 5、禱告 4、小排 4、四種特會各 2），
+       咖啡 2 格；召會格答對只得他連得、不計印章。 */
     var BOARD = [
-      "伯特利","小排聚會","禱告聚會","小排聚會","恩典與恩賜","初信造就特會","禱告聚會","初信造就特會","初信造就特會","一個月的主日聚會","一個月的主日聚會",
-      "恩典與恩賜","小排聚會","禱告聚會","小排聚會","基礎成全特會","基礎成全特會","禱告聚會","基礎成全特會","一個月的主日聚會","一個月的主日聚會","一個月的主日聚會",
-      "恩典與恩賜","小排聚會","禱告聚會","小排聚會","竹苗地區相調","禱告聚會","竹苗地區相調","陳弟兄家喝咖啡","一個月的主日聚會","一個月的主日聚會","一個月的主日聚會",
-      "恩典與恩賜","小排聚會","禱告聚會","小排聚會","新春華語特會","禱告聚會","新春華語特會","陳弟兄家喝咖啡","恩典與恩賜","一個月的主日聚會","一個月的主日聚會"
+      "伯特利","小排聚會","竹北市召會","一個月的主日聚會","台南市召會","禱告聚會","新豐鄉召會","一個月的主日聚會","高雄市召會","初信造就特會","湖口鎮召會",
+      "恩典與恩賜","小排聚會","新埔鎮召會","禱告聚會","竹東鎮召會","一個月的主日聚會","台中市召會","陳弟兄家喝咖啡","基礎成全特會","芎林鄉召會","竹苗地區相調",
+      "恩典與恩賜","禱告聚會","橫山鄉召會","一個月的主日聚會","桃園市召會","新春華語特會","小排聚會","關西鎮召會","初信造就特會","寶山鄉召會","基礎成全特會",
+      "恩典與恩賜","一個月的主日聚會","台北市召會","禱告聚會","北埔鄉召會","新春華語特會","新北市召會","陳弟兄家喝咖啡","峨眉鄉召會","竹苗地區相調","小排聚會"
     ];
+    var CHURCH_BIG = ["台北市召會","新北市召會","桃園市召會","台中市召會","台南市召會","高雄市召會"];
+    var CHURCH_SMALL = ["竹北市召會","新豐鄉召會","湖口鎮召會","新埔鎮召會","竹東鎮召會","芎林鄉召會",
+      "橫山鄉召會","關西鎮召會","寶山鄉召會","北埔鄉召會","峨眉鄉召會"];
+    /* 召會格資訊（依格號）：big=六都（蓋 50、奉獻 5），small=竹縣（蓋 30、奉獻 3） */
+    var CHURCH_INFO = {};
+    BOARD.forEach(function (name, idx) {
+      if (CHURCH_BIG.indexOf(name) >= 0) CHURCH_INFO[idx] = { name: name, big: true, cost: 50, rent: 5 };
+      else if (CHURCH_SMALL.indexOf(name) >= 0) CHURCH_INFO[idx] = { name: name, big: false, cost: 30, rent: 3 };
+    });
+    var START_TALENTS = 100; /* 每組開局他連得 */
+    var BETHEL_BONUS = 10;   /* 經過或停在伯特利領受 */
     var QA = [
       ["新約聖經共有幾卷書？","27 卷"],
       ["舊約聖經共有幾卷書？","39 卷"],
@@ -1060,6 +1113,12 @@
       "新春華語特會": { cls: "t-newy",   short: "新春", key: "newy" },
       "陳弟兄家喝咖啡": { cls: "t-coffee", short: "咖啡", small: true, key: null }
     };
+    CHURCH_BIG.concat(CHURCH_SMALL).forEach(function (name) {
+      TYPE_INFO[name] = {
+        cls: CHURCH_BIG.indexOf(name) >= 0 ? "t-church-big" : "t-church-small",
+        short: name.slice(0, 3) + "\n召會", small: true, key: null
+      };
+    });
     var CATS = [
       { key: "lord",  label: "主日聚會", shortLabel: "主日聚會" },
       { key: "pray",  label: "禱告聚會", shortLabel: "禱告聚會" },
@@ -1076,7 +1135,7 @@
     var PLAYER_COLORS = ["#c0392b","#2c6fad","#2e7d46","#b96f0e","#7447ad","#b8437d","#0e7c74","#66563c"];
     var DEFAULT_NAMES = ["第一組","第二組","第三組","第四組","第五組","第六組","第七組","第八組"];
     var QTYPE_LABEL = { qa: ["問答題", "qt-qa"], sing: ["唱詩歌", "qt-sing"], verse: ["背經節", "qt-verse"], act: ["比手畫腳", "qt-act"], vocab: ["英翻中", "qt-vocab"] };
-    var PHASES = ["awaitRoll", "moving", "treasure", "question", "stampChoice", "reward", "gameOver"];
+    var PHASES = ["awaitRoll", "moving", "treasure", "churchChoice", "question", "stampChoice", "reward", "gameOver"];
     var SAVE_KEY = "spiritual-monopoly-save-v1";
     var NET_SESSION_KEY = "spiritual-monopoly-net-v1";
     var DEVICE_KEY = "spiritual-monopoly-device-v1";
@@ -1093,13 +1152,15 @@
     };
     var FIREBASE_SDK_VERSION = "13.5.1";
 
-    /* 快速模式依小組數縮放：組數越多，每組目標越低，一次聚會玩得完 */
+    /* 印章目標（召會格改版後重新平衡）：印章格由 35 格減為 21 格（召會格答對
+       只得他連得），目標同步調低，經模擬（答對率 50–90%、多種蓋造策略）驗證
+       遊戲長度與改版前相近。快速模式依小組數縮放，組數越多目標越低。 */
     function computeTargets(mode, count) {
-      if (mode === "full") return { lord: 12, pray: 6, small: 6, newb: 1, basic: 1, blend: 1, newy: 1 };
-      if (count <= 3) return { lord: 6, pray: 3, small: 3, newb: 1, basic: 1, blend: 1, newy: 1 };
-      if (count <= 5) return { lord: 5, pray: 2, small: 2, newb: 1, basic: 1, blend: 1, newy: 1 };
-      if (count === 6) return { lord: 4, pray: 2, small: 2, newb: 1, basic: 1, blend: 1, newy: 1 };
-      return { lord: 3, pray: 1, small: 1, newb: 1, basic: 1, blend: 1, newy: 1 };
+      if (mode === "full") return { lord: 6, pray: 3, small: 3, newb: 1, basic: 1, blend: 1, newy: 1 };
+      if (count <= 3) return { lord: 3, pray: 2, small: 2, newb: 1, basic: 1, blend: 1, newy: 1 };
+      if (count <= 5) return { lord: 3, pray: 1, small: 1, newb: 1, basic: 1, blend: 1, newy: 1 };
+      if (count === 6) return { lord: 2, pray: 1, small: 1, newb: 1, basic: 1, blend: 1, newy: 1 };
+      return { lord: 1, pray: 1, small: 1, newb: 1, basic: 1, blend: 1, newy: 1 };
     }
     function targetTotal(t) { return CATS.reduce(function (s, c) { return s + t[c.key]; }, 0); }
     function targetSummaryText(mode, count) {
@@ -1137,7 +1198,7 @@
       deviceId: null, db: null, roomRef: null, connectedRef: null, room: null,
       fbReady: false, fbFailed: false, fbLoading: false,
       writeSeq: 0, undoData: null, winnerShownKey: null,
-      lastCardKey: null, lastChoiceKey: null, lastTreasureKey: null, lastRewardKey: null,
+      lastCardKey: null, lastChoiceKey: null, lastTreasureKey: null, lastRewardKey: null, lastChurchKey: null,
       joinCache: null, applyingRemote: false, writeErrorAt: 0, lobbyTeamKey: null,
       invalidSince: 0, invalidTimer: null, invalidToasted: false
     };
@@ -1206,6 +1267,13 @@
       if (!d || typeof d !== "object") return null;
       if (!Array.isArray(d.players) || d.players.length < 2 || d.players.length > 8) return null;
       if (PHASES.indexOf(d.phase) < 0) return null;
+      /* 舊版（version<3，沒有召會格／會所）存檔與房間遷移：棋盤已改，印章目標
+         依新格數重算；原他連得視為答題累積獲得，餘額再加開局 100，讓進行中的
+         遊戲也能蓋會所，不會一改版就沒錢。只遷移一次（version 改為 3）。 */
+      var isOldVersion = d.version !== 3;
+      if (isOldVersion) {
+        d.targets = computeTargets(d.mode === "full" ? "full" : "quick", d.players.length);
+      }
       if (!isNum(d.current) || d.current < 0 || d.current >= d.players.length) return null;
       if (!d.targets || typeof d.targets !== "object") return null;
       for (var i = 0; i < CATS.length; i++) {
@@ -1221,9 +1289,24 @@
           pl.stamps[CATS[c].key] = Math.min(pl.stamps[CATS[c].key], d.targets[CATS[c].key]);
         }
         if (!isNum(pl.talents) || pl.talents < 0) return null;
+        if (!isNum(pl.talentsEarned) || pl.talentsEarned < 0) {
+          if (isOldVersion) { pl.talentsEarned = pl.talents; pl.talents += START_TALENTS; }
+          else pl.talentsEarned = 0;
+        }
         if (!Array.isArray(pl.treasures)) return null;
         if (typeof pl.motto !== "string") pl.motto = "";
       }
+      /* 會所擁有權：{格號: 組別編號}。Firebase 可能把數字鍵物件回傳成陣列，
+         兩種形狀都接受並保留格號；非召會格或組別不存在的紀錄直接丟棄。 */
+      var halls = {};
+      if (d.halls && typeof d.halls === "object") {
+        Object.keys(d.halls).forEach(function (k) {
+          var idx = parseInt(k, 10), owner = d.halls[k];
+          if (CHURCH_INFO[idx] && isNum(owner) && owner >= 0 && owner < d.players.length &&
+              Math.floor(owner) === owner) halls[idx] = owner;
+        });
+      }
+      d.halls = halls;
       if (!Array.isArray(d.questionDeck) || !Array.isArray(d.treasureDeck) || !Array.isArray(d.treasureDiscard)) return null;
       /* 英翻中牌堆狀態（舊存檔／舊房間沒有這些欄位時補預設值，遊戲照常進行） */
       if (!isNum(d.vocabSeed)) d.vocabSeed = 20261219;
@@ -1247,6 +1330,8 @@
           (!d.currentTreasure || typeof d.currentTreasure.name !== "string" || !d.currentTreasure.name ||
            !isNum(d.currentTreasure.playerIdx) || d.currentTreasure.playerIdx < 0 ||
            d.currentTreasure.playerIdx >= d.players.length)) return null;
+      if (d.phase === "churchChoice" &&
+          (!d.pendingChurch || !CHURCH_INFO[d.pendingChurch.idx])) return null;
       if (d.phase === "stampChoice" &&
           (!d.pendingChoice || !CAT_LABEL[d.pendingChoice.cellKey] ||
            !isNum(d.pendingChoice.gain) || d.pendingChoice.gain < 1)) return null;
@@ -1262,16 +1347,14 @@
       if (!isNum(d.timeLimitMin)) d.timeLimitMin = 0;
       if (!(d.endsAt === null || isNum(d.endsAt))) d.endsAt = null;
       if (!isNum(d.lastDice) || d.lastDice < 1 || d.lastDice > 6) d.lastDice = 6;
-      d.version = 2;
+      d.version = 3;
       return d;
     }
     /* 舊版（v1）存檔遷移：盡量原步恢復，不讓進行中的遊戲消失 */
     function migrateV1(d) {
       if (!d || !Array.isArray(d.players) || !d.players.length) return null;
       var mode = d.mode === "full" ? "full" : "quick";
-      var targets = mode === "full"
-        ? { lord: 12, pray: 6, small: 6, newb: 1, basic: 1, blend: 1, newy: 1 }
-        : { lord: 6, pray: 3, small: 3, newb: 1, basic: 1, blend: 1, newy: 1 };
+      var targets = computeTargets(mode, Math.max(2, Math.min(8, d.players.length)));
       var phase = "awaitRoll";
       if (d.gameOver) phase = "gameOver";
       else if (d.currentCard) phase = "question";
@@ -1292,6 +1375,7 @@
         landingIdx: d.players[d.current || 0] ? d.players[d.current || 0].pos : 0,
         swapUsed: false, actStarted: false, actStartedAt: null,
         currentTreasure: null, pendingChoice: null, pendingReward: null,
+        halls: {}, pendingChurch: null,
         lastDice: d.lastDice || 6, statusText: "", winner: null, winnerSeen: true
       };
       if (phase === "gameOver") {
@@ -1308,7 +1392,9 @@
       var data;
       try { data = JSON.parse(raw); } catch (e) { return { corrupt: true }; }
       if (!data || typeof data !== "object") return { corrupt: true };
-      var state = data.version === 2 ? validateState(data) : migrateV1(data);
+      /* version 2（改版前）與 3（召會格版）都走 validateState，舊版在裡面遷移；
+         只有更早的 v1 存檔才走 migrateV1 */
+      var state = (data.version === 2 || data.version === 3) ? validateState(data) : migrateV1(data);
       return state ? { state: state } : { corrupt: true };
     }
 
@@ -1336,7 +1422,7 @@
       }
     }
     function closeAllModals() {
-      ["questionModal", "choiceModal", "treasureModal", "rewardModal", "winnerModal", "confirmModal", "rulesModal"]
+      ["questionModal", "choiceModal", "churchModal", "treasureModal", "rewardModal", "winnerModal", "confirmModal", "rulesModal"]
         .forEach(function (id) { $(id).classList.add("hidden"); });
       modalStack = [];
     }
@@ -1458,7 +1544,7 @@
       $("modeQuick").setAttribute("aria-pressed", setupMode === "quick");
       $("modeFull").setAttribute("aria-pressed", setupMode === "full");
       $("timeDesc").textContent = setupTimeLimit
-        ? "時間到時，這一回合結束後就以印章完成度判定勝負（同分比他連得、再比寶物）。"
+        ? "時間到時，這一回合結束後就以印章完成度判定勝負（同分比總資產：他連得餘額＋會所價值，再比寶物）。"
         : "不設時間，玩到有小組集滿全部目標為止；中途也可以按「立即結算」。";
     }
     $("modeQuick").addEventListener("click", function () { setupMode = "quick"; updateSetupDesc(); });
@@ -1483,17 +1569,29 @@
         d.id = "cell" + i;
         d.style.gridRow = pos.row;
         d.style.gridColumn = pos.col;
-        d.title = BOARD[i] + (i === 0 ? "（起點）" : "");
+        var ci = CHURCH_INFO[i];
+        d.title = BOARD[i] + (i === 0 ? "（起點，經過或停在領受 " + BETHEL_BONUS + " 個他連得）" : "") +
+          (ci ? "（" + (ci.big ? "六都" : "竹縣") + "召會：蓋造會所 " + ci.cost +
+            " 個他連得，停在他人會所付奉獻款 " + ci.rent + " 個）" : "");
         d.innerHTML = '<span class="arrow" aria-hidden="true">' + pos.arrow + '</span>'
+          + '<span class="owner hidden" aria-hidden="true"></span>'
           + '<span class="clabel">' + esc(info.short).replace(/\n/g, "<br>") + '</span>'
           + '<span class="pawns"></span>';
         board.appendChild(d);
       }
-      var lh = "";
-      Object.keys(TYPE_INFO).forEach(function (name) {
-        lh += '<span><i class="' + TYPE_INFO[name].cls + '" style="border:1px solid rgba(0,0,0,.2);"></i>' + esc(name) + '</span>';
-      });
-      $("legend").innerHTML = lh;
+      var legendItems = [
+        ["t-bethel", "伯特利（起點，經過領受 " + BETHEL_BONUS + " 他連得）"],
+        ["t-grace", "恩典與恩賜（抽寶物）"],
+        ["t-church-big", "六都召會（蓋會所 50・奉獻 5）"],
+        ["t-church-small", "竹縣召會（蓋會所 30・奉獻 3）"],
+        ["t-lord", "主日聚會"], ["t-pray", "禱告聚會"], ["t-small", "小排聚會"],
+        ["t-newb", "初信造就特會"], ["t-basic", "基礎成全特會"],
+        ["t-blend", "竹苗地區相調"], ["t-newy", "新春華語特會"],
+        ["t-coffee", "陳弟兄家喝咖啡（再擲一次）"]
+      ];
+      $("legend").innerHTML = legendItems.map(function (it) {
+        return '<span><i class="' + it[0] + '" style="border:1px solid rgba(0,0,0,.2);"></i>' + esc(it[1]) + '</span>';
+      }).join("") + '<span>召會格左上角圓圈＝會所擁有者組別</span>';
     }
     function renderPawns() {
       if (!S) return;
@@ -1502,7 +1600,23 @@
         (byCell[p.pos] = byCell[p.pos] || []).push(idx);
       });
       for (var i = 0; i < 44; i++) {
-        var holder = $("cell" + i).querySelector(".pawns");
+        var cellEl = $("cell" + i);
+        var ownerEl = cellEl.querySelector(".owner");
+        var owner = S.halls ? S.halls[i] : undefined;
+        if (ownerEl) {
+          if (owner !== undefined && owner !== null && S.players[owner]) {
+            ownerEl.classList.remove("hidden");
+            ownerEl.textContent = owner + 1;
+            ownerEl.style.background = PLAYER_COLORS[owner];
+            ownerEl.title = BOARD[i] + "會所：" + S.players[owner].name;
+            cellEl.style.boxShadow = "inset 0 0 0 3px " + PLAYER_COLORS[owner];
+          } else {
+            ownerEl.classList.add("hidden");
+            ownerEl.textContent = "";
+            cellEl.style.boxShadow = "";
+          }
+        }
+        var holder = cellEl.querySelector(".pawns");
         var here = byCell[i] || [];
         holder.className = "pawns" + (here.length > 4 ? " many" : "");
         holder.innerHTML = here.map(function (idx) {
@@ -1526,14 +1640,27 @@
       return CATS.reduce(function (s, c) { return s + Math.min(p.stamps[c.key], S.targets[c.key]); }, 0);
     }
     function progressRatio(p) { return stampsDone(p) / targetTotal(S.targets); }
+    /* 某組擁有的會所格號（依格號排序）與總價值（蓋造成本全額） */
+    function hallsOf(idx) {
+      if (!S || !S.halls) return [];
+      return Object.keys(S.halls).map(Number)
+        .filter(function (cell) { return S.halls[cell] === idx; })
+        .sort(function (a, b) { return a - b; });
+    }
+    function hallValueOf(idx) {
+      return hallsOf(idx).reduce(function (sum, cell) { return sum + CHURCH_INFO[cell].cost; }, 0);
+    }
+    function assetsOf(idx) { return S.players[idx].talents + hallValueOf(idx); }
     function renderSummary() {
       if (!S) return;
       var total = targetTotal(S.targets);
       $("summary").innerHTML = S.players.map(function (p, idx) {
         var done = stampsDone(p);
+        var hallCount = hallsOf(idx).length;
         return '<span class="chip' + (idx === S.current && S.phase !== "gameOver" ? " current" : "") + '">'
           + '<span class="dot" style="background:' + PLAYER_COLORS[idx] + '"></span>'
-          + esc(p.name) + ' <span class="pct">' + done + '/' + total + '・' + Math.round(done / total * 100) + '%</span></span>';
+          + esc(p.name) + ' <span class="pct">印章 ' + done + '/' + total + '・' + Math.round(done / total * 100) +
+          '%・他連得 ' + p.talents + (hallCount ? '・會所 ' + hallCount : '') + '</span></span>';
       }).join("");
     }
     function renderPanels() {
@@ -1555,20 +1682,30 @@
           html += '<div class="prog-row' + (have >= target ? " full" : "") + '"><span class="lbl">' + c.shortLabel + '</span>'
             + '<span class="bar"><i style="width:' + pct + '%"></i></span><span class="cnt">' + have + '/' + target + '</span></div>';
         });
-        var tmod = p.talents % 10;
-        var tFill = p.talents === 0 ? 0 : (tmod === 0 ? 10 : tmod);
-        var nextMilestone = (Math.floor(p.talents / 10) + 1) * 10;
-        var tNextText;
-        if (p.talents > 0 && tmod === 0) {
-          tNextText = "已達 " + p.talents + " 個，獎勵已領取；再 10 個到下一個獎勵（" + nextMilestone + "）";
-        } else {
-          tNextText = "再 " + (nextMilestone - p.talents) + " 個到獎勵（" + nextMilestone + "）";
-        }
+        /* 餘額（可花用）與答題累積獲得（獎勵門檻）分開顯示，避免花錢後重複領獎 */
+        var earned = p.talentsEarned || 0;
+        var tmod = earned % 10;
+        var tFill = earned === 0 ? 0 : (tmod === 0 ? 10 : tmod);
+        var nextMilestone = (Math.floor(earned / 10) + 1) * 10;
+        var tNextText = "答題累積 " + earned + " 個，再 " + (nextMilestone - earned) +
+          " 個到獎勵（" + nextMilestone + "）";
+        var myHalls = hallsOf(idx);
+        var canSell = idx === S.current && canOperate() &&
+          (S.phase === "awaitRoll" || S.phase === "churchChoice");
         html += '</div>'
-          + '<div class="talent-row"><span class="talent-label">他連得（屬靈財產）</span>'
-          + '<span class="bar"><i style="width:' + (tFill * 10) + '%"></i></span>'
+          + '<div class="talent-row"><span class="talent-label">他連得餘額</span>'
           + '<span class="cnt">' + p.talents + ' 個</span>'
+          + '<span class="bar"><i style="width:' + (tFill * 10) + '%"></i></span>'
           + '<span class="talent-next">' + tNextText + '</span></div>'
+          + '<div class="hall-row"><span class="hall-label">會所</span>'
+          + (myHalls.length ? myHalls.map(function (cell) {
+              return '<span class="hitem">' + esc(BOARD[cell]) + '</span>'
+                + (canSell ? '<button type="button" class="sell-btn" data-sell="' + cell +
+                    '">賣回 +' + (CHURCH_INFO[cell].cost / 2) + '</button>' : '');
+            }).join("")
+            : '<span class="none">尚無會所（停在召會格可蓋造）</span>')
+          + (myHalls.length ? '<span class="none">總資產 ' + assetsOf(idx) + '（餘額＋會所價值）</span>' : '')
+          + '</div>'
           + '<div class="treasures">寶物：'
           + (p.treasures.length ? p.treasures.map(function (t) { return '<span class="titem">' + esc(t) + '</span>'; }).join("") : '<span class="none">尚無寶物</span>')
           + '</div></div>';
@@ -1576,6 +1713,34 @@
       $("playerPanels").innerHTML = html;
       renderSummary();
     }
+    /* 賣回會所（半價）：只有輪到的小組在擲骰前／蓋造抉擇時能賣自己的會所 */
+    function sellHall(cell) {
+      if (!S || !CHURCH_INFO[cell] || !S.halls || S.halls[cell] !== S.current) return;
+      if (!canOperate() || (S.phase !== "awaitRoll" && S.phase !== "churchChoice")) return;
+      var p = cur();
+      var back = CHURCH_INFO[cell].cost / 2;
+      delete S.halls[cell];
+      p.talents += back;
+      log(p.name + " 把「" + BOARD[cell] + "」會所賣回，拿回 " + back +
+        " 個他連得（餘額 " + p.talents + " 個），該格恢復為無人蓋造");
+      setStatus(p.name + " 賣回「" + BOARD[cell] + "」會所，+" + back + " 個他連得");
+      toast(p.name + " 賣回會所，+" + back + " 個他連得");
+      renderPawns();
+      renderPanels();
+      saveGame();
+      if (S.phase === "churchChoice" && S.pendingChurch) renderChurchModal();
+    }
+    function askSellHall(cell) {
+      if (!S || !CHURCH_INFO[cell]) return;
+      askConfirm("賣回「" + BOARD[cell] + "」會所？",
+        "賣回拿回蓋造成本的一半（" + (CHURCH_INFO[cell].cost / 2) +
+        " 個他連得），之後其他組停在這一格就不用付奉獻款，別人也可以重新蓋造。",
+        "確定賣回", function () { sellHall(cell); });
+    }
+    $("playerPanels").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-sell]") : null;
+      if (btn) askSellHall(parseInt(btn.getAttribute("data-sell"), 10));
+    });
     function renderLog() {
       if (!S) return;
       $("log").innerHTML = S.logEntries.map(function (e) {
@@ -1707,11 +1872,12 @@
         var motto = (g.motto || "").trim().slice(0, 24);
         var stamps = {};
         CATS.forEach(function (c) { stamps[c.key] = 0; });
-        players.push({ name: name, motto: motto, pos: 0, stamps: stamps, treasures: [], talents: 0 });
+        players.push({ name: name, motto: motto, pos: 0, stamps: stamps, treasures: [],
+          talents: START_TALENTS, talentsEarned: 0 });
       }
       var first = Math.floor(Math.random() * cfg.count);
       return {
-        version: 2, mode: cfg.mode, playerCount: cfg.count, players: players,
+        version: 3, mode: cfg.mode, playerCount: cfg.count, players: players,
         current: first, phase: "awaitRoll",
         targets: computeTargets(cfg.mode, cfg.count),
         timeLimitMin: cfg.timeLimitMin || 0,
@@ -1725,6 +1891,7 @@
         currentCard: null, landingIdx: 0, swapUsed: false,
         actStarted: false, actStartedAt: null,
         currentTreasure: null, pendingChoice: null, pendingReward: null,
+        halls: {}, pendingChurch: null,
         lastDice: 6, statusText: "", winner: null, winnerSeen: false, actionId: null
       };
     }
@@ -1760,7 +1927,8 @@
       setStatus("抽籤決定由 " + players[first].name + " 先開始，請擲骰子");
       log("遊戲開始（" + (cfg.mode === "quick" ? "快速模式" : "完整模式") + "，" + cfg.count + " 組" +
         (cfg.timeLimitMin ? "，限時 " + cfg.timeLimitMin + " 分鐘" : "") + "），目標：" +
-        targetSummaryText(cfg.mode, cfg.count) + "。抽籤決定由 " + players[first].name + " 先開始，從伯特利出發！");
+        targetSummaryText(cfg.mode, cfg.count) + "。每組開局 " + START_TALENTS +
+        " 個他連得，抽籤決定由 " + players[first].name + " 先開始，從伯特利出發！");
       renderAll();
       saveGame();
       startClock();
@@ -1811,14 +1979,14 @@
         return;
       }
       askConfirm("確定要重新開始嗎？",
-        "這一局的進度（棋子位置、印章、寶物、他連得與紀錄）會全部清除，回到設定畫面。小組名稱、模式與限時設定會保留。",
+        "這一局的進度（棋子位置、印章、寶物、他連得、會所與紀錄）會全部清除，回到設定畫面。小組名稱、模式與限時設定會保留。",
         "確定重新開始", restartToSetup);
     });
     $("settleBtn").addEventListener("click", function () {
       if (!S || S.phase !== "awaitRoll" || rolling) return;
       if (isNet() && !NET.isHost) return;
       askConfirm("現在就結算嗎？",
-        "會立刻以目前的印章完成度判定勝負（同分比他連得、再比寶物件數），這一局就此結束。",
+        "會立刻以目前的印章完成度判定勝負（同分比總資產：他連得餘額＋會所價值，再比寶物件數），這一局就此結束。",
         "確定結算", function () { settleGame("manual"); });
     });
 
@@ -1914,6 +2082,13 @@
           p.pos = (p.pos + 1) % 44;
           S.stepsLeft--;
           if (BOARD[p.pos] === "恩典與恩賜") S.pendingTreasureCount++;
+          if (p.pos === 0) {
+            /* 經過或停在伯特利領受 10 個他連得（大富翁過起點），避免現金太緊蓋不到會所 */
+            p.talents += BETHEL_BONUS;
+            log(p.name + (S.stepsLeft === 0 ? " 停在" : " 經過") + "伯特利，領受 " +
+              BETHEL_BONUS + " 個他連得（餘額 " + p.talents + " 個）");
+            renderPanels();
+          }
           renderPawns();
           saveGame(); /* 每一步都存檔，移動途中關閉也能接著走 */
         }
@@ -1974,6 +2149,20 @@
          resolveNext 進入下一步（抽寶物／答題／換人）時會把完整狀態一次存好。 */
       resolveNext();
     });
+    function startQuestion(idx) {
+      var p = cur();
+      S.landingIdx = idx;
+      S.currentCard = drawQuestion();
+      S.swapUsed = false;
+      S.actStarted = false;
+      S.actStartedAt = null;
+      S.phase = "question";
+      setStatus(p.name + " 停在「" + BOARD[idx] + "」，請回答問題卡");
+      updateTurnUI();
+      saveGame();
+      renderQuestion();
+      openModal("questionModal");
+    }
     function resolveLanding(idx) {
       var p = cur();
       var name = BOARD[idx];
@@ -1989,21 +2178,132 @@
         log(p.name + " 停在「陳弟兄家喝咖啡」，再擲一次");
         toast("☕ " + p.name + "：喝杯咖啡，再擲一次！");
         enterAwaitRoll(p.name + " 到陳弟兄家喝咖啡，休息一下，再擲一次！");
+      } else if (CHURCH_INFO[idx]) {
+        resolveChurchLanding(idx);
       } else {
-        S.landingIdx = idx;
-        S.currentCard = drawQuestion();
-        S.swapUsed = false;
-        S.actStarted = false;
-        S.actStartedAt = null;
-        S.phase = "question";
         log(p.name + " 停在「" + name + "」，抽問題卡");
-        setStatus(p.name + " 停在「" + name + "」，請回答問題卡");
-        updateTurnUI();
-        saveGame();
-        renderQuestion();
-        openModal("questionModal");
+        startQuestion(idx);
       }
     }
+    /* 停在召會格：未蓋造→輪到組決定蓋不蓋；他人會所→自動付奉獻款；
+       自己會所→不付費。處理完都接著抽問題卡（答對得他連得、不計印章）。 */
+    function resolveChurchLanding(idx) {
+      var p = cur();
+      var info = CHURCH_INFO[idx];
+      if (!S.halls) S.halls = {};
+      var owner = S.halls[idx];
+      if (owner === undefined || owner === null) {
+        S.pendingChurch = { idx: idx };
+        S.phase = "churchChoice";
+        log(p.name + " 停在「" + info.name + "」，還沒有人蓋造會所，正在決定要不要蓋造（成本 " +
+          info.cost + " 個他連得）");
+        setStatus(p.name + " 停在「" + info.name + "」，決定要不要蓋造會所");
+        updateTurnUI();
+        saveGame();
+        renderChurchModal();
+        openModal("churchModal");
+        return;
+      }
+      if (owner === S.current) {
+        log(p.name + " 停在自己蓋造的「" + info.name + "」會所，不用付奉獻款，抽問題卡");
+        toast(p.name + " 回到自己的「" + info.name + "」會所");
+        startQuestion(idx);
+        return;
+      }
+      var ownerPlayer = S.players[owner];
+      var pay = Math.min(p.talents, info.rent);
+      p.talents -= pay;
+      ownerPlayer.talents += pay;
+      if (pay < info.rent) {
+        log(p.name + " 停在 " + ownerPlayer.name + " 的「" + info.name + "」會所，應付奉獻款 " +
+          info.rent + " 個他連得，但餘額不足，只付 " + pay + " 個，餘額歸零（不淘汰、不負債）；" +
+          ownerPlayer.name + " 餘額 " + ownerPlayer.talents + " 個。接著抽問題卡");
+        toast(p.name + " 奉獻款不足，只付 " + pay + " 個他連得，餘額歸零（不淘汰）");
+      } else {
+        log(p.name + " 停在 " + ownerPlayer.name + " 的「" + info.name + "」會所，支付奉獻款 " +
+          pay + " 個他連得給 " + ownerPlayer.name + "（" + p.name + " 餘額 " + p.talents +
+          " 個、" + ownerPlayer.name + " 餘額 " + ownerPlayer.talents + " 個），抽問題卡");
+        toast(p.name + " 付奉獻款 " + pay + " 個他連得給 " + ownerPlayer.name);
+      }
+      renderPanels();
+      startQuestion(idx);
+    }
+    function renderChurchModal() {
+      var pc = S.pendingChurch;
+      if (!pc || !CHURCH_INFO[pc.idx]) return;
+      var info = CHURCH_INFO[pc.idx];
+      var p = cur();
+      var mine = canOperate();
+      $("churchGroupBar").style.background = PLAYER_COLORS[S.current];
+      $("churchGroupName").textContent = p.name + " 的回合";
+      $("churchGroupCell").textContent = "停在「" + info.name + "」";
+      var wait = $("churchWaitHint");
+      if (isNet() && !mine) {
+        wait.textContent = "等待 " + p.name + " 決定要不要蓋造會所（只有輪到的小組能決定）。";
+        wait.classList.remove("hidden");
+      } else wait.classList.add("hidden");
+      $("churchTitle").textContent = "在「" + info.name + "」蓋造會所嗎？";
+      var after = p.talents - info.cost;
+      var body = (info.big ? "六都大召會" : "新竹縣召會") + "：蓋造成本 " + info.cost +
+        " 個他連得。蓋好之後，其他組停在這一格要付你 " + info.rent +
+        " 個他連得奉獻款；限時結算時會所以成本全額計入總資產，也可以半價賣回（" +
+        (info.cost / 2) + " 個）。\n" + p.name + " 目前餘額 " + p.talents + " 個";
+      if (after >= 0) {
+        body += "，蓋造後剩 " + after + " 個。" +
+          (after < 20 ? "提醒：剩下的不多，之後停在別人會所還要付奉獻款（付不出來只付餘額、不淘汰）。" : "");
+      } else {
+        body += "，還差 " + (-after) + " 個，不夠蓋造。" +
+          (hallsOf(S.current).length ? "可以先賣回一間會所湊現金，或先不蓋造、繼續答題累積。" :
+            "先不蓋造，繼續答題與經過伯特利累積他連得，下次停在召會格再蓋。");
+      }
+      body += "\n決定後接著抽問題卡作答（召會格答對得他連得、不計印章）。";
+      $("churchBody").textContent = body;
+      /* 現金不足時提供賣回自己會所湊錢（半價） */
+      var sellList = $("churchSellList");
+      sellList.innerHTML = "";
+      if (after < 0 && mine) {
+        hallsOf(S.current).forEach(function (cell) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.innerHTML = "<span>賣回「" + esc(BOARD[cell]) + "」會所</span>" +
+            '<span class="choice-cnt">+' + (CHURCH_INFO[cell].cost / 2) + " 個他連得</span>";
+          btn.addEventListener("click", function () { askSellHall(cell); });
+          sellList.appendChild(btn);
+        });
+      }
+      var buildBtn = $("buildBtn");
+      buildBtn.textContent = "蓋造會所（" + info.cost + " 個他連得）";
+      buildBtn.disabled = !mine || after < 0;
+      var skipBtn = $("skipBuildBtn");
+      skipBtn.disabled = !mine;
+      skipBtn.textContent = mine ? "先不蓋造，繼續答題" : "等待 " + p.name + " 決定";
+    }
+    function decideBuild(build) {
+      if (!S || S.phase !== "churchChoice" || !S.pendingChurch || !canOperate()) return;
+      var idx = S.pendingChurch.idx;
+      var info = CHURCH_INFO[idx];
+      var p = cur();
+      if (build) {
+        if (p.talents < info.cost) { toast("他連得不足，不能蓋造"); return; }
+        if (S.halls[idx] !== undefined && S.halls[idx] !== null) return;
+        p.talents -= info.cost;
+        S.halls[idx] = S.current;
+        log(p.name + " 在「" + info.name + "」蓋造會所，花費 " + info.cost +
+          " 個他連得（餘額 " + p.talents + " 個）。其他組停在這裡要付奉獻款 " + info.rent + " 個。接著抽問題卡");
+        toast("🏠 " + p.name + " 在「" + info.name + "」蓋造會所！");
+      } else {
+        log(p.name + " 停在「" + info.name + "」，決定先不蓋造會所，抽問題卡");
+      }
+      S.pendingChurch = null;
+      closeModal("churchModal");
+      renderPawns();
+      renderPanels();
+      /* 不在此存檔：phase 仍是 churchChoice 卻已無待決資料；
+         startQuestion 進入答題時會把完整狀態一次存好 */
+      startQuestion(idx);
+    }
+    $("buildBtn").addEventListener("click", function () { decideBuild(true); });
+    $("skipBuildBtn").addEventListener("click", function () { decideBuild(false); });
 
     /* ================= QUESTIONS ================= */
     function talentRangeText(card) {
@@ -2019,12 +2319,19 @@
       var bar = $("qGroupBar");
       bar.style.background = PLAYER_COLORS[S.current];
       $("qGroupName").textContent = p.name + " 的回合";
-      $("qGroupCell").textContent = "停在「" + cellName + "」";
+      var churchInfo = CHURCH_INFO[S.landingIdx];
+      var churchOwner = churchInfo && S.halls ? S.halls[S.landingIdx] : undefined;
+      $("qGroupCell").textContent = "停在「" + cellName + "」" +
+        (churchInfo && churchOwner !== undefined && churchOwner !== null && S.players[churchOwner]
+          ? "（" + S.players[churchOwner].name + " 的會所）" : "");
       var reward;
       if (key && p.stamps[key] >= S.targets[key]) {
         reward = "答對獎勵：「" + CAT_LABEL[key] + "」印章已集滿，答對可換一個尚未集滿的印章（或額外 3 個他連得），再加 " + talentRangeText(card) + "。";
       } else if (key) {
         reward = "答對獎勵：得「" + CAT_LABEL[key] + "」印章 1 個（目前 " + Math.min(p.stamps[key], S.targets[key]) + "/" + S.targets[key] + "），再加 " + talentRangeText(card) + "。";
+      } else if (churchInfo) {
+        reward = "答對獎勵：" + talentRangeText(card) + "（召會格不計印章，印章在聚會／特會格收集；目前餘額 " +
+          p.talents + " 個他連得）。";
       } else {
         reward = "答對獎勵：" + talentRangeText(card) + "。";
       }
@@ -2247,11 +2554,14 @@
     });
 
     /* ================= JUDGE ================= */
+    /* 答題獲得他連得：加入餘額（可蓋會所），獎勵門檻以答題累積獲得計算，
+       不含開局 100、伯特利獎勵與奉獻款收入，花錢後不會重複領獎。 */
     function applyTalents(p, gain) {
-      var before = p.talents;
+      var before = p.talentsEarned || 0;
       p.talents += gain;
-      if (Math.floor(p.talents / 10) > Math.floor(before / 10)) {
-        return Math.floor(p.talents / 10) * 10;
+      p.talentsEarned = before + gain;
+      if (Math.floor(p.talentsEarned / 10) > Math.floor(before / 10)) {
+        return Math.floor(p.talentsEarned / 10) * 10;
       }
       return 0;
     }
@@ -2307,7 +2617,7 @@
       var milestone = applyTalents(p, gain);
       S.currentCard = null;
       log(p.name + " 答對了！" + (key ? "「" + cellName + "」印章 " + p.stamps[key] + "/" + S.targets[key] + "，" : "") +
-        "獲得 " + gain + " 個他連得（共 " + p.talents + " 個）");
+        "獲得 " + gain + " 個他連得（餘額 " + p.talents + " 個）");
       setStatus(p.name + " 答對了" + (key ? "，「" + cellName + "」收集 +1" : "") + "，並獲得 " + gain + " 個他連得");
       toast("✓ " + p.name + " 答對了！+" + gain + " 個他連得");
       renderPanels();
@@ -2342,7 +2652,7 @@
       var talentBtn = document.createElement("button");
       talentBtn.type = "button";
       talentBtn.innerHTML = "<span>換成額外 3 個他連得</span>" +
-        '<span class="choice-cnt">目前 ' + p.talents + " 個</span>";
+        '<span class="choice-cnt">目前餘額 ' + p.talents + " 個</span>";
       talentBtn.disabled = !canOperate();
       talentBtn.addEventListener("click", function () { chooseStamp(null); });
       list.appendChild(talentBtn);
@@ -2364,7 +2674,7 @@
       var milestone = applyTalents(p, totalGain);
       S.pendingChoice = null;
       closeModal("choiceModal");
-      log(p.name + " " + choiceText + "，共獲得 " + totalGain + " 個他連得（共 " + p.talents + " 個）");
+      log(p.name + " " + choiceText + "，共獲得 " + totalGain + " 個他連得（餘額 " + p.talents + " 個）");
       setStatus(p.name + " " + choiceText + "，並獲得 " + totalGain + " 個他連得");
       toast("✓ " + p.name + "：" + choiceText);
       renderPanels();
@@ -2390,8 +2700,9 @@
       var p = S.players[pr.playerIdx];
       $("rewardBig").textContent = pr.milestone + " 個他連得";
       $("rewardTitle").textContent = "🎉 " + p.name + " 累積滿 " + pr.milestone + " 個他連得！";
-      $("rewardBody").textContent = "這次答對獲得 " + pr.gain + " 個他連得，屬靈財產越來越豐富了——目前共累積 " +
-        p.talents + " 個他連得。作忠信良善的僕人，繼續為主得人、得地！";
+      $("rewardBody").textContent = "這次答對獲得 " + pr.gain + " 個他連得，屬靈財產越來越豐富了——答題累積獲得 " +
+        (p.talentsEarned || 0) + " 個，目前餘額 " + p.talents +
+        " 個他連得。作忠信良善的僕人，繼續為主得人、得地！";
       var rBtn = $("rewardOkBtn");
       rBtn.disabled = !canOperate();
       rBtn.textContent = canOperate() ? "領受獎勵，繼續遊戲" : "等待 " + p.name + " 領受獎勵";
@@ -2474,6 +2785,9 @@
       if (S.phase === "question") {
         renderQuestion();
         openModal("questionModal");
+      } else if (S.phase === "churchChoice" && S.pendingChurch) {
+        renderChurchModal();
+        openModal("churchModal");
       }
       toast(wasNet ? "已復原並同步，請重新判定" : "已復原，請重新判定");
     });
@@ -2483,11 +2797,15 @@
       return S.players.map(function (p, idx) {
         return {
           idx: idx, name: p.name, done: stampsDone(p), total: targetTotal(S.targets),
-          ratio: progressRatio(p), talents: p.talents, treasures: p.treasures.length
+          ratio: progressRatio(p), talents: p.talents, treasures: p.treasures.length,
+          halls: hallsOf(idx).length, hallValue: hallValueOf(idx), assets: assetsOf(idx)
         };
       }).sort(function (a, b) {
         if (b.ratio !== a.ratio) return b.ratio - a.ratio;
-        if (b.talents !== a.talents) return b.talents - a.talents;
+        /* 同分比總資產：他連得餘額＋會所價值（蓋造成本全額） */
+        var aAssets = isNum(a.assets) ? a.assets : a.talents;
+        var bAssets = isNum(b.assets) ? b.assets : b.talents;
+        if (bAssets !== aAssets) return bAssets - aAssets;
         return b.treasures - a.treasures;
       });
     }
@@ -2520,17 +2838,22 @@
       var p = S.players[w.idx];
       var ranking = w.ranking || computeRanking();
       var tied = ranking.length > 1 && ranking[0].ratio === ranking[1].ratio &&
-        ranking[0].talents === ranking[1].talents && ranking[0].treasures === ranking[1].treasures;
+        (isNum(ranking[0].assets) ? ranking[0].assets : ranking[0].talents) ===
+        (isNum(ranking[1].assets) ? ranking[1].assets : ranking[1].talents) &&
+        ranking[0].treasures === ranking[1].treasures;
       $("winnerTitle").textContent = p.name + " 獲勝！" + (tied && w.reason !== "full" ? "（與下一名並列）" : "");
       var intro;
       if (w.reason === "full") {
         intro = (p.motto ? "「" + p.motto + "」—— " : "") + p.name +
           " 集滿了紀錄卡上的全部目標：主日聚會、禱告聚會、小排聚會與各項特會都完成了，還收集了 " +
-          p.treasures.length + " 件寶物，並累積了 " + p.talents + " 個他連得作為屬靈財產。感謝主，滿得恩典與恩賜！";
+          p.treasures.length + " 件寶物，蓋造了 " + hallsOf(w.idx).length + " 間會所，總資產 " +
+          assetsOf(w.idx) + " 個他連得（餘額 " + p.talents + "＋會所價值 " + hallValueOf(w.idx) +
+          "）。感謝主，滿得恩典與恩賜！";
       } else {
         intro = (w.reason === "time" ? "時間到！" : "結算結果：") + p.name + " 的印章完成度最高（" +
           stampsDone(p) + "/" + targetTotal(S.targets) + "，" + Math.round(progressRatio(p) * 100) + "%），" +
-          "累積 " + p.talents + " 個他連得、" + p.treasures.length + " 件寶物。感謝主，滿得恩典與恩賜！";
+          "總資產 " + assetsOf(w.idx) + " 個他連得（餘額 " + p.talents + "＋會所價值 " +
+          hallValueOf(w.idx) + "）、" + p.treasures.length + " 件寶物。感謝主，滿得恩典與恩賜！";
       }
       $("winnerBody").textContent = intro;
       var wrBtn = $("winnerRestartBtn");
@@ -2539,7 +2862,8 @@
       $("winnerRanking").innerHTML = ranking.map(function (r, i) {
         return "<li><span class=\"dot\" style=\"background:" + PLAYER_COLORS[r.idx] + "\"></span>" +
           "<span><b>" + (i + 1) + ". " + esc(r.name) + "</b><br><span class=\"rk-sub\">印章 " + r.done + "/" + r.total +
-          "・他連得 " + r.talents + "・寶物 " + r.treasures + "</span></span>" +
+          "・總資產 " + (isNum(r.assets) ? r.assets : r.talents) + "（餘額 " + r.talents +
+          (r.halls ? "＋會所 " + r.halls + " 間 " + r.hallValue : "") + "）・寶物 " + r.treasures + "</span></span>" +
           '<span class="rk-pct">' + Math.round(r.ratio * 100) + "%</span></li>";
       }).join("");
     }
@@ -2596,6 +2920,13 @@
         updateTurnUI();
         later(function () {
           if (S && S.phase === "question") { renderQuestion(); openModal("questionModal"); }
+        }, 350);
+      } else if (S.phase === "churchChoice") {
+        setStatus("已恢復上次進度：請決定要不要在「" +
+          (S.pendingChurch ? BOARD[S.pendingChurch.idx] : "召會") + "」蓋造會所");
+        updateTurnUI();
+        later(function () {
+          if (S && S.phase === "churchChoice") { renderChurchModal(); openModal("churchModal"); }
         }, 350);
       } else if (S.phase === "treasure") {
         setStatus("已恢復上次進度：" + cur().name + " 的寶物還沒收下");
@@ -2737,7 +3068,7 @@
       d.treasureDeck = toArray(d.treasureDeck);
       d.treasureDiscard = toArray(d.treasureDiscard);
       ["pendingLanding", "stepsLeft", "currentCard", "currentTreasure",
-       "pendingChoice", "pendingReward", "winner", "endsAt", "actionId", "actStartedAt"].forEach(function (k) {
+       "pendingChoice", "pendingReward", "pendingChurch", "winner", "endsAt", "actionId", "actStartedAt"].forEach(function (k) {
         if (d[k] === undefined) d[k] = null;
       });
       if (d.currentCard && typeof d.currentCard === "object") {
@@ -2749,6 +3080,7 @@
         if (!isNum(d.currentTreasure.kindsCount)) d.currentTreasure.kindsCount = 0;
         if (typeof d.currentTreasure.allKinds !== "boolean") d.currentTreasure.allKinds = !!d.currentTreasure.allKinds;
       }
+      if (d.halls === undefined || d.halls === null) d.halls = {};
       if (d.pendingChoice && typeof d.pendingChoice === "object" &&
           typeof d.pendingChoice.cellName !== "string") {
         d.pendingChoice.cellName = CAT_LABEL[d.pendingChoice.cellKey] || "";
@@ -2970,6 +3302,7 @@
       var phase = S.phase;
       if (phase !== "question") { closeModal("questionModal"); NET.lastCardKey = null; }
       if (phase !== "stampChoice") { closeModal("choiceModal"); NET.lastChoiceKey = null; }
+      if (phase !== "churchChoice") { closeModal("churchModal"); NET.lastChurchKey = null; }
       if (phase !== "treasure") { closeModal("treasureModal"); NET.lastTreasureKey = null; }
       if (phase !== "reward") { closeModal("rewardModal"); NET.lastRewardKey = null; }
       if (phase !== "gameOver") closeModal("winnerModal");
@@ -2983,6 +3316,11 @@
         var ckey = S.current + "|" + S.pendingChoice.cellKey + "|" + S.pendingChoice.gain + "|" + canOperate();
         if (ckey !== NET.lastChoiceKey) { NET.lastChoiceKey = ckey; renderChoiceModal(); }
         openModal("choiceModal");
+      } else if (phase === "churchChoice" && S.pendingChurch) {
+        var bkey = S.current + "|" + S.pendingChurch.idx + "|" + cur().talents + "|" +
+          hallsOf(S.current).join(",") + "|" + canOperate();
+        if (bkey !== NET.lastChurchKey) { NET.lastChurchKey = bkey; renderChurchModal(); }
+        openModal("churchModal");
       } else if (phase === "treasure" && S.currentTreasure) {
         var tkey = S.currentTreasure.playerIdx + "|" + S.currentTreasure.name + "|" + S.turnCount + "|" + canOperate();
         if (tkey !== NET.lastTreasureKey) { NET.lastTreasureKey = tkey; renderTreasureModal(); }
@@ -3309,7 +3647,7 @@
     function attemptCreateRoom(cfg, tries) {
       var code = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
       var roomObj = {
-        meta: { createdAt: Date.now(), hostId: NET.deviceId, version: 2 },
+        meta: { createdAt: Date.now(), hostId: NET.deviceId, version: 3 },
         setup: cfg, status: "lobby", seq: "", updatedAt: Date.now(),
         claims: { 0: NET.deviceId } /* 主持人自動加入第一組，隊名已填在 setup.groups[0] */
       };
@@ -3457,7 +3795,7 @@
       judging = false; rolling = false; timeUpToasted = false;
       NET.undoData = null; undoSnapshot = null;
       NET.winnerShownKey = null;
-      NET.lastCardKey = NET.lastChoiceKey = NET.lastTreasureKey = NET.lastRewardKey = null;
+      NET.lastCardKey = NET.lastChoiceKey = NET.lastTreasureKey = NET.lastRewardKey = NET.lastChurchKey = null;
       $("undoBar").classList.add("hidden");
       S = buildInitialState(cfg);
       $("setupView").classList.add("hidden");
@@ -3467,8 +3805,8 @@
       setStatus("抽籤決定由 " + S.players[S.current].name + " 先開始，請擲骰子");
       log("遊戲開始（多人房間 " + NET.code + "，" + (cfg.mode === "quick" ? "快速模式" : "完整模式") +
         "，" + cfg.count + " 組" + (cfg.timeLimitMin ? "，限時 " + cfg.timeLimitMin + " 分鐘" : "") +
-        "），目標：" + targetSummaryText(cfg.mode, cfg.count) +
-        "。抽籤決定由 " + S.players[S.current].name + " 先開始，從伯特利出發！");
+        "），目標：" + targetSummaryText(cfg.mode, cfg.count) + "。每組開局 " + START_TALENTS +
+        " 個他連得，抽籤決定由 " + S.players[S.current].name + " 先開始，從伯特利出發！");
       renderAll();
       saveGame();
       startClock();
@@ -3629,7 +3967,7 @@
           $("undoBar").classList.add("hidden");
           closeAllModals();
           judging = false; rolling = false;
-          S.currentCard = null; S.pendingChoice = null;
+          S.currentCard = null; S.pendingChoice = null; S.pendingChurch = null;
           S.pendingReward = null; S.currentTreasure = null;
           S.pendingTreasureCount = 0; S.pendingLanding = null; S.stepsLeft = null;
           S.actStarted = false; S.actStartedAt = null; actStarted = false;
