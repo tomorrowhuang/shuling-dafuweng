@@ -186,9 +186,85 @@
       .dice.rolling { animation: shake .12s infinite; }
       @keyframes shake { 0% { transform: rotate(-7deg); } 50% { transform: rotate(6deg) translateY(-4px); } 100% { transform: rotate(-5deg); } }
       @media (prefers-reduced-motion: reduce) {
-        .dice.rolling, .treasure-card { animation: none !important; }
-        .bar i { transition: none !important; }
+        .dice.rolling, .treasure-card, .cell.is-current { animation: none !important; }
+        .bar i, .board.cam-anim { transition: none !important; }
       }
+      /* ---------- Board zoom / follow ---------- */
+      .board-tools {
+        display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+        justify-content: space-between; margin-bottom: 8px;
+      }
+      .board-tools .seg button { min-height: 44px; padding: .5rem 1.1rem; }
+      .focus-label { font-weight: 900; font-size: .98rem; }
+      .focus-label .fl-sub { color: var(--ink-soft); font-weight: 500; font-size: .88rem; }
+      .follow-controls {
+        display: none; flex-wrap: wrap; gap: 8px; align-items: center;
+        margin-bottom: 8px; background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
+      }
+      .board-frame.follow .follow-controls { display: flex; }
+      /* 放大時中央文字會被裁切，狀態已顯示在上方控制列，只保留骰子與擲骰按鈕 */
+      .board-frame.follow .board-center .bc-title,
+      .board-frame.follow .board-center .bc-sub,
+      .board-frame.follow .board-center .status-line { visibility: hidden; }
+      .follow-controls .fc-status { flex: 1 1 180px; font-weight: 700; font-size: .92rem; }
+      .follow-controls .fc-dice { font-weight: 900; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+      .follow-controls .roll-btn { min-height: 48px; padding: .5rem 1.6rem; }
+      .board-viewport {
+        position: relative; overflow: hidden; border-radius: 10px;
+        touch-action: manipulation;
+      }
+      .board-viewport.zoomed { touch-action: none; cursor: grab; }
+      .board-viewport.dragging { cursor: grabbing; }
+      .board { transform-origin: 0 0; will-change: transform; }
+      .board.cam-anim { transition: transform .5s ease; }
+      .cell { cursor: pointer; }
+      .cell:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; z-index: 6; }
+      /* 當前輪到組所在的格子：放大＋隊伍色邊框＋脈動光暈，停留時持續強調 */
+      .cell.is-current {
+        z-index: 5; transform: scale(1.22);
+        outline: 3px solid var(--team, #a57608); outline-offset: 1px;
+        animation: cellGlow 1.6s ease-in-out infinite;
+      }
+      @keyframes cellGlow {
+        0%, 100% { filter: drop-shadow(0 0 3px var(--team, #a57608)); }
+        50% { filter: drop-shadow(0 0 10px var(--team, #a57608)); }
+      }
+      /* 多人時自己組所在的格子（不是輪到自己時）：金色虛線內框 */
+      .cell.is-mine:not(.is-current) { outline: 3px dashed var(--gold); outline-offset: -3px; z-index: 4; }
+      .pawn.here { transform: scale(1.4); box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.55); }
+      .pawn.mine { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--gold); }
+      .summary .chip { flex-wrap: wrap; }
+      .summary .chip .chip-pos { font-weight: 900; }
+      .pos-row {
+        display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center;
+        margin-top: 8px; font-size: .88rem;
+      }
+      .pos-row .pos-label { color: var(--primary); font-weight: 900; }
+      .pos-row .pos-tag { color: var(--ink-soft); font-size: .8rem; font-weight: 700; }
+      .pos-row .locate-btn { min-height: 36px; padding: .2rem .8rem; font-size: .82rem; border-radius: 999px; margin-left: auto; }
+      /* ---------- Cell zoom card ---------- */
+      .cell-card-visual {
+        border-radius: 14px; padding: 26px 16px; text-align: center;
+        font-family: "Noto Serif TC", serif; font-size: clamp(1.7rem, 7vw, 2.3rem);
+        font-weight: 900; letter-spacing: .04em; border: 2px solid rgba(0,0,0,.28);
+        overflow-wrap: anywhere;
+      }
+      .cell-card-visual .ccv-type {
+        display: block; font-family: "Noto Sans TC", sans-serif; font-size: .92rem;
+        font-weight: 700; letter-spacing: .12em; margin-top: 6px; opacity: .92;
+      }
+      .cell-detail { display: grid; gap: 9px; margin-top: 16px; }
+      .cell-detail .cd-row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+      .cell-detail .cd-k { flex: 0 0 5.2em; color: var(--ink-soft); font-weight: 900; }
+      .cell-detail .cd-v { flex: 1 1 200px; }
+      .occupant {
+        display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: 999px; padding: 3px 11px 3px 6px; margin: 2px 4px 2px 0;
+      }
+      .occupant .dot { width: 16px; height: 16px; }
+      .occupant .occ-tag { color: var(--gold); font-size: .78rem; font-weight: 900; }
       .roll-btn { font-size: clamp(1rem, 2.6vw, 1.25rem); padding: .65rem 2rem; border-radius: 999px; min-height: 52px; }
       .status-line { min-height: 1.5em; font-weight: 700; font-size: clamp(.8rem, 2.2vw, .98rem); }
       .legend { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 10px; font-size: .8rem; color: var(--ink-soft); }
@@ -513,15 +589,29 @@
         </div>
         <div class="game-grid">
           <div>
-            <div class="board-frame">
-              <div class="board" id="board" role="img" aria-label="44 格環形棋盤，從右下角伯特利出發，沿格子上的箭頭方向前進">
-                <div class="board-center">
-                  <div class="bc-title">屬靈大富翁</div>
-                  <div class="bc-sub" style="font-weight:700;">起點：伯特利（右下角）・沿箭頭前進</div>
-                  <div class="dice" id="dice" role="img" aria-label="骰子"></div>
-                  <button type="button" class="btn-primary roll-btn" id="rollBtn">擲骰子</button>
-                  <div class="status-line" id="statusLine" aria-live="polite">按下「擲骰子」開始這一回合</div>
-                  <div class="bc-sub">經過或停在伯特利領受 10 個他連得；經過或停在「恩典與恩賜」抽寶物；停在召會格可蓋造會所（六都 50、竹縣 30 他連得）。</div>
+            <div class="board-frame" id="boardFrame">
+              <div class="board-tools">
+                <div class="seg" role="group" aria-label="棋盤檢視模式">
+                  <button type="button" id="viewFullBtn" aria-pressed="false">全圖</button>
+                  <button type="button" id="viewFollowBtn" aria-pressed="true">放大跟隨</button>
+                </div>
+                <div class="focus-label" id="focusLabel" aria-live="polite"></div>
+              </div>
+              <div class="follow-controls">
+                <span class="fc-status" id="fcStatus">按下「擲骰子」開始這一回合</span>
+                <span class="fc-dice" id="fcDice" aria-label="骰子點數"></span>
+                <button type="button" class="btn-primary roll-btn" id="rollBtn2">擲骰子</button>
+              </div>
+              <div class="board-viewport" id="boardViewport">
+                <div class="board" id="board" role="group" aria-label="44 格環形棋盤，從右下角伯特利出發，沿格子上的箭頭方向前進。點按任一格子可放大查看該格">
+                  <div class="board-center">
+                    <div class="bc-title">屬靈大富翁</div>
+                    <div class="bc-sub" style="font-weight:700;">起點：伯特利（右下角）・沿箭頭前進</div>
+                    <div class="dice" id="dice" role="img" aria-label="骰子"></div>
+                    <button type="button" class="btn-primary roll-btn" id="rollBtn">擲骰子</button>
+                    <div class="status-line" id="statusLine" aria-live="polite">按下「擲骰子」開始這一回合</div>
+                    <div class="bc-sub">經過或停在伯特利領受 10 個他連得；經過或停在「恩典與恩賜」抽寶物；停在召會格可蓋造會所（六都 50、竹縣 30 他連得）。</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -694,6 +784,7 @@
           </ul>
           <h4>棋盤與寶物</h4>
           <ul>
+            <li>看不清自己在哪一格時，用棋盤上方的「放大跟隨」：棋盤會放大並以自己組（單機與觀戰時以輪到組）的位置為中心，擲骰移動時鏡頭會跟著棋子走；放大時可以拖曳棋盤查看周邊，按「全圖」回到完整的 44 格，選擇會記在這台裝置。輪到組所在的格子會放大並以隊伍顏色脈動強調，自己組的格子有金色虛線框。點按任一格子會彈出放大卡，顯示格名、類型、會所擁有者與蓋造／奉獻金額、目前停留的小組；紀錄卡與棋盤下方摘要也標示每組目前位置。</li>
             <li>收集類別共七種：主日聚會（5 格）、禱告聚會（4 格）、小排聚會（4 格）、初信造就特會、基礎成全特會、竹苗地區相調、新春華語特會（各 2 格），共 21 格。17 個召會格、3 個「恩典與恩賜」、2 個「陳弟兄家喝咖啡」與「伯特利」不計入收集（召會格答對只得他連得）。</li>
             <li>因為印章格變少，目標也同步調低，遊戲長度與改版前差不多。完整模式目標：主日 6、禱告 3、小排 3、四種特會各 1（共 16 個）。快速模式依小組數縮放：2–3 組主日 3／禱告 2／小排 2（共 11 個）；4–5 組主日 3／禱告 1／小排 1（共 9 個）；6 組主日 2／禱告 1／小排 1（共 8 個）；7–8 組主日 1／禱告 1／小排 1（共 7 個）；特會都是各 1。</li>
             <li>寶物牌共 9 張：兒童詩歌 ×2、大本詩歌 ×2、小本詩歌 ×2、新約聖經 ×1、舊約聖經 ×1、晨興聖言 ×1。抽完後會把棄牌洗回牌堆繼續抽。</li>
@@ -713,6 +804,20 @@
         </div>
         <div class="rules-foot">
           <button type="button" class="btn-primary" id="rulesCloseBtn">關閉，開始玩</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CELL ZOOM CARD ============ -->
+    <div class="overlay hidden" id="cellModal">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cellCardName" tabindex="-1">
+        <div class="cell-card-visual" id="cellCardVisual">
+          <span id="cellCardName"></span>
+          <span class="ccv-type" id="cellCardType"></span>
+        </div>
+        <div class="cell-detail" id="cellCardDetail"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="cellCardCloseBtn">關閉</button>
         </div>
       </div>
     </div>
@@ -1400,7 +1505,7 @@
 
     /* ================= MODALS（焦點管理 + Esc） ================= */
     var modalStack = [];
-    var DISMISSIBLE = { rulesModal: true, confirmModal: true, winnerModal: true };
+    var DISMISSIBLE = { rulesModal: true, confirmModal: true, winnerModal: true, cellModal: true };
     function openModal(id) {
       var overlay = $(id);
       if (!overlay.classList.contains("hidden")) return;
@@ -1422,7 +1527,7 @@
       }
     }
     function closeAllModals() {
-      ["questionModal", "choiceModal", "churchModal", "treasureModal", "rewardModal", "winnerModal", "confirmModal", "rulesModal"]
+      ["questionModal", "choiceModal", "churchModal", "treasureModal", "rewardModal", "winnerModal", "confirmModal", "rulesModal", "cellModal"]
         .forEach(function (id) { $(id).classList.add("hidden"); });
       modalStack = [];
     }
@@ -1567,6 +1672,10 @@
         var d = document.createElement("div");
         d.className = "cell " + info.cls + (info.small ? " small-label" : "");
         d.id = "cell" + i;
+        d.setAttribute("data-idx", i);
+        d.setAttribute("role", "button");
+        d.setAttribute("tabindex", "0");
+        d.setAttribute("aria-label", "第 " + (i + 1) + " 格：" + BOARD[i] + "，點按放大查看");
         d.style.gridRow = pos.row;
         d.style.gridColumn = pos.col;
         var ci = CHURCH_INFO[i];
@@ -1591,7 +1700,8 @@
       ];
       $("legend").innerHTML = legendItems.map(function (it) {
         return '<span><i class="' + it[0] + '" style="border:1px solid rgba(0,0,0,.2);"></i>' + esc(it[1]) + '</span>';
-      }).join("") + '<span>召會格左上角圓圈＝會所擁有者組別</span>';
+      }).join("") + '<span>召會格左上角圓圈＝會所擁有者組別</span>'
+        + '<span>點按任一格子可放大查看；「放大跟隨」可拖曳棋盤</span>';
     }
     function renderPawns() {
       if (!S) return;
@@ -1599,8 +1709,17 @@
       S.players.forEach(function (p, idx) {
         (byCell[p.pos] = byCell[p.pos] || []).push(idx);
       });
+      var curPos = S.players[S.current] ? S.players[S.current].pos : -1;
+      var myPos = (isNet() && NET.myGroup !== null && NET.myGroup !== undefined &&
+        S.players[NET.myGroup]) ? S.players[NET.myGroup].pos : -1;
       for (var i = 0; i < 44; i++) {
         var cellEl = $("cell" + i);
+        if (!cellEl) continue;
+        /* 當前輪到組的格子放大強調；多人時自己組的格子另加金色虛線框 */
+        var isCurrentCell = i === curPos && S.phase !== "gameOver";
+        cellEl.classList.toggle("is-current", isCurrentCell);
+        cellEl.classList.toggle("is-mine", i === myPos && NET.myGroup !== S.current);
+        if (isCurrentCell) cellEl.style.setProperty("--team", PLAYER_COLORS[S.current]);
         var ownerEl = cellEl.querySelector(".owner");
         var owner = S.halls ? S.halls[i] : undefined;
         if (ownerEl) {
@@ -1621,10 +1740,236 @@
         holder.className = "pawns" + (here.length > 4 ? " many" : "");
         holder.innerHTML = here.map(function (idx) {
           return '<span class="pawn' + (idx === S.current && S.phase !== "gameOver" ? " here" : "") +
+            (isNet() && idx === NET.myGroup ? " mine" : "") +
             '" style="background:' + PLAYER_COLORS[idx] + '" title="' + esc(S.players[idx].name) + '">' + (idx + 1) + '</span>';
         }).join("");
       }
+      updateBoardView(false);
+      refreshCellCard();
     }
+
+    /* ================= BOARD VIEW（放大跟隨／全圖／點格放大卡） =================
+       純本機檢視狀態，不寫入遊戲狀態 S、不影響多人同步：
+       每台裝置各自決定看全圖或放大跟隨，偏好記在本機瀏覽器。 */
+    var VIEW_KEY = "spiritual-monopoly-view-v1";
+    var FOLLOW_SCALE = 2.2;
+    var viewMode = "follow";
+    try {
+      var savedView = localStorage.getItem(VIEW_KEY);
+      if (savedView === "full" || savedView === "follow") viewMode = savedView;
+    } catch (e) {}
+    var camX = 0, camY = 0;          /* 放大時的平移量（px） */
+    var lastFocusKey = "";           /* 上次鏡頭對準的組別:格號，避免蓋掉手動拖曳 */
+    var cellCardIdx = null;          /* 放大卡目前顯示的格號 */
+    var suppressCellClickUntil = 0;  /* 拖曳結束後抑制誤觸點格 */
+    function reducedMotion() {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+    /* 鏡頭對準哪一組：移動中跟隨移動的棋子；平時多人以自己組為中心，
+       觀戰與主持人代操作（操作無人加入的組別）以當前組為準；單機以輪到組為準。 */
+    function focusGroupIdx() {
+      if (!S) return null;
+      if (S.phase === "moving" || !isNet()) return S.current;
+      if (NET.myGroup === null || NET.myGroup === undefined) return S.current;
+      if (canOperate() && NET.myGroup !== S.current) return S.current;
+      return NET.myGroup;
+    }
+    function clampCam() {
+      var vp = $("boardViewport");
+      var w = vp.clientWidth, h = vp.clientHeight;
+      if (!w || !h) return;
+      var scale = viewMode === "follow" ? FOLLOW_SCALE : 1;
+      /* 留一點邊界，讓角落格放大後也能完整顯示、不被 viewport 切掉 */
+      var margin = viewMode === "follow" ? 30 : 0;
+      camX = Math.min(margin, Math.max(w - w * scale - margin, camX));
+      camY = Math.min(margin, Math.max(h - h * scale - margin, camY));
+    }
+    function applyCam(animate) {
+      var board = $("board"), vp = $("boardViewport");
+      var scale = viewMode === "follow" ? FOLLOW_SCALE : 1;
+      board.classList.toggle("cam-anim", !!animate && !reducedMotion());
+      board.style.transform = "translate(" + camX + "px," + camY + "px) scale(" + scale + ")";
+      vp.classList.toggle("zoomed", viewMode === "follow");
+    }
+    function centerOnCell(idx, animate) {
+      var vp = $("boardViewport");
+      var w = vp.clientWidth, h = vp.clientHeight;
+      if (!w || !h) return false;
+      var pos = cellPos(idx);
+      camX = w / 2 - ((pos.col - 0.5) / 12) * w * FOLLOW_SCALE;
+      camY = h / 2 - ((pos.row - 0.5) / 12) * h * FOLLOW_SCALE;
+      clampCam();
+      applyCam(animate);
+      return true;
+    }
+    function updateViewTools() {
+      $("viewFullBtn").classList.toggle("active", viewMode === "full");
+      $("viewFullBtn").setAttribute("aria-pressed", viewMode === "full");
+      $("viewFollowBtn").classList.toggle("active", viewMode === "follow");
+      $("viewFollowBtn").setAttribute("aria-pressed", viewMode === "follow");
+      $("boardFrame").classList.toggle("follow", viewMode === "follow");
+      var label = $("focusLabel");
+      if (!S || !S.players[S.current]) { label.textContent = ""; return; }
+      var curP = S.players[S.current];
+      var own = isNet() && NET.myGroup !== null && NET.myGroup !== undefined && S.players[NET.myGroup];
+      if (S.phase === "gameOver") {
+        label.innerHTML = "遊戲結束" + (own
+          ? ' <span class="fl-sub">你在「' + esc(BOARD[S.players[NET.myGroup].pos]) + '」</span>' : "");
+      } else if (own && NET.myGroup === S.current) {
+        label.textContent = "輪到你・你在「" + BOARD[curP.pos] + "」";
+      } else if (own && focusGroupIdx() === NET.myGroup) {
+        label.innerHTML = "你的位置：「" + esc(BOARD[S.players[NET.myGroup].pos]) + "」"
+          + ' <span class="fl-sub">輪到 ' + esc(curP.name) + "，在「" + esc(BOARD[curP.pos]) + "」</span>";
+      } else {
+        label.innerHTML = "輪到 " + esc(curP.name) + "・在「" + esc(BOARD[curP.pos]) + "」"
+          + (own ? ' <span class="fl-sub">你在「' + esc(BOARD[S.players[NET.myGroup].pos]) + "」</span>" : "");
+      }
+    }
+    function updateBoardView(force) {
+      updateViewTools();
+      if (!S) { camX = 0; camY = 0; applyCam(false); return; }
+      if (viewMode !== "follow") {
+        camX = 0; camY = 0; lastFocusKey = "";
+        applyCam(force);
+        return;
+      }
+      var fg = focusGroupIdx();
+      if (fg === null || !S.players[fg]) return;
+      var pos = S.players[fg].pos;
+      var key = fg + ":" + pos;
+      if (force || key !== lastFocusKey) {
+        lastFocusKey = centerOnCell(pos, true) ? key : "";
+      }
+    }
+    function setViewMode(mode) {
+      if (mode !== "full" && mode !== "follow") return;
+      viewMode = mode;
+      try { localStorage.setItem(VIEW_KEY, mode); } catch (e) {}
+      lastFocusKey = "";
+      updateBoardView(true);
+    }
+    $("viewFullBtn").addEventListener("click", function () { setViewMode("full"); });
+    $("viewFollowBtn").addEventListener("click", function () { setViewMode("follow"); });
+    $("rollBtn2").addEventListener("click", rollDice);
+    window.addEventListener("resize", function () {
+      if (viewMode === "follow" && S) { clampCam(); applyCam(false); }
+      else applyCam(false);
+    });
+    /* 放大時拖曳平移查看周邊（滑鼠與觸控皆可）；拖曳不觸發點格 */
+    (function wireBoardDrag() {
+      var vp = $("boardViewport");
+      var drag = null;
+      vp.addEventListener("pointerdown", function (e) {
+        if (viewMode !== "follow" || !e.isPrimary) return;
+        if (e.target.closest && e.target.closest("button, input, a")) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, camX: camX, camY: camY, moved: false };
+      });
+      vp.addEventListener("pointermove", function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 7) return;
+        if (!drag.moved) {
+          drag.moved = true;
+          vp.classList.add("dragging");
+          try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        camX = drag.camX + dx;
+        camY = drag.camY + dy;
+        clampCam();
+        applyCam(false);
+        e.preventDefault();
+      });
+      function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (drag.moved) suppressCellClickUntil = Date.now() + 400;
+        drag = null;
+        vp.classList.remove("dragging");
+      }
+      vp.addEventListener("pointerup", endDrag);
+      vp.addEventListener("pointercancel", endDrag);
+    })();
+    /* 點按任一格子彈出放大卡（拖曳放開不算點按） */
+    $("board").addEventListener("click", function (e) {
+      if (Date.now() < suppressCellClickUntil) return;
+      var cell = e.target.closest ? e.target.closest(".cell") : null;
+      if (cell) openCellCard(parseInt(cell.getAttribute("data-idx"), 10));
+    });
+    $("board").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var cell = e.target.closest ? e.target.closest(".cell") : null;
+      if (cell) {
+        e.preventDefault();
+        openCellCard(parseInt(cell.getAttribute("data-idx"), 10));
+      }
+    });
+    function cellTypeLabel(i) {
+      var name = BOARD[i], ci = CHURCH_INFO[i];
+      if (ci) return ci.big ? "召會・六都" : "召會・竹縣";
+      if (name === "伯特利") return "伯特利（起點）";
+      if (name === "恩典與恩賜") return "恩典與恩賜";
+      if (name === "陳弟兄家喝咖啡") return "休息格";
+      var key = TYPE_INFO[name].key;
+      return (key === "lord" || key === "pray" || key === "small") ? "聚會" : "特會";
+    }
+    function cellEffectText(i) {
+      var name = BOARD[i], ci = CHURCH_INFO[i];
+      if (ci) return "停在這格先處理會所（蓋造或付奉獻款），再抽問題卡作答；答對獲得他連得，召會格不計印章。";
+      if (name === "伯特利") return "起點。經過或停在這格領受 " + BETHEL_BONUS + " 個他連得；停在這格休息一回合（結束這一回合）。";
+      if (name === "恩典與恩賜") return "經過或停在這格抽一張寶物牌；停在這格不用答題，抽完寶物就結束回合。";
+      if (name === "陳弟兄家喝咖啡") return "停在這格可以再擲一次骰子。";
+      var key = TYPE_INFO[name].key;
+      return "停在這格抽一張問題卡作答，由其他組判定；答對得到「" + CAT_LABEL[key] + "」印章 1 個與他連得。";
+    }
+    function renderCellCard(i) {
+      var name = BOARD[i], ci = CHURCH_INFO[i];
+      $("cellCardVisual").className = "cell-card-visual " + TYPE_INFO[name].cls;
+      $("cellCardName").textContent = name;
+      $("cellCardType").textContent = cellTypeLabel(i);
+      var rows = '<div class="cd-row"><span class="cd-k">位置</span><span class="cd-v">第 '
+        + (i + 1) + ' 格（共 44 格）</span></div>'
+        + '<div class="cd-row"><span class="cd-k">說明</span><span class="cd-v">'
+        + esc(cellEffectText(i)) + "</span></div>";
+      if (ci) {
+        rows += '<div class="cd-row"><span class="cd-k">會所</span><span class="cd-v">蓋造 '
+          + ci.cost + " 個他連得・其他組停留付奉獻款 " + ci.rent
+          + " 個・賣回拿回 " + (ci.cost / 2) + " 個</span></div>";
+        var owner = S && S.halls ? S.halls[i] : undefined;
+        rows += '<div class="cd-row"><span class="cd-k">擁有者</span><span class="cd-v">'
+          + (owner !== undefined && owner !== null && S.players[owner]
+            ? '<span class="occupant"><span class="dot" style="background:' + PLAYER_COLORS[owner]
+              + '"></span>' + (owner + 1) + ". " + esc(S.players[owner].name) + "</span>"
+            : "尚無人蓋造（停在這格的小組可以蓋造）")
+          + "</span></div>";
+      }
+      var occupants = [];
+      if (S) S.players.forEach(function (p, idx) { if (p.pos === i) occupants.push(idx); });
+      rows += '<div class="cd-row"><span class="cd-k">目前停留</span><span class="cd-v">'
+        + (occupants.length ? occupants.map(function (idx) {
+            return '<span class="occupant"><span class="dot" style="background:' + PLAYER_COLORS[idx]
+              + '"></span>' + (idx + 1) + ". " + esc(S.players[idx].name)
+              + (idx === S.current && S.phase !== "gameOver" ? '<span class="occ-tag">輪到中</span>' : "")
+              + (isNet() && idx === NET.myGroup ? '<span class="occ-tag">你操作</span>' : "")
+              + "</span>";
+          }).join("")
+          : "目前沒有小組停在這格")
+        + "</span></div>";
+      $("cellCardDetail").innerHTML = rows;
+    }
+    function openCellCard(i) {
+      if (!S || i === null || i === undefined || isNaN(i) || i < 0 || i > 43) return;
+      cellCardIdx = i;
+      renderCellCard(i);
+      openModal("cellModal");
+    }
+    function refreshCellCard() {
+      if (cellCardIdx !== null && !$("cellModal").classList.contains("hidden")) {
+        renderCellCard(cellCardIdx);
+      }
+    }
+    $("cellCardCloseBtn").addEventListener("click", function () { closeModal("cellModal"); });
+    $("cellModal").addEventListener("click", function (e) {
+      if (e.target === this) closeModal("cellModal");
+    });
 
     /* ================= DICE ================= */
     var PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
@@ -1633,6 +1978,7 @@
       for (var i = 0; i < 9; i++) html += '<span class="pip' + (PIPS[n].indexOf(i) >= 0 ? " on" : "") + '"></span>';
       $("dice").innerHTML = html;
       $("dice").setAttribute("aria-label", "骰子：" + n + " 點");
+      $("fcDice").textContent = "骰子 " + n + " 點";
     }
 
     /* ================= PROGRESS / PANELS / LOG ================= */
@@ -1659,7 +2005,8 @@
         var hallCount = hallsOf(idx).length;
         return '<span class="chip' + (idx === S.current && S.phase !== "gameOver" ? " current" : "") + '">'
           + '<span class="dot" style="background:' + PLAYER_COLORS[idx] + '"></span>'
-          + esc(p.name) + ' <span class="pct">印章 ' + done + '/' + total + '・' + Math.round(done / total * 100) +
+          + esc(p.name) + ' <span class="chip-pos">在「' + esc(BOARD[p.pos]) + '」</span>'
+          + ' <span class="pct">印章 ' + done + '/' + total + '・' + Math.round(done / total * 100) +
           '%・他連得 ' + p.talents + (hallCount ? '・會所 ' + hallCount : '') + '</span></span>';
       }).join("");
     }
@@ -1674,7 +2021,12 @@
           + '<div class="phead"><span class="dot" style="background:' + PLAYER_COLORS[idx] + '"></span><b>' + (idx + 1) + '. ' + esc(p.name) + '</b>'
           + (allKinds ? '<span class="badge-done">恩賜滿滿</span>' : '')
           + (p.motto ? '<span class="motto">「' + esc(p.motto) + '」</span>' : '')
-          + '</div><div class="prog">';
+          + '</div>'
+          + '<div class="pos-row"><span class="pos-label">目前位置</span><b>「' + esc(BOARD[p.pos]) + '」</b>'
+          + (idx === S.current && S.phase !== "gameOver" ? '<span class="pos-tag">輪到中</span>' : '')
+          + (isNet() && idx === NET.myGroup ? '<span class="pos-tag">你操作這組</span>' : '')
+          + '<button type="button" class="locate-btn" data-locate="' + p.pos + '">放大查看這格</button></div>'
+          + '<div class="prog">';
         CATS.forEach(function (c) {
           var target = S.targets[c.key];
           var have = Math.min(p.stamps[c.key], target);
@@ -1738,6 +2090,8 @@
         "確定賣回", function () { sellHall(cell); });
     }
     $("playerPanels").addEventListener("click", function (e) {
+      var locate = e.target.closest ? e.target.closest("[data-locate]") : null;
+      if (locate) { openCellCard(parseInt(locate.getAttribute("data-locate"), 10)); return; }
       var btn = e.target.closest ? e.target.closest("[data-sell]") : null;
       if (btn) askSellHall(parseInt(btn.getAttribute("data-sell"), 10));
     });
@@ -1756,17 +2110,22 @@
     }
     function setStatus(msg) {
       $("statusLine").textContent = msg;
+      $("fcStatus").textContent = msg;
       if (S) S.statusText = msg;
     }
     function updateTurnUI() {
       if (!S) return;
       var p = cur();
       $("turnDot").style.background = PLAYER_COLORS[S.current];
-      $("turnText").textContent = S.phase === "gameOver" ? "遊戲結束" : "輪到：" + p.name;
+      $("turnText").textContent = S.phase === "gameOver" ? "遊戲結束"
+        : "輪到：" + p.name + "（在「" + BOARD[p.pos] + "」）";
       var mine = canOperate();
-      $("rollBtn").disabled = rolling || S.phase !== "awaitRoll" || !mine;
-      $("rollBtn").textContent = (isNet() && !mine && S.phase !== "gameOver")
+      var rollLabel = (isNet() && !mine && S.phase !== "gameOver")
         ? "等待 " + p.name + " 操作" : "擲骰子";
+      $("rollBtn").disabled = rolling || S.phase !== "awaitRoll" || !mine;
+      $("rollBtn").textContent = rollLabel;
+      $("rollBtn2").disabled = $("rollBtn").disabled;
+      $("rollBtn2").textContent = rollLabel;
       $("settleBtn").classList.toggle("hidden", isNet() && !NET.isHost);
       $("restartBtn").classList.toggle("hidden", isNet() && !NET.isHost);
       $("settleBtn").disabled = rolling || S.phase !== "awaitRoll" || (isNet() && !NET.isHost);
@@ -3292,7 +3651,7 @@
       $("gameView").classList.remove("hidden");
       $("restoreNote").classList.add("hidden");
       if (wasHidden) { buildBoard(); startClock(); }
-      if (S.statusText) $("statusLine").textContent = S.statusText;
+      if (S.statusText) { $("statusLine").textContent = S.statusText; $("fcStatus").textContent = S.statusText; }
       renderAll();
       syncModalsFromPhase();
       refreshUndoBar();
