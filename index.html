@@ -777,8 +777,8 @@
           <h4>問題卡與他連得</h4>
           <ul>
             <li>問題卡有五種：問答題、唱詩歌、背經節、比手畫腳、英翻中。判定組可以按「顯示答案」核對（要按兩次，避免誤觸）；答題組裝置不顯示答案，避免偷看。單機模式請把裝置交給其他組判定。</li>
-            <li>英翻中：卡面顯示英文單字、音標、詞性與級別（第 1 級最常用、數字越大越冷門），答題組說出中文意思，由其他組判定；中文答案只給判定組看。單字共 1000 個，來源是「一年七次特會英文綱要字彙」（依歷年一年七次特會英文綱要出現頻率排序，扣除國中字彙），中文譯詞用主恢復用語，例如 salvation＝救恩、economy＝經綸、fellowship＝交通。英翻中約佔抽題三成，1000 字洗牌後不重複抽取，抽完才重新洗牌。</li>
-            <li>背誦經節的答案依<a href="https://recoveryversion.com.tw" target="_blank" rel="noopener noreferrer">網上聖經恢復本</a>的譯文與用詞；英翻中單字表可參考<a href="https://patmos-island.overcomer-jeffliu.workers.dev/conference-vocab/" target="_blank" rel="noopener noreferrer">一年七次特會英文綱要字彙</a>。</li>
+            <li>英翻中：卡面顯示英文單字、音標、詞性與級別（第 1 級最常用、數字越大越冷門），答題組說出中文意思，由其他組判定；中文答案只給判定組看。單字共 300 個，取字頻排名前 300 名（第 1 名 divine 至第 300 名 graft），來源是「一年七次特會英文綱要字彙」（依歷年一年七次特會英文綱要出現頻率排序，扣除國中字彙），中文譯詞用主恢復用語，例如 salvation＝救恩、economy＝經綸、fellowship＝交通。英翻中約佔抽題三成，300 字洗牌後不重複抽取，抽完才重新洗牌。</li>
+            <li>背誦經節的答案依<a href="https://recoveryversion.com.tw" target="_blank" rel="noopener noreferrer">網上聖經恢復本</a>的譯文與用詞；英翻中單字取「一年七次特會英文綱要字彙」字頻前 300 名，完整單字表可參考<a href="https://patmos-island.overcomer-jeffliu.workers.dev/conference-vocab/" target="_blank" rel="noopener noreferrer">一年七次特會英文綱要字彙</a>。</li>
             <li>比手畫腳：表演者按住「按住看題目」才看得到要比的詞，放開就隱藏，請其他人先閉眼。看好後按「開始計時 60 秒」，其他組才能判定；時間到可以重新計時。只能比手畫腳、不能出聲，全組猜中由其他組判定答對。</li>
             <li>每次答對另外獲得他連得：一般題目隨機獲得 1 或 2 個，只有「背誦經節」隨機獲得 1、2 或 5 個，加入餘額可用來蓋會所。獎勵畫面以「答題累積獲得」的他連得計算（不含開局 100 個、經過伯特利的 10 個與奉獻款收入）：答題累積每跨過 10 的倍數（10、20、30…）就跳出獎勵畫面慶祝，蓋會所花掉他連得不會重複領獎。</li>
           </ul>
@@ -950,8 +950,9 @@
       ["馬可福音 11:24","所以我告訴你們，凡你們禱告祈求的，無論是甚麼，只要信已經得著了，就必得著。"]
     ];
     var ACTS = ["挪亞方舟","摩西分紅海","大衛打敗歌利亞","五餅二魚","耶穌行走水面","浪子回頭","好撒瑪利亞人","保羅在大馬色路上遇見主","但以理在獅子坑","耶穌復活","施洗約翰","巴別塔"];
-    /* 英翻中單字表：一年七次特會英文綱要字彙 1000 字，依出現頻率排序（第 1 個最常用），
-       每字 [英文, IPA 音標, 詞性, 中文譯詞]，排名 = 索引 + 1，級別 = 每 20 字一級（共五十級）。
+    /* 英翻中單字表：一年七次特會英文綱要字彙字頻排名前 300 名（第 1 名 divine 至第 300 名 graft），
+       依出現頻率排序（第 1 個最常用），每字 [英文, IPA 音標, 詞性, 中文譯詞]，
+       排名 = 索引 + 1（連續 1–300），級別 = 每 20 字一級（共十五級）。
        來源：https://patmos-island.overcomer-jeffliu.workers.dev/conference-vocab/ */
     var VOCAB = [
       ["divine","/dɪˈvaɪn/","形容詞","神聖的"],["triune","/ˈtraɪjuːn/","形容詞","三一的"],["believer","/bɪˈliːvə/","名詞","信徒"],["resurrection","/rɛzəˈrɛkʃən/","名詞","復活"],
@@ -1028,182 +1029,7 @@
       ["jubilee","/ˈdʒʊbɪliː/","名詞","禧年"],["sake","/seɪk/","名詞","緣故"],["enlargement","/ɪnˈlɑːdʒmənt/","名詞","擴大"],["apart","/əˈpɑːt/","副詞","分別"],
       ["mainly","/ˈmeɪnli/","副詞","主要"],["dominion","/dəˈmɪnjən/","名詞","管治"],["organism","/ˈɒːɡənɪzm/","名詞","生機體"],["mutual","/ˈmjuːtʃʊəl/","形容詞","相互的"],
       ["breath","/brɛθ/","名詞","氣息"],["cleanse","/klɛnz/","動詞","潔淨"],["organically","/ɒːˈɡænɪkli/","副詞","生機地"],["prophecy","/ˈprɒfəsi/","名詞","預言"],
-      ["existence","/ɪɡˈzɪstəns/","名詞","存在"],["occupy","/ˈɒkjʊpaɪ/","動詞","佔有"],["sinful","/ˈsɪnfʊl/","形容詞","有罪的"],["graft","/ɡrɑːft/","名詞","接枝"],
-      ["sonship","/ˈsʌnʃɪp/","名詞","兒子的名分"],["religious","/rɪˈlɪdʒəs/","形容詞","宗教的"],["birth","/bəːθ/","名詞","出生"],["forgiveness","/fəˈɡɪvnɪs/","名詞","赦免"],
-      ["ordain","/ɒːˈdeɪn/","動詞","命定"],["totality","/ˈtoʊtælɪti/","名詞","總和"],["grain","/ɡreɪn/","名詞","子粒"],["terminate","/ˈtəːmɪneɪt/","形容詞","結束"],
-      ["compose","/kəmˈpoʊz/","動詞","組成"],["tribulation","/trɪbjʊˈleɪʃən/","名詞","患難"],["bountiful","/ˈbaʊntɪfʊl/","形容詞","豐富"],["uttermost","/ˈʌtəmoʊst/","形容詞","極點"],
-      ["likeness","/ˈlaɪknɪs/","名詞","樣式"],["thereby","/ˈðɛəbaɪ/","副詞","藉此"],["forever","/fəˈrɛvə/","副詞","永遠"],["constituent","/kənˈstɪtjʊənt/","名詞","成分"],
-      ["regarding","/rɪˈɡɑːdɪŋ/","介系詞","關於"],["qualify","/ˈkwɒlɪfaɪ/","動詞","資格"],["breathe","/briːð/","動詞","呼吸"],["baptize","/bæpˈtaɪz/","動詞","施浸"],
-      ["rebellion","/rɪˈbɛljən/","名詞","背叛"],["pour","/pɒː/","名詞","傾倒"],["cast","/kɑːst/","名詞","扔"],["household","/ˈhaʊshoʊld/","名詞","家庭"],
-      ["portray","/pɒːˈtreɪ/","動詞","描繪"],["satanic","/səˈtænɪk/","形容詞","撒但的"],["justify","/ˈdʒʌstɪfaɪ/","動詞","稱義"],["correspond","/kɒrɪˈspɒnd/","動詞","相當"],
-      ["inherit","/ɪnˈhɛrɪt/","動詞","承受"],["uplift","/ʌpˈlɪft/","名詞","高舉"],["substance","/ˈsʌbstəns/","名詞","本質"],["earthly","/ˈəːθli/","形容詞","屬地的"],
-      ["testify","/ˈtɛstɪfaɪ/","動詞","作見證"],["battle","/bætl/","名詞","爭戰"],["extent","/ɪkˈstɛnt/","名詞","程度"],["execute","/ˈɛksɪkjuːt/","動詞","執行"],
-      ["counterpart","/ˈkaʊntəpɑːt/","名詞","配偶"],["veil","/veɪl/","名詞","幔子"],["captive","/ˈkæptɪv/","名詞","俘虜"],["soil","/sɒɪl/","名詞","土壤"],
-      ["seal","/siːl/","名詞","印記"],["mention","/ˈmɛnʃən/","名詞","提到"],["kingship","/ˈkɪŋʃɪp/","名詞","國度"],["embody","/ɪmˈbɒdi/","動詞","具體化"],
-      ["absorb","/əbˈsɒːb/","動詞","吸收"],["empower","/ɪmˈpaʊə/","動詞","加力"],["simply","/ˈsɪmpli/","副詞","簡單地"],["ultimately","/ˈʌltɪmətli/","副詞","最終"],
-      ["incorporate","/ɪnˈkɒːpəreɪt/","形容詞","合併"],["habitation","/hæbɪˈteɪʃən/","名詞","居所"],["responsibility","/rɪspɒnsəˈbɪlɪti/","名詞","責任"],["midst","/mɪdst/","名詞","中間"],
-      ["absolute","/ˈæbsəluːt/","形容詞","絕對的"],["magnify","/ˈmæɡnɪfaɪ/","動詞","顯大"],["coordination","/koʊɒːdɪˈneɪʃən/","名詞","配搭"],["incorporation","/ɪnkɒːpəˈreɪʃən/","名詞","合併"],
-      ["tripartite","/traɪˈpɑːtaɪt/","形容詞","三部分的"],["capacity","/kəˈpæsɪti/","名詞","能力"],["permeate","/ˈpəːmɪeɪt/","動詞","浸透"],["offering","/ˈɒfərɪŋ/","名詞","祭物"],
-      ["begotten","/bɪˈɡɒtn/","動詞","獨生"],["fellow","/ˈfɛloʊ/","名詞","同伴"],["usher","/ˈʌʃə/","名詞","引進"],["unite","/juːˈnaɪt/","動詞","聯合"],
-      ["newness","/ˈnjuːnɪs/","名詞","新樣"],["extensive","/ɪkˈstɛnsɪv/","形容詞","延展無限"],["mount","/maʊnt/","名詞","山"],["bridegroom","/ˈbraɪdɡrʊm/","名詞","新郎"],
-      ["designate","/ˈdɛzɪɡneɪt/","動詞","指明"],["restore","/rɪˈstɒː/","動詞","恢復"],["serpent","/ˈsəːpənt/","名詞","蛇"],["vital","/vaɪtl/","形容詞","重要的"],
-      ["pride","/praɪd/","名詞","驕傲"],["regard","/rɪˈɡɑːd/","名詞","看作"],["olive","/ˈɒlɪv/","名詞","橄欖"],["judicial","/dʒuːˈdɪʃəl/","形容詞","法理的"],
-      ["degradation","/dɛɡrəˈdeɪʃən/","名詞","墮落"],["objective","/əbˈdʒɛktɪv/","名詞","客觀的"],["millennium","/mɪˈlɛnɪəm/","名詞","千年國度"],["bronze","/brɒnz/","名詞","銅"],
-      ["sphere","/sfɪə/","名詞","範圍"],["failure","/ˈfeɪljə/","名詞","失敗"],["rejoice","/rɪˈdʒɒɪs/","動詞","喜樂"],["outer","/ˈaʊtə/","形容詞","外面的"],
-      ["development","/dɪˈvɛləpmənt/","名詞","發展"],["condemn","/kənˈdɛm/","動詞","定罪"],["intend","/ɪnˈtɛnd/","動詞","計劃, 打算, 意思是"],["belove","/bɪˈlʌv/","動詞","良人"],
-      ["characteristic","/kærəktəˈrɪstɪk/","名詞","特徵"],["subdue","/səbˈdjuː/","動詞","征服"],["bethel","/ˈbɛθəl/","名詞","伯特利"],["circumstance","/ˈsəːkəmstəns/","名詞","環境"],
-      ["commission","/kəˈmɪʃən/","名詞","託付"],["transmission","/trænsˈmɪʃən/","名詞","傳輸"],["satisfied","/ˈsætɪsfaɪəd/","形容詞","滿足的"],["accomplishment","/əˈkʌmplɪʃmənt/","名詞","完成"],
-      ["tribe","/traɪb/","名詞","支派"],["enlighten","/ɪnˈlaɪtn/","動詞","光照"],["attain","/əˈteɪn/","動詞","達到"],["submit","/səbˈmɪt/","動詞","服從"],
-      ["victorious","/vɪkˈtɔːrɪəs/","形容詞","得勝的"],["appoint","/əˈpɒɪnt/","動詞","設立"],["species","/ˈspiːʃɪz/","名詞","種類"],["reconstitute","/riːˈkɒnstɪtjuːt/","動詞","重新構成"],
-      ["conduct","/ˈkɔndʌkt/","名詞","行為"],["sanctuary","/ˈsæŋktʃʊəri/","名詞","聖所"],["conscience","/ˈkɒnʃəns/","名詞","良心"],["transfer","/trænsˈfəː/","名詞","遷移"],
-      ["stewardship","/ˈstjuːwədʃɪp/","名詞","管家職分"],["ash","/æʃ/","名詞","灰"],["versus","/ˈvəːsəs/","介系詞","與…相對"],["numb","/nʌm/","形容詞","麻木"],
-      ["conquer","/ˈkɒŋkə/","動詞","征服"],["united","/juːˈnaɪtɪd/","形容詞","聯合"],["reconcile","/ˈrɛkənsaɪl/","動詞","和好"],["commandment","/kəˈmɑːndmənt/","名詞","誡命"],
-      ["forsake","/fəˈseɪk/","動詞","離棄"],["marriage","/ˈmærɪdʒ/","名詞","婚娶"],["healing","/ˈhiːlɪŋ/","形容詞","醫治"],["proclaim","/prəˈkleɪm/","動詞","宣告"],
-      ["restoration","/rɛstəˈreɪʃən/","名詞","恢復"],["mysterious","/mɪsˈtɪərɪəs/","形容詞","奧祕的"],["worldly","/ˈwəːldli/","形容詞","屬世的"],["render","/ˈrɛndə/","動詞","回報, 給於, 付給, 彙報, 提出, 捨棄, 反映, 表示, 表演, 致使,"],
-      ["ointment","/ˈɒɪntmənt/","名詞","膏油"],["exalted","/ɪɡˈzɒːltɪd/","形容詞","被高舉的"],["baptism","/ˈbæptɪzm/","名詞","浸"],["sufficient","/səˈfɪʃənt/","形容詞","充足"],
-      ["ordinance","/ˈɒːdɪnəns/","名詞","條例"],["worthy","/ˈwəːði/","名詞","配得"],["harvest","/ˈhɑːvɪst/","名詞","莊稼"],["degrade","/dɪˈɡreɪd/","動詞","墮落"],
-      ["crown","/kraʊn/","名詞","冠冕"],["behold","/bɪˈhoʊld/","動詞","觀看"],["repent","/rɪˈpɛnt/","動詞","悔改"],["curse","/kəːs/","名詞","咒詛"],
-      ["enthrone","/ɪnˈθroʊn/","動詞","登寶座"],["sovereignty","/ˈsɒvrənti/","名詞","主宰的權柄"],["realization","/rɪəlaɪˈzeɪʃən/","名詞","領悟"],["heal","/hiːl/","動詞","醫治"],
-      ["wheat","/hwiːt/","名詞","麥子"],["ambition","/æmˈbɪʃən/","名詞","野心"],["loss","/lɒs/","名詞","損失"],["inwardly","/ˈɪnwədli/","副詞","裡面"],
-      ["teaching","/ˈtiːtʃɪŋ/","名詞","教訓"],["discipline","/ˈdɪsɪplɪn/","名詞","管教"],["wherever","/hwɛərˈɛvə/","副詞","何處"],["mold","/moʊld/","名詞","模子"],
-      ["warrior","/ˈwɒːrɪə/","名詞","戰士"],["fourth","/fɒːθ/","數詞","第四"],["directly","/dɪˈrɛktli/","副詞","直接"],["attitude","/ˈætɪtjuːd/","名詞","態度"],
-      ["blessing","/ˈblɛsɪŋ/","名詞","祝福"],["unlimited","/ʌnˈlɪmɪtɪd/","形容詞","無限"],["continuation","/kəntɪnjʊˈeɪʃən/","名詞","繼續"],["rebuild","/rɪˈbɪld/","動詞","重建"],
-      ["force","/fɒːs/","名詞","勢力"],["priestly","/ˈpriːstli/","形容詞","祭司的"],["rod","/rɒd/","名詞","杖"],["prevail","/prɪˈveɪl/","動詞","得勝"],
-      ["original","/əˈrɪdʒənl/","形容詞","原初"],["prove","/pruːv/","動詞","證明"],["purify","/ˈpjʊərɪfaɪ/","動詞","潔淨"],["centrality","/sɛnˈtrælɪti/","名詞","中心性"],
-      ["constant","/ˈkɒnstənt/","名詞","常數, 恆量"],["consume","/kənˈsjuːm/","動詞","消耗"],["intercession","/ɪntəˈsɛʃən/","名詞","代求"],["consecration","/kɒnsɪˈkreɪʃən/","名詞","奉獻"],
-      ["truly","/ˈtruːli/","副詞","的確"],["preeminence","/priːˈɛmɪnəns/","名詞","居首位"],["opportunity","/ɒpəˈtjuːnɪti/","名詞","機會"],["transmit","/trænsˈmɪt/","動詞","傳輸"],
-      ["indwell","/ɪnˈdwɛl/","動詞","內住"],["initiate","/ɪˈnɪʃɪeɪt/","名詞","發起"],["rebel","/rɛbl/","名詞","背叛"],["mighty","/ˈmaɪti/","名詞","大能"],
-      ["completely","/kəmˈpliːtli/","副詞","完全"],["normal","/nɒːml/","名詞","正常"],["bud","/bʌd/","名詞","芽"],["behalf","/bɪˈhɑːf/","名詞","為著"],
-      ["universally","/ˌjunəˈvɝsəli/","副詞","宇宙"],["universality","/juːnɪˈsælɪti/","名詞","普及"],["seeker","/ˈsiːkə/","名詞","尋求者"],["firstfruit","/ˈfəːstfruːt/","名詞","初熟的果子"],
-      ["completion","/kəmˈpliːʃən/","名詞","完成"],["reconciliation","/ˌrɛkənsɪlɪˈeɪʃən/","名詞","和好"],["propitiation","/prəˌpɪʃiˈeɪʃən/","名詞","平息"],["allot","/əˈlɒt/","動詞","分給"],
-      ["practicality","/præktɪˈkælɪti/","名詞","實際"],["usurp","/juːˈzəːp/","動詞","篡奪"],["aside","/əˈsaɪd/","名詞","一旁"],["coordinate","/koʊˈɒːdɪneɪt/","名詞","配搭"],
-      ["mixture","/ˈmɪkstʃə/","名詞","混雜"],["crush","/krʌʃ/","名詞","粉碎"],["descend","/dɪˈsɛnd/","動詞","降下"],["ladder","/ˈlædə/","名詞","梯子"],
-      ["outwardly","/ˈajtwədli/","副詞","外面地"],["remove","/rɪˈmuːv/","動詞","除去"],["heir","/ɛə/","名詞","後嗣"],["motivate","/ˈmoʊtɪveɪt/","動詞","激勵"],
-      ["transfuse","/trænsˈfjuːz/","動詞","灌輸"],["dispensation","/dɪspɛnˈseɪʃən/","名詞","時代"],["display","/dɪsˈpleɪ/","名詞","展示"],["bind","/baɪnd/","動詞","捆綁"],
-      ["duplication","/djuːplɪˈkeɪʃən/","名詞","複製"],["wholly","/ˈhoʊli/","副詞","完全"],["journey","/ˈdʒəːni/","名詞","行程"],["steward","/ˈstjuːwəd/","名詞","管家"],
-      ["faithfulness","/ˈfeɪθfʊlnɪs/","名詞","忠信"],["breastplate","/ˈbrɛstpleɪt/","名詞","胸牌"],["flame","/fleɪm/","名詞","火焰"],["concerned","/kənˈsəːnd/","形容詞","關心的"],
-      ["unsearchable","/ʌnˈsəːtʃəbl/","形容詞","追測不盡"],["godliness","/ˈɡɒdlɪnɪs/","名詞","敬虔"],["justification","/dʒʌstɪfɪˈkeɪʃən/","名詞","稱義"],["apostasy","/əˈpɒstəsi/","名詞","背道"],
-      ["due","/djuː/","名詞","應得的東西, 應付款"],["struggle","/strʌɡl/","名詞","奮鬥"],["application","/æplɪˈkeɪʃən/","名詞","應用"],["excellency","/ˈɛkslənsi/","名詞","至寶"],
-      ["offend","/əˈfɛnd/","動詞","得罪"],["comfort","/ˈkʌmfət/","名詞","安慰"],["revive","/rɪˈvaɪv/","動詞","復興"],["virgin","/ˈvəːdʒɪn/","名詞","童女"],
-      ["frustrate","/ˈfrʌstreɪt/","動詞","破壞"],["doctrine","/ˈdɒktrɪn/","名詞","教訓"],["wilderness","/ˈwɪldənɪs/","名詞","曠野"],["being","/ˈbiːɪŋ/","名詞","生命"],
-      ["typology","/taɪˈpɒlədʒi/","名詞","預表論"],["assimilate","/əˈsɪmɪleɪt/","動詞","吸收"],["furthermore","/ˌfəːðəˈmɒː/","副詞","再者"],["subdued","/səbˈdjuːd/","形容詞","征服"],
-      ["preciousness","/ˈprɛʃəsnəs/","名詞","寶貴"],["generate","/ˈdʒɛnəreɪt/","動詞","產生"],["propagation","/prɒpəˈɡeɪʃən/","名詞","繁殖"],["individualistic","/ˌɪndɪˌvɪdjʊəˈlɪstɪk/","形容詞","個人主義的"],
-      ["nourishment","/ˈnəːrɪʃmənt/","名詞","滋養"],["corrupt","/kəˈrʌpt/","形容詞","敗壞"],["vanity","/ˈvænɪti/","名詞","虛空"],["confess","/kənˈfɛs/","動詞","認罪"],
-      ["abundance","/əˈbʌndəns/","名詞","豐富"],["mankind","/mænˈkaɪnd/","名詞","人類"],["aggregate","/ˈæɡrɪɡət/","名詞","總和"],["reduce","/rɪˈdjuːs/","動詞","減少"],
-      ["harmony","/ˈhɑːməni/","名詞","和諧"],["arbitrate","/ˈɑːbɪtreɪt/","動詞","仲裁"],["pearl","/pəːl/","名詞","珍珠"],["lust","/lʌst/","名詞","情慾"],
-      ["account","/əˈkaʊnt/","名詞","報告, 解釋, 估價, 理由, 利潤, 算賬, 帳目"],["stature","/ˈstætʃə/","名詞","身材"],["unless","/ʌnˈlɛs/","連接詞","除非"],["composition","/kɒmpəˈzɪʃən/","名詞","組成"],
-      ["enrich","/ɪnˈrɪtʃ/","動詞","使豐富"],["tender","/ˈtɛndə/","形容詞","溫柔"],["proceed","/proʊˈsiːd/","動詞","出來"],["sustain","/səˈsteɪn/","動詞","維持"],
-      ["relation","/rɪˈleɪʃən/","名詞","關係"],["companion","/kəmˈpænjən/","名詞","同伴"],["deed","/diːd/","名詞","行爲"],["depth","/dɛpθ/","名詞","深處"],
-      ["thorough","/ˈθʌrə/","形容詞","徹底的"],["thoroughly","/ˈθʌrəli/","副詞","徹底"],["royal","/ˈrɒɪəl/","名詞","王室的"],["determine","/dɪˈtəːmɪn/","動詞","決定"],
-      ["leadership","/ˈliːdəʃɪp/","名詞","領導"],["yoke","/joʊk/","名詞","軛"],["circulation","/səːkjʊˈleɪʃən/","名詞","循環"],["expiation","/ɛkspɪˈeɪʃən/","名詞","遮罪"],
-      ["commit","/kəˈmɪt/","動詞","犯下"],["destruction","/dɪˈstrʌkʃən/","名詞","毀滅"],["affection","/əˈfɛkʃən/","名詞","情感"],["weakness","/ˈwiːknɪs/","名詞","軟弱"],
-      ["sword","/sɒːd/","名詞","劍"],["endurance","/ɪnˈdjʊərəns/","名詞","忍耐"],["millennial","/mɪˈlɛnɪəl/","形容詞","千年國的"],["enlightened","/ɪnˈlaɪtnd/","形容詞","得光照的"],
-      ["perfection","/pəˈfɛkʃən/","名詞","完全"],["overflow","/oʊvəˈfloʊ/","名詞","滿溢"],["demon","/ˈdiːmən/","名詞","鬼"],["inhabit","/ɪnˈhæbɪt/","動詞","居住"],
-      ["participation","/pɑːtɪsɪˈpeɪʃən/","名詞","有份"],["governmental","/ɡʌvənˈmɛntl/","形容詞","管理的"],["armor","/ˈɑːmə/","名詞","軍裝"],["obedience","/əˈbiːdjəns/","名詞","順從"],
-      ["leaven","/lɛvn/","名詞","酵"],["protection","/prəˈtɛkʃən/","名詞","保護"],["sweetness","/ˈswiːtnɪs/","名詞","甜美"],["overlay","/oʊvəˈleɪ/","名詞","包上"],
-      ["chaos","/ˈkeɪɒs/","名詞","混亂"],["addition","/əˈdɪʃən/","名詞","加法, 增加的人(或物)"],["cornerstone","/ˈkɔːnəstəjn/","名詞","房角石"],["bury","/ˈbɛri/","動詞","埋葬"],
-      ["fragrance","/ˈfreɪɡrəns/","名詞","香氣"],["restrict","/rɪˈstrɪkt/","動詞","約束"],["conscious","/ˈkɒnʃəs/","形容詞","感覺"],["convey","/kənˈveɪ/","動詞","傳達"],
-      ["captivity","/kæpˈtɪvɪti/","名詞","被擄"],["rebellious","/rɪˈbɛljəs/","形容詞","背叛的"],["atmosphere","/ˈætməsfɪə/","名詞","氣氛"],["surpass","/səˈpɑːs/","動詞","超越"],
-      ["rescue","/ˈrɛskjuː/","名詞","拯救"],["recognize","/ˈrɛkəɡnaɪz/","動詞","承認"],["dispensational","/dɪspɛnˈseɪʃənəl/","形容詞","時代的"],["status","/ˈsteɪtəs/","名詞","身分"],
-      ["boast","/boʊst/","名詞","誇耀"],["dew","/djuː/","名詞","甘露"],["distract","/dɪsˈtrækt/","動詞","打岔"],["regardless","/rɪˈɡɑːdlɪs/","形容詞","不管"],
-      ["quench","/kwɛntʃ/","動詞","熄滅"],["slay","/sleɪ/","動詞","殺死"],["watchful","/ˈwɒtʃfʊl/","形容詞","儆醒"],["symbolize","/ˈsɪmblaɪz/","動詞","象徵"],
-      ["preparation","/prɛpəˈreɪʃən/","名詞","預備"],["exaltation","/ɛɡzɒːlˈteɪʃən/","名詞","高舉"],["detail","/ˈdiːteɪl/","名詞","細節"],["transfiguration","/ˌtrænsfɪɡjʊˈreɪʃən/","名詞","變形"],
-      ["demand","/dɪˈmɑːnd/","名詞","要求"],["multiply","/ˈmʌltɪplaɪ/","動詞","繁增"],["empire","/ˈɛmpaɪə/","名詞","帝國"],["preference","/ˈprɛfərəns/","名詞","偏好"],
-      ["heed","/hiːd/","名詞","留意"],["discern","/dɪˈzəːn/","動詞","分辨"],["procedure","/prəˈsiːdʒə/","名詞","手續"],["prototype","/ˈproʊtətaɪp/","名詞","原型"],
-      ["transfigure","/trænsˈfɪɡə/","動詞","變形"],["expose","/ɪkˈspoʊz/","動詞","暴露"],["transcend","/trænˈsɛnd/","動詞","超越"],["continual","/kənˈtɪnjʊəl/","形容詞","不斷的"],
-      ["instruction","/ɪnˈstrʌkʃən/","名詞","指示"],["various","/ˈvɛərɪəs/","形容詞","各樣"],["solid","/ˈsɒlɪd/","名詞","堅固"],["uniquely","/juˈnikli/","副詞","獨特地；珍奇地"],
-      ["divisive","/dɪˈvaɪsɪv/","形容詞","分裂的"],["passover","/ˈpæsoʊvə/","名詞","逾越節"],["identify","/aɪˈdɛntɪfaɪ/","動詞","聯合"],["splendor","/ˈsplɛndə/","名詞","輝煌"],
-      ["respond","/rɪˈspɒnd/","動詞","回應"],["observe","/əbˈzəːv/","動詞","觀察"],["despise","/dɪˈspaɪz/","動詞","輕看"],["counsel","/ˈkaʊnsəl/","名詞","旨意"],
-      ["opposition","/ɒpəˈzɪʃən/","名詞","反對"],["oppose","/əˈpoʊz/","動詞","反對"],["delight","/dɪˈlaɪt/","名詞","喜悅"],["figure","/ˈfɪɡə/","名詞","人物"],
-      ["substitute","/ˈsʌbstɪtjuːt/","名詞","代替"],["encourage","/ɪnˈkʌrɪdʒ/","動詞","鼓勵"],["consist","/kənˈsɪst/","動詞","由…組成"],["liken","/ˈlaɪkən/","動詞","比作"],
-      ["trespass","/ˈtrɛspəs/","名詞","贖愆祭"],["structure","/ˈstrʌktʃə/","名詞","結構"],["organization","/ɒːɡənaɪˈzeɪʃən/","名詞","組織"],["whoever","/hʊˈɛvə/","代名詞","任何人, 無論誰"],
-      ["surely","/ˈʃʊəli/","副詞","必定"],["enliven","/ɪnˈlaɪvn/","動詞","點活"],["adversary","/ˈædvəsəri/","名詞","對頭"],["immediately","/ɪˈmiːdɪətli/","副詞","立即"],
-      ["apostate","/əˈpɒsteɪt/","名詞","背道的"],["deify","/ˈdiːɪfaɪ/","動詞","使成為神"],["submission","/səbˈmɪʃən/","名詞","服從"],["conclude","/kənˈkluːd/","動詞","結束"],
-      ["bondage","/ˈbɒndɪdʒ/","名詞","捆綁"],["breast","/brɛst/","名詞","胸"],["anxiety","/æŋˈzaɪəti/","名詞","憂慮"],["persecute","/ˈpəːsɪkjuːt/","動詞","逼迫"],
-      ["smite","/smaɪt/","動詞","擊殺"],["engage","/ɪnˈɡeɪdʒ/","動詞","從事"],["multiplication","/mʌltɪplɪˈkeɪʃən/","名詞","繁增"],["contrary","/ˈkɒntrəri/","形容詞","相反的"],
-      ["intensification","/ɪnˌtɛnsɪfɪˈkeɪʃən/","名詞","加強"],["scatter","/ˈskætə/","名詞","分散"],["equip","/ɪˈkwɪp/","動詞","裝備"],["acceptable","/əkˈsɛptəbl/","形容詞","蒙悅納的"],
-      ["lowly","/ˈloʊli/","形容詞","謙卑"],["consideration","/kənsɪdəˈreɪʃən/","名詞","考慮"],["adequate","/ˈædɪkwət/","形容詞","充分的"],["invisible","/ɪnˈvɪzəbl/","形容詞","看不見的"],
-      ["richly","/ˈrɪtʃli/","副詞","豐富地"],["lawlessness","/ˈlɔːləsnəs/","名詞","不法"],["await","/əˈweɪt/","動詞","等候"],["constantly","/ˈkɒnstəntli/","副詞","不斷"],
-      ["forbearance","/fɒːˈbɛərəns/","名詞","忍耐"],["morality","/məˈrælɪti/","名詞","道德"],["exalt","/ɪɡˈzɒːlt/","動詞","高舉"],["descendant","/dɪˈsɛndənt/","名詞","後裔"],
-      ["sovereign","/ˈsɒvrɪn/","名詞","主宰的"],["initial","/ɪˈnɪʃəl/","名詞","起初"],["cease","/siːs/","名詞","停止"],["essential","/ɪˈsɛnʃəl/","名詞","素質的"],
-      ["humility","/hjuːˈmɪlɪti/","名詞","謙卑"],["cooperation","/koʊɒpəˈreɪʃən/","名詞","合作"],["actual","/ˈæktʃʊəl/","形容詞","實際的"],["destiny","/ˈdɛstɪni/","名詞","定命"],
-      ["parable","/ˈpærəbl/","名詞","比喻"],["expansion","/ɪkˈspænʃən/","名詞","擴展"],["supreme","/sjʊˈpriːm/","名詞","最高"],["lee","/liː/","名詞","李"],
-      ["corporately","/ˈkɒːpərɪtli/","副詞","團體地"],["confidence","/ˈkɒnfɪdəns/","名詞","信靠"],["persecution","/pəːsɪˈkjuːʃən/","名詞","逼迫"],["privately","/ˈpɹaɪvətli/","副詞","秘密地；私下地"],
-      ["shed","/ʃɛd/","名詞","流出"],["stanza","/ˈstænzə/","名詞","節"],["exactly","/ɪɡˈzæktli/","副詞","完全"],["miniature","/ˈmɪnɪətʃə/","名詞","小影"],
-      ["shadow","/ˈʃædoʊ/","名詞","影子"],["cherub","/ˈtʃɛrəb/","名詞","基路伯"],["thirst","/θəːst/","名詞","乾渴"],["wick","/wɪk/","名詞","燈芯"],
-      ["martyr","/ˈmɑːtə/","名詞","殉道者"],["administrate","/ədˈmɪnɪstreɪt/","動詞","管理"],["separation","/sɛpəˈreɪʃən/","名詞","分別"],["jasper","/ˈdʒæspə/","名詞","碧玉"],
-      ["weep","/wiːp/","名詞","流淚"],["slavery","/ˈsleɪvəri/","名詞","奴役"],["preeminent","/priːˈɛmɪnənt/","形容詞","居首位的"],["inscribe","/ɪnˈskraɪb/","動詞","寫"],
-      ["laver","/ˈleɪvə/","名詞","洗濯盆"],["inclusion","/ɪnˈklʊʒən/","名詞","總括"],["definition","/dɛfɪˈnɪʃən/","名詞","定義"],["spiritually","/ˈspɪɹɪˌtʃuəˌli/","副詞","屬靈地"],
-      ["submissive","/səbˈmɪsɪv/","形容詞","服從的"],["practiced","/ˈpræktɪst/","形容詞","實行"],["follower","/ˈfɒloʊə/","名詞","跟隨者"],["horizontal","/hɒrɪˈzɒntəl/","名詞","橫的"],
-      ["digest","/dɪˈdʒɛst/","名詞","消化"],["conformation","/kɒnfɒːˈmeɪʃən/","名詞","模成"],["phrase","/freɪz/","名詞","慣用語, 詞組, 成語, 措詞, 樂句"],["spirituality","/ˌspɪrɪtjʊˈælɪti/","名詞","屬靈"],
-      ["thornbush","/ˈθɔːnbʊʃ/","名詞","荊棘"],["annul","/əˈnʌl/","動詞","廢除"],["idolatry","/aɪˈdɒlətri/","名詞","拜偶像"],["shame","/ʃeɪm/","名詞","羞辱"],
-      ["kingly","/ˈkɪŋli/","形容詞","君王的"],["emphasis","/ˈɛmfəsɪs/","名詞","強調"],["dealing","/ˈdiːlɪŋ/","名詞","對付"],["explanation","/ɛkspləˈneɪʃən/","名詞","解釋"],
-      ["infinite","/ˈɪnfɪnɪt/","名詞","無限"],["joint","/dʒɒɪnt/","名詞","關節"],["metabolic","/mɛtəˈbɒlɪk/","形容詞","新陳代謝的"],["translate","/trænsˈleɪt/","動詞","譯為"],
-      ["uphold","/ʌpˈhoʊld/","動詞","托住"],["compassion","/kəmˈpæʃən/","名詞","憐憫"],["unchanging","/ʌnˈtʃeɪndʒɪŋ/","形容詞","不變"],["vertical","/ˈvəːtɪkl/","形容詞","垂直的"],
-      ["predestinate","/priːˈdɛstɪneɪt/","動詞","預定"],["powerful","/ˈpaʊəfʊl/","形容詞","有力的"],["clothe","/kloʊð/","動詞","穿上"],["calf","/kɑːf/","名詞","牛犢"],
-      ["builder","/ˈbɪldə/","名詞","建造者"],["otherwise","/ˈʌðəwaɪz/","副詞","否則"],["unleavened","/ʌnˈlɛvənd/","形容詞","無酵的"],["energize","/ˈɛnədʒaɪz/","動詞","加力"],
-      ["brotherly","/ˈbrʌðəli/","形容詞","弟兄相愛"],["divinely","/dɪˈvaɪnli/","副詞","神聖地"],["basis","/ˈbeɪsɪs/","名詞","基礎"],["provision","/prəˈvɪʒən/","名詞","預備"],
-      ["corruption","/kəˈrʌpʃən/","名詞","敗壞"],["reflect","/rɪˈflɛkt/","動詞","反映"],["capture","/ˈkæptʃə/","名詞","擄獲"],["prison","/prɪzn/","名詞","監牢"],
-      ["behavior","/bɪˈheɪvjə/","名詞","行為"],["announce","/əˈnaʊns/","動詞","傳揚"],["chief","/tʃiːf/","名詞","主要"],["nullify","/ˈnʌlɪfaɪ/","動詞","廢掉"],
-      ["confusion","/kənˈfjuːʒən/","名詞","混亂"],["regulation","/rɛɡjʊˈleɪʃən/","名詞","規則"],["practically","/ˈpræktɪkli/","副詞","實際上"],["settle","/sɛtl/","名詞","解決"],
-      ["exhibit","/ɪɡˈzɪbɪt/","名詞","展示"],["clearly","/ˈklɪəli/","副詞","清楚地"],["miracle","/ˈmɪrəkl/","名詞","神蹟"],["possibility","/pɒsəˈbɪlɪti/","名詞","可能"],
-      ["pasture","/ˈpæstʃə/","名詞","草場"],["countenance","/ˈkaʊntənəns/","名詞","面容"],["seventh","/sɛvnθ/","數詞","第七"],["unclean","/ʌnˈkliːn/","形容詞","不潔的"],
-      ["transparent","/trænsˈpærənt/","形容詞","透明"],["temptation","/tɛmpˈteɪʃən/","名詞","試誘"],["abolish","/əˈbɒlɪʃ/","動詞","廢掉"],["instruct","/ɪnˈstrʌkt/","動詞","教導"],
-      ["psalmist","/ˈsɑːmɪst/","名詞","詩人"],["trial","/ˈtraɪəl/","名詞","試煉"],["romance","/roʊˈmæns/","名詞","羅曼史"],["physician","/fɪˈzɪʃən/","名詞","醫生"],
-      ["utterly","/ˈʌtəli/","副詞","完全"],["vain","/veɪn/","形容詞","徒然的"],["adjust","/əˈdʒʌst/","動詞","調整"],["distinction","/dɪsˈtɪŋkʃən/","名詞","區別"],
-      ["persevere","/pəːsɪˈvɪə/","動詞","堅忍"],["arrangement","/əˈreɪndʒmənt/","名詞","安排"],["representative","/rɛprɪˈzɛntətɪv/","名詞","代表"],["watchman","/ˈwɒtʃmən/","名詞","巡夜者, 看守人"],
-      ["economical","/iːkəˈnɒmɪkəl/","形容詞","經綸的"],["reap","/riːp/","動詞","收割"],["escape","/ɪˈskeɪp/","名詞","逃避"],["desperate","/ˈdɛspərət/","形容詞","迫切的"],
-      ["criticize","/ˈkrɪtɪsaɪz/","動詞","批評"],["deeply","/ˈdiːpli/","副詞","深深地"],["linen","/ˈlɪnɪn/","名詞","細麻布"],["afford","/əˈfɒːd/","動詞","供給"],
-      ["scriptural","/ˈskrɪptʃərəl/","形容詞","聖經的"],["appreciation","/əpriːʃɪˈeɪʃən/","名詞","珍賞"],["boldness","/ˈboəldlɪnɪs/","名詞","放膽"],["repentance","/rɪˈpɛntəns/","名詞","悔改"],
-      ["limitation","/lɪmɪˈteɪʃən/","名詞","限制"],["illustrate","/ˈɪləstreɪt/","動詞","說明"],["propagate","/ˈprɒpəɡeɪt/","動詞","繁殖"],["apostolic","/ˌæpəsˈtɔlɪk/","形容詞","使徒的"],
-      ["blossom","/ˈblɒsəm/","名詞","開花"],["masterpiece","/ˈmɑːstəpiːs/","名詞","傑作"],["strip","/strɪp/","名詞","剝奪"],["connect","/kəˈnɛkt/","動詞","連接"],
-      ["iniquity","/ɪˈnɪkwɪti/","名詞","罪孽"],["affliction","/əˈflɪkʃən/","名詞","患難"],["definite","/ˈdɛfɪnɪt/","形容詞","確定的"],["freely","/ˈfriːli/","副詞","白白地"],
-      ["defect","/dɪˈfɛkt/","名詞","缺點"],["field","/fiːld/","名詞","田地"],["organ","/ˈɒːɡən/","名詞","器官"],["qualification","/kwɒlɪfɪˈkeɪʃən/","名詞","資格"],
-      ["meek","/miːk/","形容詞","柔和"],["merciful","/ˈməːsɪfʊl/","形容詞","憐憫"],["abound","/əˈbaʊnd/","動詞","洋溢"],["circumcision","/ˌsəːkəmˈsɪʒən/","名詞","割禮"],
-      ["safeguard","/ˈseɪfɡɑːd/","名詞","保障"],["muse","/mjuːz/","名詞","默想"],["electrum","/ɪˈlɛktrəm/","名詞","金銀合金"],["depict","/dɪˈpɪkt/","動詞","描繪"],
-      ["gird","/ɡəːd/","名詞","束上"],["widow","/ˈwɪdoʊ/","名詞","寡婦"],["advance","/ədˈvɑːns/","名詞","前進, 進展, 行過的路程"],["automatic","/ɒːtəˈmætɪk/","名詞","自動的"],
-      ["eliminate","/ɪˈlɪmɪneɪt/","動詞","消除"],["obstacle","/ˈɒbstəkl/","名詞","障礙"],["training","/ˈtreɪnɪŋ/","名詞","訓練"],["motive","/ˈmoʊtɪv/","名詞","動機"],
-      ["contrast","/kənˈtræst/","名詞","相對"],["secretly","/ˈsiːkrɪtli/","副詞","隱密的"],["bond","/bɒnd/","名詞","聯索"],["spice","/spaɪs/","名詞","香料"],
-      ["subjectively","/səbˈdʒɛktɪvli/","副詞","主觀地"],["assure","/əˈʃʊə/","動詞","保證"],["remnant","/ˈrɛmnənt/","名詞","餘民"],["partaker","/pɑːˈteɪkə/","名詞","有分者"],
-      ["discharge","/dɪsˈtʃɑːdʒ/","動詞","排除"],["portrait","/ˈpɒːtreɪt/","名詞","描繪"],["regulate","/ˈrɛɡjʊleɪt/","動詞","規律"],["illustration","/ɪləˈstreɪʃən/","名詞","說明"],
-      ["press","/prɛs/","名詞","壓, 撳, 按, 人群, 印刷機, 壓力, 出版社, 記者, 報刊, 新聞輿論,"],["magnification","/mæɡnɪfɪˈkeɪʃən/","名詞","顯大"],["focal","/foʊkl/","形容詞","中心"],["exceedingly","/ɪkˈsiːdɪŋli/","副詞","極其"],
-      ["acacia","/əˈkeɪʃə/","名詞","皂莢木"],["utter","/ˈʌtə/","形容詞","絕對的"],["decline","/dɪˈklaɪn/","名詞","敗落"],["selection","/sɪˈlɛkʃən/","名詞","揀選"],
-      ["overseer","/oʊvəˈsiːə/","名詞","監督"],["birthright","/ˈbəːθraɪt/","名詞","長子名分"],["metabolically","/mɛtəˈbɒlɪkəli/","副詞","新陳代謝地"],["actuality","/æktʃʊˈælɪti/","名詞","實際"],
-      ["assurance","/əˈʃʊərəns/","名詞","把握"],["effect","/ɪˈfɛkt/","名詞","結果"],["background","/ˈbækɡraʊnd/","名詞","背景"],["replacement","/rɪˈpleɪsmənt/","名詞","頂替"],
-      ["differ","/ˈdɪfə/","動詞","不同"],["blemish","/ˈblɛmɪʃ/","名詞","瑕疵"],["beautify","/ˈbjuːtɪfaɪ/","動詞","美化"],["pledge","/plɛdʒ/","名詞","保證"],
-      ["collapse","/kəˈlæps/","名詞","崩潰"],["origin","/ˈɒrɪdʒɪn/","名詞","起源"],["trim","/trɪm/","名詞","修剪"],["triumph","/ˈtraɪəmf/","名詞","得勝"],
-      ["robe","/roʊb/","名詞","袍"],["aspire","/əˈspaɪə/","動詞","渴望"],["proof","/pruːf/","名詞","證明"],["attainment","/əˈteɪnmənt/","名詞","成就"],
-      ["toil","/tɒɪl/","名詞","勞苦"],["restriction","/rɪˈstrɪkʃən/","名詞","限制"],["confirm","/kənˈfəːm/","動詞","證實"],["clothing","/ˈkloʊðɪŋ/","名詞","衣服"],
-      ["pomegranate","/ˈpɒmɡrænɪt/","名詞","石榴"],["revolutionize","/rɛvəˈluːʃənaɪz/","動詞","徹底改變"],["experiential","/ɪkspɪərɪˈɛnʃəl/","形容詞","經歷上的"],["immeasurable","/ɪˈmɛʒərəbl/","形容詞","無法測量"],
-      ["resist","/rɪˈzɪst/","動詞","抵抗"],["unit","/ˈjuːnɪt/","名詞","單位"],["endeavor","/ɪnˈdɛvə/","名詞","努力"],["acknowledge","/əkˈnɒlɪdʒ/","動詞","承認"],
-      ["unseen","/ʌnˈsiːn/","形容詞","看不見的"],["defile","/dɪˈfaɪl/","動詞","污穢"],["exhibition","/ɛksɪˈbɪʃən/","名詞","展示"],["vary","/ˈvɛəri/","動詞","諸般"],
-      ["truthfulness","/ˈtɹuθfəlnəs/","名詞","真實"],["constrain","/kənˈstreɪn/","動詞","約束"],["bar","/bɑː/","名詞","閂"],["comprise","/kəmˈpraɪz/","動詞","包含"],
-      ["burial","/ˈbɛrɪəl/","名詞","埋葬"],["girdle","/ɡəːdl/","名詞","腰帶"],["exhort","/ɪɡˈzɒːt/","動詞","勸勉"],["apparently","/əˈpærəntli/","副詞","表面上"],
-      ["balance","/ˈbæləns/","名詞","平衡"],["endure","/ɪnˈdjʊə/","動詞","忍耐"],["product","/ˈprɒdʌkt/","名詞","產物"],["meekness","/ˈmiːknɪs/","名詞","溫柔"],
-      ["effectiveness","/ɪˈfɛktɪvnɪs/","名詞","功效"],["temper","/ˈtɛmpə/","名詞","調和"],["cultivate","/ˈkʌltɪveɪt/","動詞","耕種"],["refresh","/rɪˈfrɛʃ/","動詞","舒暢"],
-      ["anti","/ˈænti/","名詞","反對者, 反對論者"],["comparison","/kəmˈpærɪsn/","名詞","比較"],["sprinkle","/sprɪŋkl/","動詞","灑"],["valuation","/væljʊˈeɪʃən/","名詞","估價"],
-      ["encouragement","/ɪnˈkʌrɪdʒmənt/","名詞","鼓勵"],["approve","/əˈpruːv/","動詞","稱許"],["weapon","/ˈwɛpən/","名詞","武器"],["destination","/dɛstɪˈneɪʃən/","名詞","目的地"],
-      ["justice","/ˈdʒʌstɪs/","名詞","公平"],["strive","/straɪv/","動詞","努力"],["stir","/stəː/","名詞","激動"],["ambassador","/æmˈbæsədə/","名詞","大使"],
-      ["benefit","/ˈbɛnɪfɪt/","名詞","益處"],["access","/ˈæksɛs/","名詞","進入"],["kindness","/ˈkaɪndnɪs/","名詞","恩慈"],["originate","/əˈrɪdʒɪneɪt/","動詞","創始"],
-      ["prudent","/pruːdnt/","形容詞","精明的"],["attract","/əˈtrækt/","動詞","吸引"],["ought","/ɒːt/","助動詞","應當"],["unable","/ʌnˈeɪbl/","形容詞","不能"],
-      ["redemptive","/rɪˈdɛmptɪv/","形容詞","救贖的"],["propitiatory","/prəˈpɪʃɪətəri/","形容詞","平息"],["spontaneous","/spɒnˈteɪnɪəs/","形容詞","自然的"],["petition","/pɪˈtɪʃən/","名詞","祈求"],
-      ["ingredient","/ɪnˈɡriːdɪənt/","名詞","成分"],["visible","/ˈvɪzəbl/","形容詞","明顯的"],["inject","/ɪnˈdʒɛkt/","動詞","注入"],["highly","/ˈhaɪli/","副詞","非常"],
-      ["neglect","/nɪˈɡlɛkt/","名詞","忽略"],["conclusion","/kənˈkluːʒən/","名詞","總結"],["essentially","/ɪˈsɛnʃəli/","副詞","素質上"],["gracious","/ˈɡreɪʃəs/","形容詞","親切的"],
-      ["reaction","/rɪˈækʃən/","名詞","反應"],["defilement","/dɪˈfaɪlmənt/","名詞","玷污"],["conceive","/kənˈsiːv/","動詞","成孕"],["offense","/əˈfɛns/","名詞","過犯"],
-      ["firm","/fəːm/","名詞","穩固"],["quality","/ˈkwɒləti/","名詞","質"],["proverb","/ˈprɒvəːb/","名詞","箴言"],["coinhere","/kɔɪnˈhɪə/","動詞","互相內住"],
-      ["barley","/ˈbɑːli/","名詞","大麥"],["gene","/dʒiːn/","名詞","基因"],["properly","/ˈprɒpəli/","副詞","正確"],["consecrate","/ˈkɒnsɪkreɪt/","動詞","奉獻"],
-      ["beget","/bɪˈɡɛt/","動詞","產生"],["unceasingly","/ʌnˈsiːsɪŋlɪ/","副詞","不斷"],["revile","/rɪˈvaɪl/","動詞","辱罵"],["individualism","/ɪndɪˈvɪdʒʊəlɪzm/","名詞","個人主義"],
-      ["rank","/ræŋk/","名詞","地位"],["stress","/strɛs/","名詞","強調"],["capability","/keɪpəˈbɪlɪti/","名詞","能力"],["wander","/ˈwɒndə/","動詞","流蕩"],
-      ["insult","/ˈɪnsʌlt/","名詞","侮辱"],["lily","/ˈlɪli/","名詞","百合花"],["refuge","/ˈrɛfjuːdʒ/","名詞","避難所"],["expand","/ɪkˈspænd/","動詞","擴大"],
-      ["urgent","/ˈəːdʒənt/","形容詞","迫切的"],["obligation","/ɒblɪˈɡeɪʃən/","名詞","義務"],["openly","/ˈəjpənli/","副詞","公開"],["category","/ˈkætɪɡəri/","名詞","類別"],
-      ["sower","/ˈsoʊə/","名詞","撒種者"],["multifarious","/mʌltɪˈfɛərɪəs/","形容詞","萬般的"],["crook","/krʊk/","名詞","彎曲"],["hinder","/ˈhɪndə/","形容詞","攔阻"],
-      ["grant","/ɡrænt/","名詞","賜給"],["termination","/təːmɪˈneɪʃən/","名詞","了結"],["philosophy","/fɪˈlɒsəfi/","名詞","哲學"],["nationality","/næʃəˈnæləti/","名詞","國籍"],
-      ["isolate","/ˈaɪsəleɪt/","動詞","隔離"],["inhale","/ɪnˈheɪl/","動詞","吸入"],["downward","/ˈdaʊnwəd/","形容詞","下坡的"],["awesome","/ˈɒːsəm/","形容詞","可畏的"],
-      ["inquire","/ɪnˈkwaɪə/","動詞","求問"],["literally","/ˈlɪtərəli/","副詞","字面"],["gradually","/ˈɡrædʒʊəli/","副詞","逐漸"],["mutuality","/mjuːtʃʊˈælɪti/","名詞","互相"],
-      ["blossoming","/ˈblɑsəmɪŋ/","動詞","開花"],["enlightenment","/ɪnˈlaɪtmənt/","名詞","光照"],["threefold","/ˈθriːfoʊld/","形容詞","三重"],["necessity","/nɪˈsɛsəti/","名詞","需要"],
-      ["independence","/ɪndɪˈpɛndəns/","名詞","獨立"],["scale","/skeɪl/","名詞","衡量"],["bodily","/ˈbɒdɪli/","形容詞","有形有體"],["affectionate","/əˈfɛkʃənət/","形容詞","情深的"],
-      ["simultaneously","/ˌsaɪməlˈteɪniəsli/","副詞","同時"],["automatically","/ɒːtəˈmætɪkli/","副詞","自動地"],["affair","/əˈfɛə/","名詞","事務"],["fashion","/ˈfæʃən/","名詞","樣子"],
-      ["encounter","/ɪnˈkaʊntə/","動詞","遇到"],["upward","/ˈʌpwəd/","形容詞","向上的"],["rely","/rɪˈlaɪ/","動詞","依賴"],["shell","/ʃɛl/","名詞","外殼"]
+      ["existence","/ɪɡˈzɪstəns/","名詞","存在"],["occupy","/ˈɒkjʊpaɪ/","動詞","佔有"],["sinful","/ˈsɪnfʊl/","形容詞","有罪的"],["graft","/ɡrɑːft/","名詞","接枝"]
     ];
 
     var TYPE_INFO = {
@@ -1413,12 +1239,29 @@
       }
       d.halls = halls;
       if (!Array.isArray(d.questionDeck) || !Array.isArray(d.treasureDeck) || !Array.isArray(d.treasureDiscard)) return null;
-      /* 英翻中牌堆狀態（舊存檔／舊房間沒有這些欄位時補預設值，遊戲照常進行） */
+      /* 英翻中牌堆狀態（舊存檔／舊房間沒有這些欄位時補預設值，遊戲照常進行）。
+         單字已改為只取字頻前 300 名：舊牌堆若含第 301 名後的單字，遷移時一律過濾——
+         vocabReturn 只留 0–299 的整數索引、vocabPos 上限改為 300（洗牌順序只在
+         VOCAB 範圍內產生，不會再抽到 301 名後的字）；問題牌堆與正在答的英翻中卡
+         若是 301 名後的字，也移除／換成牌堆下一張前 300 的字，遊戲不中斷。 */
       if (!isNum(d.vocabSeed)) d.vocabSeed = 20261219;
+      d.vocabSeed = d.vocabSeed >>> 0;
+      if (!d.vocabSeed) d.vocabSeed = 20261219;
       if (!isNum(d.vocabPos) || d.vocabPos < 0) d.vocabPos = 0;
-      if (d.vocabPos > VOCAB.length) d.vocabPos = VOCAB.length;
+      d.vocabPos = Math.min(Math.floor(d.vocabPos), VOCAB.length);
       if (!Array.isArray(d.vocabReturn)) d.vocabReturn = [];
-      d.vocabReturn = d.vocabReturn.filter(function (x) { return isNum(x) && x >= 0 && x < VOCAB.length; });
+      d.vocabReturn = d.vocabReturn.filter(function (x) {
+        return isNum(x) && Math.floor(x) === x && x >= 0 && x < VOCAB.length;
+      });
+      d.questionDeck = d.questionDeck.filter(function (c) {
+        return !(c && c.type === "vocab" && isNum(c.vocabIdx) &&
+                 (Math.floor(c.vocabIdx) !== c.vocabIdx || c.vocabIdx < 0 || c.vocabIdx >= VOCAB.length));
+      });
+      if (d.currentCard && d.currentCard.type === "vocab" && isNum(d.currentCard.vocabIdx) &&
+          (Math.floor(d.currentCard.vocabIdx) !== d.currentCard.vocabIdx ||
+           d.currentCard.vocabIdx < 0 || d.currentCard.vocabIdx >= VOCAB.length)) {
+        d.currentCard = drawVocabFrom(d);
+      }
       if (!Array.isArray(d.typeBag)) d.typeBag = [];
       d.typeBag = d.typeBag.filter(function (x) { return x === "vocab" || x === "other"; });
       if (!Array.isArray(d.logEntries)) d.logEntries = [];
@@ -2155,8 +1998,8 @@
       return shuffle(["vocab", "vocab", "vocab",
         "other", "other", "other", "other", "other", "other", "other"]);
     }
-    /* 英翻中 1000 字牌堆：以種子決定洗牌順序，狀態只存種子與抽到第幾張，
-       所有裝置算出同一順序，同步資料小；不重複抽取，1000 字抽完才換種子重新洗牌。
+    /* 英翻中前 300 字牌堆：以種子決定洗牌順序，狀態只存種子與抽到第幾張，
+       所有裝置算出同一順序，同步資料小；不重複抽取，300 字抽完才換種子重新洗牌。
        「換一題」換掉的單字放進 vocabReturn，等這一輪抽完才會再出現。 */
     var vocabPermCache = { seed: null, perm: null };
     function vocabPermutation(seed) {
@@ -2178,19 +2021,25 @@
       vocabPermCache = { seed: seed, perm: a };
       return a;
     }
-    function drawVocabCard() {
-      var idx;
-      if (S.vocabPos < VOCAB.length) {
-        idx = vocabPermutation(S.vocabSeed)[S.vocabPos];
-        S.vocabPos++;
-      } else if (S.vocabReturn.length) {
-        idx = S.vocabReturn.shift();
+    function drawVocabFrom(st) {
+      var idx = null;
+      if (isNum(st.vocabPos) && st.vocabPos < VOCAB.length) {
+        idx = vocabPermutation(st.vocabSeed)[Math.floor(st.vocabPos)];
+        st.vocabPos = Math.floor(st.vocabPos) + 1;
       } else {
-        S.vocabSeed = (S.vocabSeed + 1) >>> 0; /* 1000 字抽完，重新洗牌 */
-        if (!S.vocabSeed) S.vocabSeed = 1;
-        S.vocabPos = 0;
-        idx = vocabPermutation(S.vocabSeed)[S.vocabPos];
-        S.vocabPos++;
+        /* 換掉的單字等這一輪抽完才再出現；舊存檔若殘留 301 名後的索引，跳過不用 */
+        while (Array.isArray(st.vocabReturn) && st.vocabReturn.length) {
+          var cand = st.vocabReturn.shift();
+          if (isNum(cand) && Math.floor(cand) === cand && cand >= 0 && cand < VOCAB.length) {
+            idx = cand; break;
+          }
+        }
+        if (idx === null) {
+          st.vocabSeed = ((isNum(st.vocabSeed) ? st.vocabSeed : 20261219) + 1) >>> 0; /* 300 字抽完，重新洗牌 */
+          if (!st.vocabSeed) st.vocabSeed = 1;
+          st.vocabPos = 1;
+          idx = vocabPermutation(st.vocabSeed)[0];
+        }
       }
       var w = VOCAB[idx];
       return {
@@ -2198,6 +2047,7 @@
         answer: w[3] + "（" + w[2] + "）"
       };
     }
+    function drawVocabCard() { return drawVocabFrom(S); }
     function drawQuestion() {
       if (!Array.isArray(S.typeBag) || !S.typeBag.length) S.typeBag = buildTypeBag();
       if (S.typeBag.pop() === "vocab") return drawVocabCard();
@@ -2727,8 +2577,10 @@
       else if (card.type === "act") body = "限時 60 秒，只能比手畫腳、不能出聲；全組猜中由其他組判定答對。";
       else if (card.type === "verse") body = "請背出這節經文，由其他組評斷是否正確。";
       else if (card.type === "vocab") {
-        var vw = (isNum(card.vocabIdx) && VOCAB[card.vocabIdx]) || [card.title, "", "", ""];
-        var vRank = isNum(card.vocabIdx) ? card.vocabIdx + 1 : 0;
+        var vOk = isNum(card.vocabIdx) && Math.floor(card.vocabIdx) === card.vocabIdx &&
+                  card.vocabIdx >= 0 && card.vocabIdx < VOCAB.length;
+        var vw = (vOk && VOCAB[card.vocabIdx]) || [card.title, "", "", ""];
+        var vRank = vOk ? card.vocabIdx + 1 : 0;
         body = (vw[1] ? vw[1] + "・" : "") + vw[2] +
           (vRank ? "・第 " + Math.ceil(vRank / 20) + " 級（頻率排名 #" + vRank + "）" : "") +
           "\n請說出這個英文單字的中文意思，由其他組判定是否正確。";
@@ -2897,7 +2749,9 @@
       if (!S || S.phase !== "question" || S.swapUsed || judging || !canOperate()) return;
       var oldCard = S.currentCard;
       S.currentCard = drawQuestion();
-      if (oldCard.type === "vocab" && isNum(oldCard.vocabIdx)) {
+      if (oldCard.type === "vocab" && isNum(oldCard.vocabIdx) &&
+          Math.floor(oldCard.vocabIdx) === oldCard.vocabIdx &&
+          oldCard.vocabIdx >= 0 && oldCard.vocabIdx < VOCAB.length) {
         if (!Array.isArray(S.vocabReturn)) S.vocabReturn = [];
         S.vocabReturn.push(oldCard.vocabIdx); /* 換掉的單字放回牌堆底，這一輪抽完才再出現 */
       } else {
@@ -3521,9 +3375,11 @@
       } catch (e) {}
       return null;
     }
-    /* 加入連結：同一個遊戲頁面帶 ?room=代碼，方便做 QR Code 給各組掃描加入 */
+    /* 加入連結：公開版遊戲頁面帶 ?room=代碼，方便做 QR Code 給各組掃描加入。
+       用固定公開網址而非目前頁面網址：在 Muse 內嵌頁面開啟時，目前網址是
+       內部 gateway 位址，別人打不開；公開版連結在任何裝置都能直接加入房間。 */
     function joinLink(code) {
-      return window.location.origin + window.location.pathname + "?room=" + code;
+      return "https://tomorrowhuang.github.io/shuling-dafuweng/?room=" + code;
     }
     /* 把目前 S 推到房間（只有參賽組別或主持人裝置會寫入，觀戰裝置不寫）。
        整個 game 物件在單次 update 內一次寫入，不分段更新欄位，
